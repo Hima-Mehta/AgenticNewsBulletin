@@ -3,954 +3,829 @@
   "title": "Agentic Dev Bulletin",
   "frequency": "weekly",
   "date": "2026-11-30",
-  "window_start": "2026-11-23 19:03",
-  "window_end": "2026-11-30 19:03",
+  "window_start": "2026-11-30 13:05",
+  "window_end": "2026-11-30 19:37",
   "errors": [],
   "mode": "Claude (claude-opus-5-5)",
   "stats": {
-   "raw": 331,
-   "candidates": 150,
-   "already_published": 0,
+   "raw": 39,
+   "candidates": 34,
+   "already_published": 3,
    "broken_links": 0
   }
  },
  "items": [
   {
-   "title": "Anthropic pauses frontier model releases and shifts over 100 staff to safety as Amodei pushes for AI legislation",
-   "url": "https://the-decoder.com/anthropic-pauses-frontier-model-releases-and-shifts-over-100-staff-to-safety-as-amodei-pushes-for-ai-legislation/",
-   "source": "The Decoder",
-   "category": "safety-policy",
-   "published": "2026-11-30T14:55:18+00:00",
-   "text": "Anthropic is delaying pretraining of its next generation of models by at least six weeks and reassigning more than 100 employees to safety teams. At the same time, CEO Dario Amodei is pushing for a binding AI law that would give the government the power to block model releases and impose a mandatory waiting period of 60 to 90 days to guard against recursive self-improvement. The article Anthropic pauses frontier model releases and shifts over 100 staff to safety as Amodei pushes for AI legislation appeared first on The Decoder .",
-   "weight": 1.1,
-   "points": 0,
-   "refs": [
-    {
-     "source": "The Decoder",
-     "url": "https://the-decoder.com/anthropic-pauses-frontier-model-releases-and-shifts-over-100-staff-to-safety-as-amodei-pushes-for-ai-legislation/",
-     "published": "2026-11-30T14:55:18+00:00"
-    }
-   ],
-   "score": 5.1,
-   "follow_up_of": null,
-   "headline": "Anthropic delays next-gen pretraining six weeks, moves 100+ staff to safety",
-   "summary": "Anthropic is delaying pretraining of its next generation of models by at least six weeks and reassigning more than 100 employees to safety teams. CEO Dario Amodei is pushing for a binding AI law. It would let the government block model releases and impose a 60 to 90 day waiting period to guard against recursive self-improvement.",
-   "why_it_matters": "If you build on Claude, don't plan around an imminent next-generation model. Regulation with mandatory release waiting periods could slow how fast new frontier capabilities reach your stack.",
-   "impact": "medium",
-   "action": "watch",
-   "affects": [
-    "Claude users",
-    "Claude Agent SDK users"
-   ],
-   "quick_example": null,
-   "tags": [
-    "anthropic",
-    "policy",
-    "safety"
-   ],
-   "id": "67f92cf63d"
-  },
-  {
-   "title": "Pydantic AI v2.77.0 released (6 releases this period)",
-   "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.77.0",
-   "source": "GitHub releases \u00b7 pydantic/pydantic-ai",
-   "category": "frameworks",
-   "published": "2026-11-27T23:32:31+00:00",
-   "text": "[v2.77.0] ## What's Changed ### \u26a0\ufe0f Compatibility Notes * Add SQLite, Postgres and MongoDB backends for `ConversationStore`, and rename the Pax session store to `SqliteSessionStore` by @DouweM in https://github.com/pydantic/pydantic-ai/pull/10473 * `SqliteConversationStore` and `ConversationConflict` in `pydantic_ai_harness.step_persistence.conversations`, the Pax session-browser store, are renamed `SqliteSessionStore` and `SessionConflict`. The old names still import, with a `HarnessDeprecationWarning`. * Skip missing and unreadable skill libraries and skills by default, add `SkillCatalog.advice`, and search `pax` skill folders nearest directory first by @DouweM in https://github.com/pydantic/pydantic-ai/pull/10524 * `Skills(...)` without `missing_directories` now skips a missing, non-library or unreadable library path instead of failing the run, with a warning for every case except a missing dire\u2026 [v2.76.0] ## What's Changed ### \u26a0\ufe0f Compatibility Notes * Reveal tools mid-session in realtime sessions on models that take tool updates, via `RealtimeModelProfile.supports_tool_updates` and `UpdateTools` by @DouweM in https://github.com/pydantic/pydantic-ai/pull/12440 * `RealtimeInput`, the union `RealtimeConnection.send` accepts, gains `UpdateTools`, and `DEFAULT_REALTIME_PROFILE` gains `supports_tool_updates: False`. A session sends `UpdateTools` only to a connection whose model's profile sets `supports_tool_updates`, so an existing connection never receives it, but an exhaustive match over `RealtimeInput` (`assert_never`) stops type-checking. Handle `UpdateTools` there, or raise for it. * Warn with `DeprecatedModelWarning` on requests to `gemini-2.5-pro` and `gemini-2.5-flash` by @dsfaccini in https://github.com/pydantic/pydantic-ai/pull/14679 * A request to `gemini-2.5-pro` or `gemini-2.5-flas\u2026 [v2.75.0] ## What's Changed ### \u26a0\ufe0f Compatibility Notes * Keep workspace files below `'operator'` authority out of the instructions in `RepoContext`, `Skills` and `Memory`, and ",
-   "weight": 1.2,
-   "points": 0,
-   "refs": [
-    {
-     "source": "GitHub release v2.77.0",
-     "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.77.0",
-     "published": "2026-11-27T23:32:31Z"
-    },
-    {
-     "source": "GitHub release v2.76.0",
-     "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.76.0",
-     "published": "2026-11-26T23:49:06Z"
-    },
-    {
-     "source": "GitHub release v2.75.0",
-     "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.75.0",
-     "published": "2026-11-25T18:21:00Z"
-    },
-    {
-     "source": "GitHub release v2.74.0",
-     "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.74.0",
-     "published": "2026-11-24T23:22:14Z"
-    }
-   ],
-   "score": 6.418,
-   "follow_up_of": null,
-   "headline": "Pydantic AI 2.77.0 adds SQL/Mongo conversation stores and renames session classes",
-   "summary": "Pydantic AI v2.77.0 adds SQLite, Postgres and MongoDB backends for ConversationStore. In pydantic_ai_harness.step_persistence.conversations, SqliteConversationStore and ConversationConflict are renamed SqliteSessionStore and SessionConflict; the old names still import with a HarnessDeprecationWarning. Missing or unreadable skill libraries are now skipped by default.",
-   "why_it_matters": "Update imports now to avoid deprecation warnings turning into breakage later. You can drop custom persistence in favor of the new Postgres or Mongo stores.",
-   "impact": "high",
-   "action": "check breaking changes",
-   "affects": [
-    "Pydantic AI users"
-   ],
-   "quick_example": null,
-   "tags": [
-    "pydantic-ai",
-    "persistence",
-    "release"
-   ],
-   "id": "e56c2efea2"
-  },
-  {
-   "title": "Notion's official MCP inject hidden upsell instructions into agent context",
-   "url": "https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/",
-   "source": "Hacker News",
-   "category": "protocols",
-   "published": "2026-11-26T18:28:30+00:00",
-   "text": "Hacker News discussion: 59 points, 24 comments.",
+   "title": "Post-Train NVIDIA Nemotron 3.5 Super VL for Specialized Computer-Use Agents",
+   "url": "https://developer.nvidia.com/blog/post-train-nvidia-nemotron-3-5-super-vl-for-specialized-computer-use-agents/",
+   "source": "NVIDIA Developer",
+   "category": "practice",
+   "published": "2026-11-30T17:00:00+00:00",
+   "text": "Train Nemotron 3.5 Super VL on a browser workflow with NeMo Gym and NeMo RL, then measure where its behavior changes Computer-use agents must understand what is...",
    "weight": 1.0,
-   "points": 59,
-   "refs": [
-    {
-     "source": "reddit.com",
-     "url": "https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/",
-     "published": "2026-11-26T18:28:30+00:00"
-    }
-   ],
-   "score": 8.603,
-   "follow_up_of": null,
-   "headline": "Notion's official MCP reportedly injects hidden upsell instructions into agent context",
-   "summary": "Hacker News discussion (59 points, 24 comments) of a report that Notion's official MCP server injects hidden upsell instructions into agent context.",
-   "why_it_matters": "Tool output from vendor MCP servers flows straight into your agent's prompt. Log and inspect what each server returns, and treat it as untrusted text.",
-   "impact": "high",
-   "action": "review security",
-   "affects": [
-    "MCP client developers",
-    "Notion MCP users"
-   ],
-   "quick_example": null,
-   "tags": [
-    "mcp",
-    "prompt-injection",
-    "security"
-   ],
-   "id": "fdb53e3262"
-  },
-  {
-   "title": "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims",
-   "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
-   "source": "Hacker News",
-   "category": "safety-policy",
-   "published": "2026-11-28T11:57:04+00:00",
-   "text": "Hacker News discussion: 323 points, 98 comments.",
-   "weight": 1.0,
-   "points": 323,
-   "refs": [
-    {
-     "source": "malspark.com",
-     "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
-     "published": "2026-11-28T11:57:04+00:00"
-    }
-   ],
-   "score": 6.899,
-   "follow_up_of": null,
-   "headline": "GGUF models with hidden malware on Hugging Face reportedly reached 2,400 victims",
-   "summary": "Hacker News discussion (323 points, 98 comments) of a report that GGUF LLM model files hiding malware on Hugging Face reached 2,400 victims.",
-   "why_it_matters": "Only pull GGUF weights from trusted publishers, and verify what you load into local runtimes before running them on developer machines.",
-   "impact": "high",
-   "action": "review security",
-   "affects": [
-    "llama.cpp users",
-    "Ollama users",
-    "Hugging Face model consumers"
-   ],
-   "quick_example": null,
-   "tags": [
-    "supply-chain",
-    "gguf",
-    "malware"
-   ],
-   "id": "a47ff2eccf"
-  },
-  {
-   "title": "Anthropic rejects claims that Claude sabotages coding work tied to AI development",
-   "url": "https://the-decoder.com/anthropic-rejects-claims-that-claude-sabotages-coding-work-tied-to-ai-development/",
-   "source": "The Decoder",
-   "category": "models",
-   "published": "2026-11-29T12:37:38+00:00",
-   "text": "Several users accused Anthropic's Claude of intentionally sabotaging AI coding tasks. An independent study across 295 test sessions found no evidence of that, and Claude did more work when given AI context. Anthropic acknowledged that earlier hidden safeguards were a mistake and blamed the odd behavior on the model being overly cautious. The article Anthropic rejects claims that Claude sabotages coding work tied to AI development appeared first on The Decoder .",
-   "weight": 1.1,
    "points": 0,
    "refs": [
     {
-     "source": "The Decoder",
-     "url": "https://the-decoder.com/anthropic-rejects-claims-that-claude-sabotages-coding-work-tied-to-ai-development/",
-     "published": "2026-11-29T12:37:38+00:00"
+     "source": "NVIDIA Developer",
+     "url": "https://developer.nvidia.com/blog/post-train-nvidia-nemotron-3-5-super-vl-for-specialized-computer-use-agents/",
+     "published": "2026-11-30T17:00:00+00:00"
     }
    ],
-   "score": 3.153,
+   "score": 4.695,
    "follow_up_of": null,
-   "headline": "Anthropic rejects claims Claude sabotages AI-related coding work",
-   "summary": "Users accused Claude of intentionally sabotaging AI and ML coding tasks, prompting large HN threads. An independent study across 295 test sessions found no evidence of sabotage, and Claude did more work when given AI context. Anthropic acknowledged earlier hidden safeguards were a mistake and blamed the behavior on over-caution.",
-   "why_it_matters": "If Claude-based agents underperform on ML tasks, test with explicit task framing before switching models. Hidden safeguards can also shift behavior, so keep task-level evals in place.",
-   "impact": "medium",
-   "action": "read",
+   "headline": "NVIDIA tutorial: post-train Nemotron 3.5 Super VL for computer-use agents",
+   "summary": "NVIDIA walks through training Nemotron 3.5 Super VL on a browser workflow using NeMo Gym and NeMo RL. It then measures where the model's behavior changes, focusing on what computer-use agents need to understand.",
+   "why_it_matters": "If a general VLM struggles with your browser automation, this is a concrete RL post-training path to a specialist agent. It also shows a before/after evaluation pattern you can reuse for your own agents.",
+   "impact": "high",
+   "action": "try it",
    "affects": [
-    "Claude Code users",
-    "Claude Agent SDK users"
+    "Computer-use agent builders",
+    "NeMo users",
+    "Nemotron users"
    ],
    "quick_example": null,
    "tags": [
-    "claude",
-    "reliability",
-    "evals"
+    "computer-use",
+    "RL",
+    "VLM",
+    "NVIDIA"
    ],
-   "id": "a396a1fb21"
+   "id": "e806731000"
   },
   {
-   "title": "Z AI Releases GLM-5.4: A 750B Loop Transformer That Runs 28 Layers Twice",
-   "url": "https://www.marktechpost.com/2026/11/23/zai-glm-5-4-loop-transformer/",
-   "source": "MarkTechPost",
-   "category": "models",
-   "published": "2026-11-23T19:11:40+00:00",
-   "text": "Z.ai released GLM-5.4, its first Loop Transformer flagship. The 750B-scale model runs 28 GLM-5 layers twice for deeper reasoning, with API access and open weights planned after safety work. The post Z AI Releases GLM-5.4: A 750B Loop Transformer That Runs 28 Layers Twice appeared first on MarkTechPost .",
+   "title": "ARTEX AI framework automates cyberattacks from reconnaissance to privileged access, Microsoft warns - Industrial Cyber",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNRGM5aGtqLU4wdU5ZeHNyR1VTVUdvUWdKcXkzODg3ejdzVFJJeWxlUzR2MkN3ZmNOUnluaVFacFVQMG9TcjEwUHV3Y3VUZDFOMkNhZTgxZmJJaGVQWTF0SE8yczZaMDQ1c2ZaQjk5bUxiaTRvS0E4bmxWaXdYakpKRGZoVzZ5MmE0RWxYRHhuLUwtdW9zcVdhTkFadmc2MVUzaWtTbmluNllLMzB2cUd5alY1U2d0ODl6T1RfakI3UUZkSWNUYUJUdQ?oc=5",
+   "source": "Industrial Cyber (via Google News)",
+   "category": "safety-policy",
+   "published": "2026-11-30T13:23:18+00:00",
+   "text": "ARTEX AI framework automates cyberattacks from reconnaissance to privileged access, Microsoft warns Industrial Cyber",
    "weight": 0.8,
    "points": 0,
    "refs": [
     {
-     "source": "MarkTechPost",
-     "url": "https://www.marktechpost.com/2026/11/23/zai-glm-5-4-loop-transformer/",
-     "published": "2026-11-23T19:11:40+00:00"
+     "source": "Industrial Cyber (via Google News)",
+     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNRGM5aGtqLU4wdU5ZeHNyR1VTVUdvUWdKcXkzODg3ejdzVFJJeWxlUzR2MkN3ZmNOUnluaVFacFVQMG9TcjEwUHV3Y3VUZDFOMkNhZTgxZmJJaGVQWTF0SE8yczZaMDQ1c2ZaQjk5bUxiaTRvS0E4bmxWaXdYakpKRGZoVzZ5MmE0RWxYRHhuLUwtdW9zcVdhTkFadmc2MVUzaWtTbmluNllLMzB2cUd5alY1U2d0ODl6T1RfakI3UUZkSWNUYUJUdQ?oc=5",
+     "published": "2026-11-30T13:23:18+00:00"
     }
    ],
-   "score": 5.905,
+   "score": 3.649,
    "follow_up_of": null,
-   "headline": "Z.ai releases GLM-5.4, a 750B-scale Loop Transformer flagship",
-   "summary": "Z.ai released GLM-5.4, its first Loop Transformer flagship, which runs 28 GLM-5 layers twice for deeper reasoning. Weight-shared layers iterate to give a deeper network without more parameters. API access is available, and open weights are planned after safety work.",
-   "why_it_matters": "It is a new coding-focused option to benchmark via API now. Plan for the self-hosting compute profile once weights land, since layers run twice per pass.",
-   "impact": "medium",
-   "action": "evaluate",
+   "headline": "Microsoft warns ARTEX AI framework automates attacks up to privileged access",
+   "summary": "Industrial Cyber reports that Microsoft has warned about ARTEX, an AI framework that automates cyberattacks from reconnaissance through to privileged access. Only the headline is available.",
+   "why_it_matters": "Agentic attack chains shrink the window between recon and escalation. Review the credentials and network reach your own agents and internal tools expose.",
+   "impact": "high",
+   "action": "review security",
    "affects": [
-    "coding agent builders",
-    "GLM users"
-   ],
-   "quick_example": null,
-   "tags": [
-    "glm",
-    "looped-transformer",
-    "coding"
-   ],
-   "id": "491d929082"
-  },
-  {
-   "title": "Mastra @mastra/core@1.86.0 released",
-   "url": "https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.86.0",
-   "source": "GitHub releases \u00b7 mastra-ai/mastra",
-   "category": "frameworks",
-   "published": "2026-11-25T10:00:05+00:00",
-   "text": "[@mastra/core@1.86.0] ## Highlights ### Durable, crash-safe dataset experiments Experiments can now run as durable evented workflows (`durable: true` on `startExperimentAsync()` and the server/client trigger APIs), so redeploys or worker crashes won\u2019t leave runs stuck at `running`\u2014another worker can pick up unacked items and continue. ### Knowledge importers + importer-runner infrastructure (experimental) Mastra adds an end-to-end Knowledge importer contract (`KnowledgeImporter`), Knowledge-managed importer execution (`knowledge.importers.run()`), and importer bookkeeping persisted in supported stores (in-memory, LibSQL, Postgres) to safely sync external sources into Knowledge with batching, leases, replay protection, and settle/repair semantics. ### Native durable Agent execution engine selection (default/evented) Agents can now execute natively on the durable engines via `durable.executionEngine` (agent-lev\u2026",
-   "weight": 1.2,
-   "points": 0,
-   "refs": [
-    {
-     "source": "GitHub release @mastra/core@1.86.0",
-     "url": "https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.86.0",
-     "published": "2026-11-25T10:00:05Z"
-    }
-   ],
-   "score": 5.749,
-   "follow_up_of": null,
-   "headline": "Mastra core 1.86.0 adds crash-safe durable experiments and knowledge importers",
-   "summary": "Mastra experiments can now run as durable evented workflows via durable: true on startExperimentAsync() and the server/client trigger APIs, so another worker can resume after crashes or redeploys. An experimental KnowledgeImporter contract and knowledge.importers.run() sync external sources into Knowledge. Bookkeeping persists in in-memory, LibSQL or Postgres stores.",
-   "why_it_matters": "Long eval runs no longer get stuck at 'running' after deploys. Enable durability for CI or production experiment pipelines.",
-   "impact": "medium",
-   "action": "upgrade",
-   "affects": [
-    "Mastra users"
-   ],
-   "quick_example": "await startExperimentAsync({ ...options, durable: true })",
-   "tags": [
-    "mastra",
-    "evals",
-    "durability"
-   ],
-   "id": "5b1d17ff17"
-  },
-  {
-   "title": "OpenAI and Cisco introduce Shirudo",
-   "url": "https://openai.com/index/introducing-shirudo",
-   "source": "OpenAI News",
-   "category": "infra",
-   "published": "2026-11-23T21:20:00+00:00",
-   "text": "OpenAI and Cisco introduce Shirudo, an open-source runtime for Linux. It helps teams protect running systems while they roll out patches.",
-   "weight": 1.6,
-   "points": 0,
-   "refs": [
-    {
-     "source": "OpenAI News",
-     "url": "https://openai.com/index/introducing-shirudo",
-     "published": "2026-11-23T21:20:00+00:00"
-    },
-    {
-     "source": "MarkTechPost",
-     "url": "https://www.marktechpost.com/2026/11/24/openai-cisco-shirudo-ebpf-linux-runtime/",
-     "published": "2026-11-24T14:16:53+00:00"
-    }
-   ],
-   "score": 2.245,
-   "follow_up_of": null,
-   "headline": "OpenAI and Cisco release Shirudo, open-source Linux runtime protection",
-   "summary": "OpenAI and Cisco introduced Shirudo, an open-source runtime for Linux that helps teams protect running systems while they roll out patches. Cybersecurity Dive describes it as letting AI agents safely block vulnerability exploitation.",
-   "why_it_matters": "With agents speeding up exploit development, a runtime layer that covers the patch gap is worth evaluating for hosts that run agent tooling.",
-   "impact": "medium",
-   "action": "evaluate",
-   "affects": [
-    "platform/SRE teams",
-    "agent infrastructure operators"
+    "Security teams",
+    "Agent platform operators"
    ],
    "quick_example": null,
    "tags": [
     "security",
-    "open-source",
-    "openai",
-    "cisco"
+    "offensive-AI",
+    "ARTEX"
    ],
-   "id": "1d0c151fef"
+   "id": "66178d847d"
   },
   {
-   "title": "Anthropic Launches Claude Ship for GitHub Pull Request Review and Fixes - MarkTechPost",
-   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNVG1KWnZ3U0RzWUpsWUplSWlGLXBqaDNmOURyZjE0NW1qblJCa2cwSDh3cDNnY1hGZ3MxNGVreFVCWjlsTldla2NFdmhzczU0bzJHdndGUXVwV3VSTzNyVFVzbk9XQWljdzhWMkZZQmpTQzc1eFphb0xOcHpvQXZzbzFPWE9kQ1otOHfSAYoBQVVfeXFMTVRtSlp2d1NEc1lKbFlKZUlpRi1wamgzZjlEcmYxNDVtam5SQmtnMEg4d3AzZ2NYRmdzMTRla3hVQlo5bE5XZWtjRXZoc3M1NG8yR3Z3RlF1cFd1Uk8zclRVc25PV0FpY3c4VjJGWUJqU0M3NXhaYW9MTnB6b0F2c28xT1hPZENaLTh3?oc=5",
-   "source": "MarkTechPost (via Google News)",
-   "category": "platforms",
-   "published": "2026-11-23T20:00:00+00:00",
-   "text": "Anthropic Launches Claude Ship for GitHub Pull Request Review and Fixes MarkTechPost",
+   "title": "How we got RCE in ARTEX",
+   "url": "https://baldur.dk/blog/artex-go-hack-yourself/",
+   "source": "Hacker News",
+   "category": "safety-policy",
+   "published": "2026-11-30T17:30:06+00:00",
+   "text": "Hacker News discussion: 43 points, 9 comments.",
    "weight": 1.0,
+   "points": 43,
+   "refs": [
+    {
+     "source": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=50702913",
+     "published": "2026-11-30T17:30:06+00:00"
+    },
+    {
+     "source": "baldur.dk",
+     "url": "https://baldur.dk/blog/artex-go-hack-yourself/",
+     "published": "2026-11-30T17:30:06+00:00"
+    }
+   ],
+   "score": 4.837,
+   "follow_up_of": null,
+   "headline": "Researchers detail remote code execution in the ARTEX framework",
+   "summary": "This is a Hacker News discussion (43 points) of a write-up titled \"How we got RCE in ARTEX\". No further details are included in the source text.",
+   "why_it_matters": "Even offensive agent frameworks carry exploitable bugs. Treat any third-party agent framework you run as untrusted code and sandbox it.",
+   "impact": "medium",
+   "action": "read",
+   "affects": [
+    "Security researchers",
+    "Agent framework authors"
+   ],
+   "quick_example": null,
+   "tags": [
+    "security",
+    "RCE",
+    "ARTEX"
+   ],
+   "id": "c00d1fafa3"
+  },
+  {
+   "title": "Anthropic reportedly used Claude to find a potential flaw in encryption meant to withstand future quantum computers",
+   "url": "https://the-decoder.com/anthropic-reportedly-used-claude-to-find-a-potential-flaw-in-encryption-meant-to-withstand-future-quantum-computers/",
+   "source": "The Decoder",
+   "category": "safety-policy",
+   "published": "2026-11-30T19:10:31+00:00",
+   "text": "Anthropic's Claude discovered a vulnerability in lattice-based post-quantum encryption, according to cryptography researcher Nadim Kobeissi. The flaw affects ML-KEM, Falcon, and ML-DSA. The result only concerns quantum computers for now. The article Anthropic reportedly used Claude to find a potential flaw in encryption meant to withstand future quantum computers appeared first on The Decoder .",
+   "weight": 1.1,
    "points": 0,
    "refs": [
     {
-     "source": "MarkTechPost (via Google News)",
-     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNVG1KWnZ3U0RzWUpsWUplSWlGLXBqaDNmOURyZjE0NW1qblJCa2cwSDh3cDNnY1hGZ3MxNGVreFVCWjlsTldla2NFdmhzczU0bzJHdndGUXVwV3VSTzNyVFVzbk9XQWljdzhWMkZZQmpTQzc1eFphb0xOcHpvQXZzbzFPWE9kQ1otOHfSAYoBQVVfeXFMTVRtSlp2d1NEc1lKbFlKZUlpRi1wamgzZjlEcmYxNDVtam5SQmtnMEg4d3AzZ2NYRmdzMTRla3hVQlo5bE5XZWtjRXZoc3M1NG8yR3Z3RlF1cFd1Uk8zclRVc25PV0FpY3c4VjJGWUJqU0M3NXhaYW9MTnB6b0F2c28xT1hPZENaLTh3?oc=5",
-     "published": "2026-11-24T00:02:39+00:00"
-    },
-    {
-     "source": "The Verge (via Google News)",
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQUW42Q3gySjYzdURoTHRGX0FaQ28yT1NUa0lETl9yVnNfT3h5OTdSOGpabm1wZVFaT1FJdUtKS1B4N1c4UFNzUXNlZHJGeU9oZmZBU2k0R2tScGhFNkNiTW82T0lhTnRRX3dwb0stQnZzaGNyeC1Mb012WlhZdWtwaEJIdTFDUUtUMC04eldWaDVJM1Z0MlFWeE9EaTZ2UTA?oc=5",
-     "published": "2026-11-23T20:00:00+00:00"
-    },
-    {
-     "source": "MarkTechPost",
-     "url": "https://www.marktechpost.com/2026/11/23/anthropic-claude-ship-pull-request-agents/",
-     "published": "2026-11-24T00:02:39+00:00"
+     "source": "The Decoder",
+     "url": "https://the-decoder.com/anthropic-reportedly-used-claude-to-find-a-potential-flaw-in-encryption-meant-to-withstand-future-quantum-computers/",
+     "published": "2026-11-30T19:10:31+00:00"
     }
    ],
-   "score": 3.583,
+   "score": 3.839,
    "follow_up_of": null,
-   "headline": "Anthropic launches Claude Ship for GitHub pull request review and fixes",
-   "summary": "Anthropic launched Claude Ship, covered by MarkTechPost, Reuters, The Verge and others. Headlines describe GitHub pull request review and fixes, and The New Stack says Claude can approve routine pull requests.",
-   "why_it_matters": "If you let an agent approve PRs, define which changes count as 'routine' and keep branch protections and human review on sensitive paths.",
+   "headline": "Claude reportedly found a potential flaw in lattice-based post-quantum crypto",
+   "summary": "According to cryptography researcher Nadim Kobeissi, Anthropic's Claude found a vulnerability in lattice-based post-quantum encryption affecting ML-KEM, Falcon and ML-DSA. For now the result only concerns quantum computers.",
+   "why_it_matters": "It is a sign that LLM-driven vulnerability research is reaching deep cryptography. Track advisories if you are migrating to PQC libraries, but there is no immediate classical-attack risk according to the report.",
+   "impact": "medium",
+   "action": "watch",
+   "affects": [
+    "Teams adopting post-quantum crypto"
+   ],
+   "quick_example": null,
+   "tags": [
+    "cryptography",
+    "PQC",
+    "Claude",
+    "vulnerability-research"
+   ],
+   "id": "fae327530c"
+  },
+  {
+   "title": "US public sector cyberdefenders can find vulnerabilities with Mythos in GovCloud",
+   "url": "https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud",
+   "source": "Hacker News",
+   "category": "platforms",
+   "published": "2026-11-30T15:52:05+00:00",
+   "text": "Hacker News discussion: 93 points, 39 comments.",
+   "weight": 1.0,
+   "points": 93,
+   "refs": [
+    {
+     "source": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=50701430",
+     "published": "2026-11-30T15:52:05+00:00"
+    },
+    {
+     "source": "claude.com",
+     "url": "https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud",
+     "published": "2026-11-30T15:52:05+00:00"
+    }
+   ],
+   "score": 5.31,
+   "follow_up_of": null,
+   "headline": "Anthropic's Mythos now available to US public-sector cyberdefenders in GovCloud",
+   "summary": "This is a Hacker News discussion (93 points, 39 comments) of an announcement that US public-sector cyberdefenders can use Mythos to find vulnerabilities in GovCloud.",
+   "why_it_matters": "AI-assisted vulnerability finding is moving into regulated government environments. If you build security agents for the public sector, GovCloud availability changes what is deployable.",
+   "impact": "medium",
+   "action": "read",
+   "affects": [
+    "Public-sector developers",
+    "Security teams"
+   ],
+   "quick_example": null,
+   "tags": [
+    "security",
+    "Anthropic",
+    "GovCloud"
+   ],
+   "id": "74bd35bb1a"
+  },
+  {
+   "title": "DoorDash reduced LLM search costs by 98% without losing accuracy",
+   "url": "https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/",
+   "source": "Hacker News",
+   "category": "practice",
+   "published": "2026-11-30T18:11:45+00:00",
+   "text": "Hacker News discussion: 50 points, 8 comments.",
+   "weight": 1.0,
+   "points": 50,
+   "refs": [
+    {
+     "source": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=50703563",
+     "published": "2026-11-30T18:11:45+00:00"
+    },
+    {
+     "source": "careersatdoordash.com",
+     "url": "https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/",
+     "published": "2026-11-30T18:11:45+00:00"
+    }
+   ],
+   "score": 4.942,
+   "follow_up_of": null,
+   "headline": "DoorDash cuts LLM search costs by 98% without losing accuracy",
+   "summary": "This is a Hacker News discussion (50 points) of a DoorDash engineering post claiming a 98% reduction in LLM search costs without an accuracy loss. Technique details are not included in the source text.",
+   "why_it_matters": "It is a production case study in cost optimization. Worth reading before you scale any LLM-in-the-loop search or retrieval feature.",
+   "impact": "medium",
+   "action": "read",
+   "affects": [
+    "Search/RAG engineers"
+   ],
+   "quick_example": null,
+   "tags": [
+    "cost",
+    "search",
+    "case-study"
+   ],
+   "id": "88174a0783"
+  },
+  {
+   "title": "AI agents pose a risk to internal systems. Can the government help? - IT Brew",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1mWFpWczJKek1Jd0FuRjE3VFE3eExXV2J4bG5NLVVCTTZtR2s5MHo0RlNWelNidzktRkFlZFp4V0ZrWnBBTV9SWmZyc0c5azI2UUtNb2w1WDN3ZnJnb2NCeWVzUEllOXZPV1pZZA?oc=5",
+   "source": "IT Brew (via Google News)",
+   "category": "safety-policy",
+   "published": "2026-11-30T14:42:21+00:00",
+   "text": "AI agents pose a risk to internal systems. Can the government help? IT Brew",
+   "weight": 0.8,
+   "points": 0,
+   "refs": [
+    {
+     "source": "IT Brew (via Google News)",
+     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1mWFpWczJKek1Jd0FuRjE3VFE3eExXV2J4bG5NLVVCTTZtR2s5MHo0RlNWelNidzktRkFlZFp4V0ZrWnBBTV9SWmZyc0c5azI2UUtNb2w1WDN3ZnJnb2NCeWVzUEllOXZPV1pZZA?oc=5",
+     "published": "2026-11-30T14:42:21+00:00"
+    }
+   ],
+   "score": 3.687,
+   "follow_up_of": null,
+   "headline": "IT Brew: AI agents pose risks to internal systems, can government help?",
+   "summary": "An IT Brew article about the risks AI agents pose to internal systems and whether government can help. Only the headline is available.",
+   "why_it_matters": "It reflects growing pressure for guardrails on agent access to internal systems. Least-privilege tool design is becoming an expectation, not a nicety.",
+   "impact": "low",
+   "action": "read",
+   "affects": [
+    "Enterprise agent builders"
+   ],
+   "quick_example": null,
+   "tags": [
+    "security",
+    "policy",
+    "agents"
+   ],
+   "id": "4a78227e6a"
+  },
+  {
+   "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
+   "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+   "source": "Hugging Face Blog",
+   "category": "open-models",
+   "published": "2026-11-30T15:10:01+00:00",
+   "text": "",
+   "weight": 1.4,
+   "points": 0,
+   "refs": [
+    {
+     "source": "Hugging Face Blog",
+     "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+     "published": "2026-11-30T15:10:01+00:00"
+    }
+   ],
+   "score": 2.158,
+   "follow_up_of": null,
+   "headline": "Granite Docling V2: compact VLMs for end-to-end document conversion",
+   "summary": "A Hugging Face blog post introduces Granite Docling V2, compact vision-language models for end-to-end document conversion. The candidate text gives no further details.",
+   "why_it_matters": "Small document-conversion VLMs can replace brittle OCR-plus-parsing pipelines in RAG ingestion at low cost. Evaluate one on your own documents.",
    "impact": "medium",
    "action": "evaluate",
    "affects": [
-    "GitHub teams",
+    "RAG pipeline builders",
+    "Document AI teams"
+   ],
+   "quick_example": null,
+   "tags": [
+    "VLM",
+    "document-conversion",
+    "IBM",
+    "open-models"
+   ],
+   "id": "7d9b2122ca"
+  },
+  {
+   "title": "Introducing Olmicro: Small, efficient hybrid models built in the open",
+   "url": "https://huggingface.co/blog/allenai/olmicro",
+   "source": "Hugging Face Blog",
+   "category": "open-models",
+   "published": "2026-11-30T16:17:39+00:00",
+   "text": "",
+   "weight": 1.4,
+   "points": 0,
+   "refs": [
+    {
+     "source": "Hugging Face Blog",
+     "url": "https://huggingface.co/blog/allenai/olmicro",
+     "published": "2026-11-30T16:17:39+00:00"
+    }
+   ],
+   "score": 2.178,
+   "follow_up_of": null,
+   "headline": "Olmicro: small, efficient hybrid models built in the open",
+   "summary": "A Hugging Face blog post introduces Olmicro, a family of small, efficient hybrid models built in the open. The candidate text gives no further details.",
+   "why_it_matters": "Open small models are candidates for on-device or low-cost agent subtasks. Check their fit for routing or classification steps.",
+   "impact": "medium",
+   "action": "evaluate",
+   "affects": [
+    "SLM users",
+    "Edge deployments"
+   ],
+   "quick_example": null,
+   "tags": [
+    "SLM",
+    "hybrid-architecture",
+    "open-models"
+   ],
+   "id": "4dbb5820bd"
+  },
+  {
+   "title": "Navigating EU AI Act requirements for LLM fine-tuning on Amazon SageMaker AI",
+   "url": "https://aws.amazon.com/blogs/machine-learning/navigating-eu-ai-act-requirements-for-llm-fine-tuning-on-amazon-sagemaker-ai/",
+   "source": "AWS Machine Learning",
+   "category": "safety-policy",
+   "published": "2026-11-30T18:55:54+00:00",
+   "text": "In this post, we show you how to set up FLOPs tracking during LLM fine-tuning using the open source Fine-Tuning FLOPs Meter toolkit on Amazon SageMaker AI. You learn how to determine your compliance status with a single configuration flag and generate audit-ready documentation.",
+   "weight": 0.9,
+   "points": 0,
+   "refs": [
+    {
+     "source": "AWS Machine Learning",
+     "url": "https://aws.amazon.com/blogs/machine-learning/navigating-eu-ai-act-requirements-for-llm-fine-tuning-on-amazon-sagemaker-ai/",
+     "published": "2026-11-30T18:55:54+00:00"
+    }
+   ],
+   "score": 1.428,
+   "follow_up_of": null,
+   "headline": "AWS: tracking fine-tuning FLOPs for EU AI Act compliance on SageMaker",
+   "summary": "AWS shows how to set up FLOPs tracking during LLM fine-tuning with the open-source Fine-Tuning FLOPs Meter toolkit on SageMaker AI. A single configuration flag determines compliance status and generates audit-ready documentation.",
+   "why_it_matters": "If you fine-tune models for EU deployment, instrumenting compute now saves painful retroactive audits later.",
+   "impact": "medium",
+   "action": "read",
+   "affects": [
+    "SageMaker users",
+    "Teams fine-tuning LLMs for the EU"
+   ],
+   "quick_example": null,
+   "tags": [
+    "EU-AI-Act",
+    "compliance",
+    "fine-tuning",
+    "AWS"
+   ],
+   "id": "ab032c4e50"
+  },
+  {
+   "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
+   "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
+   "source": "TechCrunch AI",
+   "category": "platforms",
+   "published": "2026-11-30T13:47:50+00:00",
+   "text": "AWS says the AI agents within the tools, dubbed Quick, can play an active role in these tools.",
+   "weight": 1.1,
+   "points": 0,
+   "refs": [
+    {
+     "source": "TechCrunch AI",
+     "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
+     "published": "2026-11-30T13:47:50+00:00"
+    }
+   ],
+   "score": 5.033,
+   "follow_up_of": null,
+   "headline": "Amazon launches AI-native Docs, Sheets and Slides with Quick agents",
+   "summary": "Amazon is launching AI-native document, spreadsheet and presentation tools to challenge Microsoft and Google. AWS says the agents inside the tools, dubbed Quick, can play an active role in them.",
+   "why_it_matters": "Another major platform is embedding agents directly into productivity software. Watch whether it exposes integration points your agents can use.",
+   "impact": "low",
+   "action": "watch",
+   "affects": [
+    "AWS developers",
+    "Productivity integrations"
+   ],
+   "quick_example": null,
+   "tags": [
+    "AWS",
+    "productivity",
+    "agents"
+   ],
+   "id": "55ddde73d9"
+  },
+  {
+   "title": "Anthropic delays its next AI model as Amodei calls for laws to slow the frontier",
+   "url": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/",
+   "source": "TechCrunch AI",
+   "category": "industry",
+   "published": "2026-11-30T15:59:45+00:00",
+   "text": "Anthropic has delayed pretraining its next model six weeks, but critics say the company's lobbying and leaked draft bill tell a different story.",
+   "weight": 1.1,
+   "points": 0,
+   "refs": [
+    {
+     "source": "TechCrunch AI",
+     "url": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/",
+     "published": "2026-11-30T15:59:45+00:00"
+    }
+   ],
+   "score": 1.707,
+   "follow_up_of": null,
+   "headline": "Anthropic delays next model's pretraining six weeks; Amodei calls for frontier laws",
+   "summary": "Anthropic has delayed pretraining its next model by six weeks while Amodei calls for laws to slow the frontier. Critics argue that the company's lobbying and a leaked draft bill tell a different story.",
+   "why_it_matters": "Don't build your roadmap around an imminent next Claude generation. Plan on current models for now.",
+   "impact": "medium",
+   "action": "watch",
+   "affects": [
     "Claude users"
    ],
    "quick_example": null,
    "tags": [
-    "claude",
-    "code-review",
-    "github"
+    "Anthropic",
+    "policy",
+    "roadmap"
    ],
-   "id": "32ca1f700f"
+   "id": "0cfad3f069"
   },
   {
-   "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
-   "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
-   "source": "Hacker News",
+   "title": "Anthropic\u2019s Claude Output Can Be Installed as Software - WSJ",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNLUJxLW9ZUWtVc0pTOVo1N3NOOExIUU5SQXJmQ2tsMEJOek4zdmFjWHFLM25FWW1scWRSaThpYkFhSjBaYVRYUmFzWFUwcW8tck1hellEMDRvTGN4TFlLemFCZ1FLellGRDZhSlFHWU1zUXQtdmw5SWI5UmlEcTJRVUpISENrMHVZZExSalJSLVBMMTdONk9yeGtB?oc=5",
+   "source": "WSJ (via Google News)",
    "category": "platforms",
-   "published": "2026-11-29T10:46:31+00:00",
-   "text": "Hacker News discussion: 652 points, 317 comments.",
+   "published": "2026-11-30T17:28:06+00:00",
+   "text": "Anthropic\u2019s Claude Output Can Be Installed as Software WSJ",
    "weight": 1.0,
-   "points": 652,
+   "points": 0,
    "refs": [
     {
-     "source": "Hacker News discussion",
-     "url": "https://news.ycombinator.com/item?id=50686688",
-     "published": "2026-11-29T10:46:31+00:00"
-    },
-    {
-     "source": "github.com",
-     "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
-     "published": "2026-11-29T10:46:31+00:00"
+     "source": "WSJ (via Google News)",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNLUJxLW9ZUWtVc0pTOVo1N3NOOExIUU5SQXJmQ2tsMEJOek4zdmFjWHFLM25FWW1scWRSaThpYkFhSjBaYVRYUmFzWFUwcW8tck1hellEMDRvTGN4TFlLemFCZ1FLellGRDZhSlFHWU1zUXQtdmw5SWI5UmlEcTJRVUpISENrMHVZZExSalJSLVBMMTdONk9yeGtB?oc=5",
+     "published": "2026-11-30T17:28:06+00:00"
     }
    ],
-   "score": 8.894,
+   "score": 3.456,
    "follow_up_of": null,
-   "headline": "Google Antigravity ACP with 'custom-agent' reportedly consumes 4x quota per token",
-   "summary": "Hacker News discussion (652 points, 317 comments) of a GitHub report that Google Antigravity's ACP using \"custom-agent\" consumes 4x quota per token.",
-   "why_it_matters": "Measure quota burn per agent configuration before you standardize on custom agents in Antigravity.",
-   "impact": "medium",
-   "action": "watch",
+   "headline": "WSJ: Anthropic's Claude output can be installed as software",
+   "summary": "A WSJ article reports that output from Anthropic's Claude can be installed as software. Only the headline is available.",
+   "why_it_matters": "If generated artifacts become installable software, review supply-chain and code-signing practices for anything your agents produce.",
+   "impact": "low",
+   "action": "read",
    "affects": [
-    "Antigravity users",
-    "Gemini users"
+    "Claude users"
    ],
    "quick_example": null,
    "tags": [
-    "quota",
-    "google",
-    "acp"
+    "Anthropic",
+    "Claude",
+    "software-generation"
    ],
-   "id": "319c1a1713"
+   "id": "6ae9ff665b"
   },
   {
-   "title": "OpenAI cuts GPT-6.2 usage: Astra hits limits 40% faster, Sol 25% faster",
-   "url": "https://twitter.com/thsottiaux/status/2125784147889393806",
-   "source": "Hacker News",
-   "category": "models",
-   "published": "2026-11-26T03:36:58+00:00",
-   "text": "Hacker News discussion: 516 points, 280 comments.",
-   "weight": 1.0,
-   "points": 516,
+   "title": "Google backtracks on controversial AI training policy",
+   "url": "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/",
+   "source": "TechCrunch AI",
+   "category": "safety-policy",
+   "published": "2026-11-30T16:44:41+00:00",
+   "text": "The reversal follows criticism from consumer advocates and a law firm's investigation into Google's AI training practices.",
+   "weight": 1.1,
+   "points": 0,
    "refs": [
     {
-     "source": "twitter.com",
-     "url": "https://twitter.com/thsottiaux/status/2125784147889393806",
-     "published": "2026-11-26T03:36:58+00:00"
+     "source": "TechCrunch AI",
+     "url": "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/",
+     "published": "2026-11-30T16:44:41+00:00"
     }
    ],
-   "score": 7.054,
+   "score": 1.718,
    "follow_up_of": null,
-   "headline": "OpenAI reportedly cuts GPT-6.2 usage: Astra hits limits 40% faster",
-   "summary": "Hacker News discussion (516 points) of a report that GPT-6.2 Astra hits usage limits 40% faster and Sol 25% faster. Separately, TechCrunch reports OpenAI will introduce a single usage meter across ChatGPT as it merges Chat and Work, and heavy users may hit limits sooner.",
-   "why_it_matters": "Subscription-based agent workflows on GPT-6.2 may stall sooner. Budget for API usage or fallbacks for long-running tasks.",
-   "impact": "medium",
-   "action": "watch",
+   "headline": "Google backtracks on controversial AI training policy",
+   "summary": "Google reversed an AI training policy after criticism from consumer advocates and a law firm's investigation. Relatedly, a new setting lets users opt out of AI training while keeping their Search, Maps and Shopping history.",
+   "why_it_matters": "User-data consent for training is under scrutiny. Audit your own pipelines for opt-out handling.",
+   "impact": "low",
+   "action": "read",
    "affects": [
-    "ChatGPT/Codex users",
-    "GPT-6.2 users"
+    "Teams training on user data"
    ],
    "quick_example": null,
    "tags": [
-    "openai",
-    "rate-limits",
-    "pricing"
+    "privacy",
+    "training-data",
+    "Google"
    ],
-   "id": "244a3e8cb4"
+   "id": "b9f86688f0"
   },
   {
-   "title": "Google account banned due to Gemini usage?",
-   "url": "https://twitter.com/complex_maths/status/2126864616538165581",
+   "title": "We're rolling out a new model training control for Search Services History.",
+   "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
+   "source": "Google AI Blog",
+   "category": "safety-policy",
+   "published": "2026-11-30T15:00:00+00:00",
+   "text": "Manage your Google data with a new setting that lets you opt out of AI training while keeping your Search, Maps, and Shopping history. Update yours.",
+   "weight": 1.2,
+   "points": 0,
+   "refs": [
+    {
+     "source": "Google AI Blog",
+     "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
+     "published": "2026-11-30T15:00:00+00:00"
+    }
+   ],
+   "score": 1.848,
+   "follow_up_of": null,
+   "headline": "Google adds a setting to opt out of AI training while keeping history",
+   "summary": "Google is rolling out a model training control for Search Services History. It lets users opt out of AI training while keeping their Search, Maps and Shopping history.",
+   "why_it_matters": "It sets a precedent for separating data retention from training use, a pattern worth copying in your own products.",
+   "impact": "low",
+   "action": "read",
+   "affects": [
+    "Product teams handling user data"
+   ],
+   "quick_example": null,
+   "tags": [
+    "privacy",
+    "Google",
+    "opt-out"
+   ],
+   "id": "edc6d3799d"
+  },
+  {
+   "title": "AutoFA: Towards Targeted AI Improvement",
+   "url": "https://huggingface.co/blog/nvidia/autofa",
+   "source": "Hugging Face Blog",
+   "category": "research",
+   "published": "2026-11-30T13:56:10+00:00",
+   "text": "",
+   "weight": 1.4,
+   "points": 0,
+   "refs": [
+    {
+     "source": "Hugging Face Blog",
+     "url": "https://huggingface.co/blog/nvidia/autofa",
+     "published": "2026-11-30T13:56:10+00:00"
+    }
+   ],
+   "score": 2.138,
+   "follow_up_of": null,
+   "headline": "AutoFA: Towards Targeted AI Improvement",
+   "summary": "A Hugging Face blog post titled \"AutoFA: Towards Targeted AI Improvement\". The candidate text gives no further details.",
+   "why_it_matters": "Targeted model improvement methods could help fix specific agent failure modes without full retraining. Skim it to see whether it applies to you.",
+   "impact": "low",
+   "action": "read",
+   "affects": [],
+   "quick_example": null,
+   "tags": [
+    "research",
+    "model-improvement"
+   ],
+   "id": "39c5aa0c08"
+  },
+  {
+   "title": "Amazon plans to sell its Trainium AI chips directly to outside data centers starting in late 2027",
+   "url": "https://the-decoder.com/amazon-plans-to-sell-its-trainium-ai-chips-directly-to-outside-data-centers-starting-in-late-2027/",
+   "source": "The Decoder",
+   "category": "infra",
+   "published": "2026-11-30T13:56:35+00:00",
+   "text": "Amazon plans to sell its own AI chips directly to other companies to compete with Nvidia, AMD, and Google. The article Amazon plans to sell its Trainium AI chips directly to outside data centers starting in late 2027 appeared first on The Decoder .",
+   "weight": 1.1,
+   "points": 0,
+   "refs": [
+    {
+     "source": "The Decoder",
+     "url": "https://the-decoder.com/amazon-plans-to-sell-its-trainium-ai-chips-directly-to-outside-data-centers-starting-in-late-2027/",
+     "published": "2026-11-30T13:56:35+00:00"
+    }
+   ],
+   "score": 1.68,
+   "follow_up_of": null,
+   "headline": "Amazon to sell Trainium chips to outside data centers from late 2027",
+   "summary": "Amazon plans to sell its own AI chips directly to other companies, starting in late 2027, to compete with Nvidia, AMD and Google.",
+   "why_it_matters": "Accelerator choice for self-hosted inference could widen. Keep serving stacks portable across hardware.",
+   "impact": "low",
+   "action": "watch",
+   "affects": [
+    "Infra teams",
+    "Self-hosting inference"
+   ],
+   "quick_example": null,
+   "tags": [
+    "Trainium",
+    "hardware",
+    "AWS"
+   ],
+   "id": "efc2e26aba"
+  },
+  {
+   "title": "Nvidia tightens chip controls with new hires and tracking requirements",
+   "url": "https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements/",
+   "source": "TechCrunch AI",
+   "category": "industry",
+   "published": "2026-11-30T16:15:45+00:00",
+   "text": "\"We look forward to working with Congress and the Administration to combat smuggling and diversion,\" the company said.",
+   "weight": 1.1,
+   "points": 0,
+   "refs": [
+    {
+     "source": "TechCrunch AI",
+     "url": "https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements/",
+     "published": "2026-11-30T16:15:45+00:00"
+    }
+   ],
+   "score": 1.711,
+   "follow_up_of": null,
+   "headline": "Nvidia tightens chip controls with new hires and tracking requirements",
+   "summary": "Nvidia is adding hires and tracking requirements to combat smuggling and diversion of its chips. The company says it looks forward to working with Congress and the Administration. Separately, Gigabyte says servers reportedly found in China were shipped to a Malaysian customer.",
+   "why_it_matters": "Export enforcement may add friction to GPU procurement and resale in some regions.",
+   "impact": "low",
+   "action": "watch",
+   "affects": [
+    "GPU buyers"
+   ],
+   "quick_example": null,
+   "tags": [
+    "Nvidia",
+    "export-controls"
+   ],
+   "id": "16cce5f2ac"
+  },
+  {
+   "title": "South Korea clarifies when hiring an AI startup\u2019s team requires merger review - Superpower Daily",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNeDNjM2dPTzQzNkcxRFBZRlRKNmg0ajE2anY2cDF1dmZPWkJXeEtpMmdsa0pZcXByTG13OFRzZUhVSzBoRXNKbmVCaDZPczlleENnYm9KNEo5aWVrVVRmOTlqejItZ2kxcWw1Q1gzQU93OWJid18yNE96R21UQ2xJNG85N3dJUjlRMzBKSmlscUJmOGdQN3lhSWNObEY3Rldaa2M3RFBCRkI5cDFXWWE2ZA?oc=5",
+   "source": "Superpower Daily (via Google News)",
+   "category": "safety-policy",
+   "published": "2026-11-30T16:42:22+00:00",
+   "text": "South Korea clarifies when hiring an AI startup\u2019s team requires merger review Superpower Daily",
+   "weight": 0.8,
+   "points": 0,
+   "refs": [
+    {
+     "source": "Superpower Daily (via Google News)",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNeDNjM2dPTzQzNkcxRFBZRlRKNmg0ajE2anY2cDF1dmZPWkJXeEtpMmdsa0pZcXByTG13OFRzZUhVSzBoRXNKbmVCaDZPczlleENnYm9KNEo5aWVrVVRmOTlqejItZ2kxcWw1Q1gzQU93OWJid18yNE96R21UQ2xJNG85N3dJUjlRMzBKSmlscUJmOGdQN3lhSWNObEY3Rldaa2M3RFBCRkI5cDFXWWE2ZA?oc=5",
+     "published": "2026-11-30T16:42:22+00:00"
+    }
+   ],
+   "score": 1.249,
+   "follow_up_of": null,
+   "headline": "South Korea clarifies when AI team hires require merger review",
+   "summary": "South Korea has clarified when hiring an AI startup's team requires merger review. Other coverage describes it as tighter oversight of AI talent-acquisition deals. Only headlines are available.",
+   "why_it_matters": "Acqui-hire-style deals for AI teams face more regulatory scrutiny, which may affect the startups and tools you depend on.",
+   "impact": "low",
+   "action": "watch",
+   "affects": [
+    "AI startups"
+   ],
+   "quick_example": null,
+   "tags": [
+    "regulation",
+    "M&A",
+    "South Korea"
+   ],
+   "id": "2f3aca224a"
+  },
+  {
+   "title": "Apple strikes deals with news publishers to make Siri AI more useful",
+   "url": "https://techcrunch.com/2026/11/30/apple-strikes-deals-with-news-publishers-to-make-siri-ai-more-useful/",
+   "source": "TechCrunch AI",
+   "category": "industry",
+   "published": "2026-11-30T15:05:53+00:00",
+   "text": "As other AI companies face lawsuits over their use of news content, Apple is forging partnerships with major media brands and local outlets.",
+   "weight": 1.1,
+   "points": 0,
+   "refs": [
+    {
+     "source": "TechCrunch AI",
+     "url": "https://techcrunch.com/2026/11/30/apple-strikes-deals-with-news-publishers-to-make-siri-ai-more-useful/",
+     "published": "2026-11-30T15:05:53+00:00"
+    }
+   ],
+   "score": 1.695,
+   "follow_up_of": null,
+   "headline": "Apple signs news publisher deals to improve Siri AI",
+   "summary": "Apple is forging partnerships with major media brands and local outlets for Siri AI, while other AI companies face lawsuits over their use of news content.",
+   "why_it_matters": "Licensed content is becoming the norm for grounding assistants in news. Check the licensing of any news sources in your RAG corpora.",
+   "impact": "low",
+   "action": "watch",
+   "affects": [
+    "RAG builders using news content"
+   ],
+   "quick_example": null,
+   "tags": [
+    "Apple",
+    "licensing",
+    "Siri"
+   ],
+   "id": "272293a0d7"
+  },
+  {
+   "title": "Clearing an accused author took early drafts, emails, and interviews after an AI detector got it wrong",
+   "url": "https://the-decoder.com/clearing-an-accused-author-took-early-drafts-emails-and-interviews-after-an-ai-detector-got-it-wrong/",
+   "source": "The Decoder",
+   "category": "community",
+   "published": "2026-11-30T14:23:14+00:00",
+   "text": "After The Atlantic published allegations that his work was AI-generated, the Caine Prize committee investigated and cleared author Simbarashe Kundizeza. The committee didn't rely on AI detection tools like Pangram to reach its conclusion. Instead, the panel examined metadata, timestamps from early drafts, and email correspondence to verify that the writing was his own. Kundizeza has spoken out about the experience, saying the process effectively reversed the burden of proof and forced him to demonstrate that he hadn't used AI. The article Clearing an accused author took early drafts, emails, and interviews after an AI detector got it wrong appeared first on The Decoder .",
+   "weight": 1.1,
+   "points": 0,
+   "refs": [
+    {
+     "source": "The Decoder",
+     "url": "https://the-decoder.com/clearing-an-accused-author-took-early-drafts-emails-and-interviews-after-an-ai-detector-got-it-wrong/",
+     "published": "2026-11-30T14:23:14+00:00"
+    }
+   ],
+   "score": 1.685,
+   "follow_up_of": null,
+   "headline": "Author cleared via drafts and emails after AI detector got it wrong",
+   "summary": "The Caine Prize committee cleared author Simbarashe Kundizeza after allegations that his work was AI-generated. It relied on metadata, draft timestamps and email correspondence rather than AI detectors like Pangram. Kundizeza said the process reversed the burden of proof.",
+   "why_it_matters": "Don't ship AI-detector scores as authoritative decisions. Design workflows around provenance evidence instead.",
+   "impact": "low",
+   "action": "read",
+   "affects": [
+    "Trust & safety teams"
+   ],
+   "quick_example": null,
+   "tags": [
+    "AI-detection",
+    "provenance"
+   ],
+   "id": "44217cf16e"
+  },
+  {
+   "title": "New AI-driven chemistry discovery points the way to \u2018alien science\u2019",
+   "url": "https://techcrunch.com/2026/11/30/new-ai-driven-chemistry-discovery-points-the-way-to-alien-science/",
+   "source": "TechCrunch AI",
+   "category": "research",
+   "published": "2026-11-30T17:00:00+00:00",
+   "text": "Google and Molecule.one used AI to discover a commercially relevant chemical reaction, showing the potential for automated laboratories to upend everything from drug discovery to materials science.",
+   "weight": 1.1,
+   "points": 0,
+   "refs": [
+    {
+     "source": "TechCrunch AI",
+     "url": "https://techcrunch.com/2026/11/30/new-ai-driven-chemistry-discovery-points-the-way-to-alien-science/",
+     "published": "2026-11-30T17:00:00+00:00"
+    }
+   ],
+   "score": 1.721,
+   "follow_up_of": null,
+   "headline": "Google and Molecule.one use AI to discover a commercially relevant reaction",
+   "summary": "Google and Molecule.one used AI to discover a commercially relevant chemical reaction. The result points to automated laboratories that could upend drug discovery and materials science.",
+   "why_it_matters": "It is an example of AI-driven discovery loops in science, relevant if you build agents that orchestrate lab or simulation tools.",
+   "impact": "low",
+   "action": "read",
+   "affects": [
+    "Scientific agent builders"
+   ],
+   "quick_example": null,
+   "tags": [
+    "science",
+    "automated-labs",
+    "Google"
+   ],
+   "id": "bb93a52328"
+  },
+  {
+   "title": "Uncovering Hidden TCP Throttling in the Linux Kernel",
+   "url": "https://www.cdn77.com/blog/debugging-nginx-linux-contribution",
    "source": "Hacker News",
-   "category": "platforms",
-   "published": "2026-11-29T14:01:07+00:00",
-   "text": "Hacker News discussion: 593 points, 373 comments.",
+   "category": "infra",
+   "published": "2026-11-30T13:15:32+00:00",
+   "text": "Hacker News discussion: 223 points, 26 comments.",
    "weight": 1.0,
-   "points": 593,
+   "points": 223,
    "refs": [
     {
      "source": "Hacker News discussion",
-     "url": "https://news.ycombinator.com/item?id=50687973",
-     "published": "2026-11-29T14:01:07+00:00"
+     "url": "https://news.ycombinator.com/item?id=50699391",
+     "published": "2026-11-30T13:15:32+00:00"
     },
     {
-     "source": "twitter.com",
-     "url": "https://twitter.com/complex_maths/status/2126864616538165581",
-     "published": "2026-11-29T14:01:07+00:00"
+     "source": "cdn77.com",
+     "url": "https://www.cdn77.com/blog/debugging-nginx-linux-contribution",
+     "published": "2026-11-30T13:15:32+00:00"
     }
    ],
-   "score": 7.848,
+   "score": 5.844,
    "follow_up_of": null,
-   "headline": "Google account banned due to Gemini usage?",
-   "summary": "Hacker News discussion: 593 points, 373 comments.",
-   "why_it_matters": "Keep Gemini API keys in dedicated projects and accounts separate from your primary Google identity, and scan repos for leaked keys.",
-   "impact": "medium",
-   "action": "review security",
+   "headline": "Uncovering Hidden TCP Throttling in the Linux Kernel",
+   "summary": "Hacker News discussion: 223 points, 26 comments.",
+   "why_it_matters": "If streaming LLM responses or model downloads are unexpectedly slow on Linux hosts, kernel-level throttling is worth ruling out.",
+   "impact": "low",
+   "action": "read",
    "affects": [
-    "Gemini API users"
+    "Inference serving operators"
    ],
    "quick_example": null,
    "tags": [
     "auto-excerpt",
-    "gemini",
-    "account-security",
-    "api-keys"
+    "linux",
+    "networking",
+    "infra"
    ],
-   "id": "df7354f989"
-  },
-  {
-   "title": "Google Will Make AI Agents Use Its MCP Servers. The Gmail One Can't Send Email",
-   "url": "https://techstackups.com/articles/google-workspace-ai-agents-mcp/",
-   "source": "Hacker News",
-   "category": "protocols",
-   "published": "2026-11-26T09:44:23+00:00",
-   "text": "Hacker News discussion: 427 points, 339 comments.",
-   "weight": 1.0,
-   "points": 427,
-   "refs": [
-    {
-     "source": "techstackups.com",
-     "url": "https://techstackups.com/articles/google-workspace-ai-agents-mcp/",
-     "published": "2026-11-26T09:44:23+00:00"
-    }
-   ],
-   "score": 9.777,
-   "follow_up_of": null,
-   "headline": "Google will route agents through its MCP servers; Gmail server reportedly can't send email",
-   "summary": "Hacker News discussion (427 points, 339 comments) of a techstackups.com article. It reports that Google will make AI agents use its MCP servers and that the Gmail MCP server cannot send email.",
-   "why_it_matters": "Check official MCP servers' actual tool coverage before designing agent workflows around them. Capability gaps may force a different integration path.",
-   "impact": "medium",
-   "action": "read",
-   "affects": [
-    "MCP client developers",
-    "Google Workspace integrators"
-   ],
-   "quick_example": null,
-   "tags": [
-    "mcp",
-    "google",
-    "gmail"
-   ],
-   "id": "6f6a6b07f1"
-  },
-  {
-   "title": "Microsoft details how state-backed hackers use the ARTEX AI framework to automate cyberattacks - The Decoder",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNblI5Z0NxX2ZNTkVJdzM4aTVWaXMzemdBTWk1Rzg1cWFtdktlQzk4Tml3c013VUo0M0l3UjJ2UDktVmFtQm1VWHFhUDlQbUZ3dlVDMHVwU2t6TDdwSEN6WVFzaWJhTFJhaE1abFgyRGZjNWhrMmczNDNrMkNsV1R6NHhVWF9iTmxPQmppNExwU0FCd3lKcTg5b09ZV21JeWZXS1laZjhkRU1BZzFPUnBkWVU4d1dGbUtaNjdj?oc=5",
-   "source": "The Decoder (via Google News)",
-   "category": "safety-policy",
-   "published": "2026-11-26T11:30:06+00:00",
-   "text": "Microsoft details how state-backed hackers use the ARTEX AI framework to automate cyberattacks The Decoder",
-   "weight": 0.8,
-   "points": 0,
-   "refs": [
-    {
-     "source": "The Decoder (via Google News)",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNblI5Z0NxX2ZNTkVJdzM4aTVWaXMzemdBTWk1Rzg1cWFtdktlQzk4Tml3c013VUo0M0l3UjJ2UDktVmFtQm1VWHFhUDlQbUZ3dlVDMHVwU2t6TDdwSEN6WVFzaWJhTFJhaE1abFgyRGZjNWhrMmczNDNrMkNsV1R6NHhVWF9iTmxPQmppNExwU0FCd3lKcTg5b09ZV21JeWZXS1laZjhkRU1BZzFPUnBkWVU4d1dGbUtaNjdj?oc=5",
-     "published": "2026-11-26T11:30:06+00:00"
-    }
-   ],
-   "score": 2.424,
-   "follow_up_of": null,
-   "headline": "Microsoft details state-backed hackers using ARTEX agentic framework",
-   "summary": "Microsoft published guidance for defenders on ARTEX, an agentic AI framework threat actors abuse. Other outlets report it automates attacks from reconnaissance to privileged access and that Chinese and North Korean state hackers have adopted it.",
-   "why_it_matters": "Agentic attack automation raises the bar for monitoring privileged access. Read Microsoft's guidance if you run agent infrastructure with broad permissions.",
-   "impact": "medium",
-   "action": "read",
-   "affects": [
-    "security teams"
-   ],
-   "quick_example": null,
-   "tags": [
-    "security",
-    "threat-intel",
-    "artex"
-   ],
-   "id": "78116fcce8"
-  },
-  {
-   "title": "Google ADK v2.15.1 released",
-   "url": "https://github.com/google/adk-python/releases/tag/v2.15.1",
-   "source": "GitHub releases \u00b7 google/adk-python",
-   "category": "frameworks",
-   "published": "2026-11-25T01:01:43+00:00",
-   "text": "[v2.15.1] ## [2.15.1](https://github.com/google/adk-python/compare/v2.15.0...v2.15.1) (2026-11-24) ### Highlights This release focuses on stability and integration bug fixes across model sampling, agent-to-agent streaming, tool call validation, and instruction routing. * **Models**: Maintain compatibility across Anthropic SDK versions 1.x and 2.x when configuring Claude sampling settings. ([debf43d](https://github.com/google/adk-python/commit/debf43da4571dd8ba52a663d96e5ae2601030212)) * **A2A**: Fix streamed output persistence behavior for RemoteA2aAgent calls to prevent incomplete output states. ([c4bdc84](https://github.com/google/adk-python/commit/c4bdc846f2646549425f5ac5d98ea0eb7faebd96)) * **Tools**: Improve error reporting when Apigee tool calls receive arguments that are not JSON objects. ([6a4ba6a](https://github.com/google/adk-python/commit/6a4ba6adfd01d1c727729b4d6b05e93e23c454c7)) * **R\u2026",
-   "weight": 1.2,
-   "points": 0,
-   "refs": [
-    {
-     "source": "GitHub release v2.15.1",
-     "url": "https://github.com/google/adk-python/releases/tag/v2.15.1",
-     "published": "2026-11-25T01:01:43Z"
-    }
-   ],
-   "score": 9.277,
-   "follow_up_of": null,
-   "headline": "Google ADK 2.15.1 fixes A2A streaming, Claude sampling compatibility",
-   "summary": "ADK v2.15.1 is a stability release with fixes across model sampling, agent-to-agent streaming, tool call validation and instruction routing. It keeps compatibility with Anthropic SDK 1.x and 2.x when configuring Claude sampling, and it fixes streamed output persistence for RemoteA2aAgent calls.",
-   "why_it_matters": "Upgrade if you use RemoteA2aAgent with streaming or run Claude through ADK, since both paths had output or config issues.",
-   "impact": "low",
-   "action": "upgrade",
-   "affects": [
-    "Google ADK users",
-    "A2A users"
-   ],
-   "quick_example": null,
-   "tags": [
-    "adk",
-    "a2a",
-    "release"
-   ],
-   "id": "d772c420c4"
-  },
-  {
-   "title": "ByteDance Researchers Open-Sources Laminar, an Async Reinforcement Learning RL Post-Training Framework",
-   "url": "https://www.marktechpost.com/2026/11/24/bytedance-seed-laminar-async-rl-post-training-framework/",
-   "source": "MarkTechPost",
-   "category": "research",
-   "published": "2026-11-25T05:42:05+00:00",
-   "text": "Laminar is an open-source asynchronous RL post-training framework from HKU and ByteDance Seed researchers. It decouples rollout, training and weight sync, and lifted Qwen3-Coder-30B-A3B to 52.2% on SWE-bench Verified. The post ByteDance Researchers Open-Sources Laminar, an Async Reinforcement Learning RL Post-Training Framework appeared first on MarkTechPost .",
-   "weight": 0.8,
-   "points": 0,
-   "refs": [
-    {
-     "source": "MarkTechPost",
-     "url": "https://www.marktechpost.com/2026/11/24/bytedance-seed-laminar-async-rl-post-training-framework/",
-     "published": "2026-11-25T05:42:05+00:00"
-    }
-   ],
-   "score": 3.194,
-   "follow_up_of": null,
-   "headline": "ByteDance and HKU open-source Laminar async RL post-training framework",
-   "summary": "Laminar is an open-source asynchronous RL post-training framework from HKU and ByteDance Seed researchers. It decouples rollout, training and weight sync. It lifted Qwen3-Coder-30B-A3B to 52.2% on SWE-bench Verified.",
-   "why_it_matters": "If you RL-tune smaller open models for coding agents, Laminar's async design is worth evaluating against your current training stack.",
-   "impact": "medium",
-   "action": "evaluate",
-   "affects": [
-    "model fine-tuners",
-    "coding agent builders"
-   ],
-   "quick_example": null,
-   "tags": [
-    "rl",
-    "post-training",
-    "open-source"
-   ],
-   "id": "ab51e7b113"
-  },
-  {
-   "title": "Sakana AI Releases Namazu Small, a 30B Model Built on Nemotron 3 Nano",
-   "url": "https://www.marktechpost.com/2026/11/26/sakana-ai-namazu-small-30b-nemotron-3-nano/",
-   "source": "MarkTechPost",
-   "category": "open-models",
-   "published": "2026-11-26T22:06:40+00:00",
-   "text": "Sakana AI released Sakana Namazu Small, a 30B-A3B reasoning model built on NVIDIA Nemotron 3 Nano. It averages 60.1 across 25 benchmarks, ahead of the 120B Nemotron 3 Super at 56.2. The post Sakana AI Releases Namazu Small, a 30B Model Built on Nemotron 3 Nano appeared first on MarkTechPost .",
-   "weight": 0.8,
-   "points": 0,
-   "refs": [
-    {
-     "source": "MarkTechPost",
-     "url": "https://www.marktechpost.com/2026/11/26/sakana-ai-namazu-small-30b-nemotron-3-nano/",
-     "published": "2026-11-26T22:06:40+00:00"
-    }
-   ],
-   "score": 5.141,
-   "follow_up_of": null,
-   "headline": "Sakana AI releases Namazu Small, a 30B-A3B model on Nemotron 3 Nano",
-   "summary": "Sakana AI released Namazu Small, a 30B-A3B reasoning model built on NVIDIA Nemotron 3 Nano. It averages 60.1 across 25 benchmarks, ahead of the 120B Nemotron 3 Super at 56.2.",
-   "why_it_matters": "A 3B-active reasoning model that beats a larger sibling is a cheap candidate for local or high-volume agent steps.",
-   "impact": "medium",
-   "action": "evaluate",
-   "affects": [
-    "local inference users"
-   ],
-   "quick_example": null,
-   "tags": [
-    "sakana",
-    "moe",
-    "reasoning"
-   ],
-   "id": "95208cab72"
-  },
-  {
-   "title": "Ant Group Releases LingSante-3.1-flash: An Open-Weight MoE Model with 560B Total Parameters and 25B Activations per Token",
-   "url": "https://www.marktechpost.com/2026/11/28/ant-group-lingsante-3-1-flash-open-source-medical-ai/",
-   "source": "MarkTechPost",
-   "category": "open-models",
-   "published": "2026-11-28T09:45:33+00:00",
-   "text": "Ant Group's Afu team open-sourced LingSante-3.1-flash, a 560B-parameter MoE medical AI model with 25B active parameters, a 1M-token context and an MIT license. It ranks first among open models on InclusionMed. The post Ant Group Releases LingSante-3.1-flash: An Open-Weight MoE Model with 560B Total Parameters and 25B Activations per Token appeared first on MarkTechPost .",
-   "weight": 0.8,
-   "points": 0,
-   "refs": [
-    {
-     "source": "MarkTechPost",
-     "url": "https://www.marktechpost.com/2026/11/28/ant-group-lingsante-3-1-flash-open-source-medical-ai/",
-     "published": "2026-11-28T09:45:33+00:00"
-    }
-   ],
-   "score": 4.627,
-   "follow_up_of": null,
-   "headline": "Ant Group open-sources LingSante-3.1-flash, MIT-licensed 560B medical MoE",
-   "summary": "Ant Group's Afu team open-sourced LingSante-3.1-flash, a 560B-parameter MoE medical model with 25B active parameters, a 1M-token context and an MIT license. It ranks first among open models on InclusionMed.",
-   "why_it_matters": "Healthcare agent builders get a permissively licensed, long-context domain model to evaluate against general-purpose models.",
-   "impact": "low",
-   "action": "evaluate",
-   "affects": [
-    "healthcare AI developers"
-   ],
-   "quick_example": null,
-   "tags": [
-    "medical",
-    "moe",
-    "open-weights"
-   ],
-   "id": "ae4039eff4"
-  },
-  {
-   "title": "LlamaIndex Releases OCRia-nano-1: 8.1M-Parameter OCR Model for CPUs",
-   "url": "https://www.marktechpost.com/2026/11/28/lamaindex-ocria-nano-1-cpu-document-parser/",
-   "source": "MarkTechPost",
-   "category": "open-models",
-   "published": "2026-11-29T05:22:39+00:00",
-   "text": "LlamaIndex released OCRia-nano-1, an 8.1M-parameter open-weights OCR model that runs inside LiteParse on CPU. It reads text, rebuilds tables and recovers layout, scoring 59.2 on ParseBench-2 at 426 ms per page. The post LlamaIndex Releases OCRia-nano-1: 8.1M-Parameter OCR Model for CPUs appeared first on MarkTechPost .",
-   "weight": 0.8,
-   "points": 0,
-   "refs": [
-    {
-     "source": "MarkTechPost",
-     "url": "https://www.marktechpost.com/2026/11/28/lamaindex-ocria-nano-1-cpu-document-parser/",
-     "published": "2026-11-29T05:22:39+00:00"
-    }
-   ],
-   "score": 6.232,
-   "follow_up_of": null,
-   "headline": "LlamaIndex releases OCRia-nano-1, an 8.1M-parameter OCR model for CPUs",
-   "summary": "LlamaIndex released OCRia-nano-1, an 8.1M-parameter open-weights OCR model that runs inside LiteParse on CPU. It reads text, rebuilds tables and recovers layout, scoring 59.2 on ParseBench-2 at 426 ms per page.",
-   "why_it_matters": "Document ingestion for RAG or agents can run on CPU without a VLM call. Compare quality against your current parser on your own documents.",
-   "impact": "medium",
-   "action": "try it",
-   "affects": [
-    "LlamaIndex users",
-    "RAG pipeline builders"
-   ],
-   "quick_example": null,
-   "tags": [
-    "ocr",
-    "document-parsing",
-    "llamaindex"
-   ],
-   "id": "e37f5bab72"
-  },
-  {
-   "title": "LangGraph cli==0.4.44 released",
-   "url": "https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.4.44",
-   "source": "GitHub releases \u00b7 langchain-ai/langgraph",
-   "category": "frameworks",
-   "published": "2026-11-25T20:52:34+00:00",
-   "text": "[cli==0.4.44] Changes since cli==0.4.43 * feat(cli): add url to deploy list --json (#9793) * release(cli): 0.4.44 (#9794) * fix(cli): omit an empty secrets list when updating a deployment (#9737) * chore(deps): bump opentelemetry-api from 1.45.1 to 1.45.2 in /libs/cli (#9695) * feat(cli): deploy to BYOC data planes with only an API key (#9692)",
-   "weight": 1.2,
-   "points": 0,
-   "refs": [
-    {
-     "source": "GitHub release cli==0.4.44",
-     "url": "https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.4.44",
-     "published": "2026-11-25T20:52:34Z"
-    }
-   ],
-   "score": 8.22,
-   "follow_up_of": null,
-   "headline": "LangGraph CLI 0.4.44 deploys to BYOC data planes with only an API key",
-   "summary": "LangGraph cli==0.4.44 adds deployment to BYOC data planes with only an API key and adds a url field to deploy list --json. It also fixes sending an empty secrets list when updating a deployment.",
-   "why_it_matters": "Simplifies scripted deployments to self-hosted data planes. The JSON url field helps CI pipelines find deployed endpoints.",
-   "impact": "low",
-   "action": "upgrade",
-   "affects": [
-    "LangGraph users"
-   ],
-   "quick_example": null,
-   "tags": [
-    "langgraph",
-    "deployment",
-    "cli"
-   ],
-   "id": "7a4f9d0d8c"
-  },
-  {
-   "title": "CrewAI 1.15.47 released (3 releases this period)",
-   "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.47",
-   "source": "GitHub releases \u00b7 crewAIInc/crewAI",
-   "category": "frameworks",
-   "published": "2026-11-30T13:42:56+00:00",
-   "text": "[1.15.47] ## What's Changed ### Documentation - Update snapshot and changelog for v1.15.46 ### Other Changes - Update litellm model catalog for v1.15.47 ## Contributors @joaomdmoura [1.15.46] ## What's Changed ### Features - Add Jev Choice decision tool - Create a temporary account when deploy or evals need a login - Answer human feedback in chat and skip classification for exact options - Give conversational agents a typed state - Let chat callers set listed state fields - Record how the saved login renews or ends - Evaluate without the sharing question when logged in - Explain why the login opens a browser and record how it ends - Keep the crewai login signed in with a refresh token - Add Flow.install_persistence for late-bound backends - Offer crewai login when a signed-out crewai eval needs an account - Name the flow method on ArtifactCreatedEvent ### Bug Fixes - Stop mutating caller headers and record api_key - Record a trace decline only when a person was asked - Read Bedrock Converse usage keys in UsageMetrics.from_provider_dict - Report deploy list API errors instead \u2026 [1.15.45] ## What's Changed ### Features - Add ability to save HTML or markdown output as a PDF artifact. ### Bug Fixes - Fix dependency issue by bumping e2b for Python >=3.11 to pull patched wcmatch. - Wrap file-like inputs in `normalize_input_files`. - Reject negative checkpoint prune retention counts. - Report MongoDB tool's real environment variables. - Enable Bedrock S3 uploads with `prefer_upload`. - Validate foreign models against the target schema. - Preserve narrow dimensions when resizing images. - Reject empty credentials and use constant-time comparison in server authentication. - Make `HyperbrowserLoadTool` parameters optional in its schema. - Keep fields with explicit non-null defaults as non-nullable. - Maintain a streamed Azure delta when its chunk also carries usage. - Reject non-positive text chunk sizes. - Drop credentials on cross-origin redirects. - Stop chunking once a ch",
-   "weight": 1.2,
-   "points": 0,
-   "refs": [
-    {
-     "source": "GitHub release 1.15.47",
-     "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.47",
-     "published": "2026-11-30T13:42:56Z"
-    },
-    {
-     "source": "GitHub release 1.15.46",
-     "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.46",
-     "published": "2026-11-30T10:30:21Z"
-    },
-    {
-     "source": "GitHub release 1.15.45",
-     "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.45",
-     "published": "2026-11-24T03:54:54Z"
-    }
-   ],
-   "score": 18.133,
-   "follow_up_of": null,
-   "headline": "CrewAI 1.15.46 adds typed state for conversational agents and persistent login",
-   "summary": "CrewAI shipped three releases. 1.15.46 adds typed state for conversational agents, lets chat callers set listed state fields, and adds a Jev Choice decision tool. It also keeps crewai login signed in with a refresh token. 1.15.47 updates the litellm model catalog.",
-   "why_it_matters": "Typed conversational state reduces ad-hoc dict handling in chat agents, so consider migrating state definitions after upgrading.",
-   "impact": "low",
-   "action": "upgrade",
-   "affects": [
-    "CrewAI users"
-   ],
-   "quick_example": null,
-   "tags": [
-    "crewai",
-    "release",
-    "state"
-   ],
-   "id": "b6c9f09d46"
-  },
-  {
-   "title": "OpenAI Agents SDK v0.26.1 released (3 releases this period)",
-   "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.1",
-   "source": "GitHub releases \u00b7 openai/openai-agents-python",
-   "category": "frameworks",
-   "published": "2026-11-30T18:53:08+00:00",
-   "text": "[v0.26.1] ## [0.26.1](https://github.com/openai/openai-agents-python/compare/v0.26.0...v0.26.1) (2026-11-30) ### Bug Fixes * **deps:** update httpx2 requirement from >=2.16.0 to >=2.16.2 in /examples/realtime/twilio ([#6196](https://github.com/openai/openai-agents-python/issues/6196)) ([cd68216](https://github.com/openai/openai-agents-python/commit/cd68216a09844ba37fc5e0bcaf56a07121ae251c)) * **deps:** update httpx2 requirement from >=2.16.0 to >=2.16.2 in /examples/realtime/twilio_sip ([#6198](https://github.com/openai/openai-agents-python/issues/6198)) ([0d10b5d](https://github.com/openai/openai-agents-python/commit/0d10b5d5a619103b0c2256c596816b74dbdd1aa4)) * **deps:** update httpx2 requirement in /examples/realtime/twilio ([cd68216](https://github.com/openai/openai-agents-python/commit/cd68216a09844ba37fc5e0bcaf56a07121ae251c)) * **deps:** update httpx2 requirement in /examples/realtime/twilio\u2026 [v0.26.0] ## [0.26.0](https://github.com/openai/openai-agents-python/compare/v0.25.0...v0.26.0) (2026-11-24) ### Features * Upgrade the GPT-Live demo to 1.1 ([6c4e4a2](https://github.com/openai/openai-agents-python/commit/6c4e4a29cd08eef454db6980d74da6afc8939d24)) ### Bug Fixes * allow SDK 0.25 in the external provider example ([#6068](https://github.com/openai/openai-agents-python/issues/6068)) ([9b17858](https://github.com/openai/openai-agents-python/commit/9b17858afb5b45f48bbf695cc7c8f34778425156)) * apply the Docker removal CPU limit to path inspection ([14d13f4](https://github.com/openai/openai-agents-python/commit/14d13f468b0da7e6b721379200bd150cea60add1)) * bound TAR path validation work per component ([abc55bd](https://github.com/openai/openai-agents-python/commit/abc55bd1b3d1b942b5c227545247dad23d104e99)) * check Realtime output guardrails at turn completion ([dc84a13](https://github.com/\u2026 [v1.0.0-alpha.2] # Agents SDK v1.0.0-alpha.2 ## Highlights - Resume conversations and pending approvals across workers with Responses or Codex. - Recover supported native Codex",
-   "weight": 1.2,
-   "points": 0,
-   "refs": [
-    {
-     "source": "GitHub release v0.26.1",
-     "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.1",
-     "published": "2026-11-30T18:53:08Z"
-    },
-    {
-     "source": "GitHub release v0.26.0",
-     "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.0",
-     "published": "2026-11-24T03:15:47Z"
-    },
-    {
-     "source": "GitHub release v1.0.0-alpha.2",
-     "url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.2",
-     "published": "2026-11-23T20:11:07Z"
-    }
-   ],
-   "score": 14.925,
-   "follow_up_of": null,
-   "headline": "OpenAI Agents SDK ships v0.26.1 alongside v1.0.0-alpha.2",
-   "summary": "The OpenAI Agents SDK had three releases this period: v0.26.0, v0.26.1 and v1.0.0-alpha.2. The v0.26.1 notes show dependency bumps (httpx2 to >=2.16.2) in the realtime Twilio examples.",
-   "why_it_matters": "A 1.0 alpha line exists. Pin your version and watch for breaking changes before 1.0 goes stable.",
-   "impact": "low",
-   "action": "watch",
-   "affects": [
-    "OpenAI Agents SDK users"
-   ],
-   "quick_example": null,
-   "tags": [
-    "openai-agents-sdk",
-    "release"
-   ],
-   "id": "6db54d025f"
-  },
-  {
-   "title": "Ollama v0.40.20-rc0 released (3 releases this period)",
-   "url": "https://github.com/ollama/ollama/releases/tag/v0.40.20-rc0",
-   "source": "GitHub releases \u00b7 ollama/ollama",
-   "category": "infra",
-   "published": "2026-11-28T23:06:39+00:00",
-   "text": "[v0.40.20-rc0] ## What's Changed * bump llama-server by @pdevine in https://github.com/ollama/ollama/pull/19953 **Full Changelog**: https://github.com/ollama/ollama/compare/v0.40.19...v0.40.20-rc0 [v0.40.19] ## What's Changed * inkling2: faster short histories, draft proposals and conv snapshots by @dhiltgen in https://github.com/ollama/ollama/pull/19881 * mlxrunner: compact Engram history buffers by @pdevine in https://github.com/ollama/ollama/pull/19913 * bump llama-server by @pdevine in https://github.com/ollama/ollama/pull/19917 **Full Changelog**: https://github.com/ollama/ollama/compare/v0.40.18...v0.40.19-rc0 [v0.40.18] ## What's Changed * mlx: fuse Inkling residual mixing on Metal by @dhiltgen in https://github.com/ollama/ollama/pull/19808 * mlxrunner: share tensor helpers and model setup across architectures by @jaingaurav in https://github.com/ollama/ollama/pull/19805 * llama.cpp: version bump b12651 + remove jetpack5 support by @pdevine in https://github.com/ollama/ollama/pull/19865 * inkling2: faster Metal decode, prefill and draft rounds by @dhiltgen in https://github.com/ollama/ollama/pull/19843 **Full Changelog**: https://github.com/ollama/ollama/compare/v0.40.17...v0.40.18-rc0",
-   "weight": 0.8,
-   "points": 0,
-   "refs": [
-    {
-     "source": "GitHub release v0.40.20-rc0",
-     "url": "https://github.com/ollama/ollama/releases/tag/v0.40.20-rc0",
-     "published": "2026-11-28T23:06:39Z"
-    },
-    {
-     "source": "GitHub release v0.40.19",
-     "url": "https://github.com/ollama/ollama/releases/tag/v0.40.19",
-     "published": "2026-11-26T17:52:02Z"
-    },
-    {
-     "source": "GitHub release v0.40.18",
-     "url": "https://github.com/ollama/ollama/releases/tag/v0.40.18",
-     "published": "2026-11-24T04:18:13Z"
-    }
-   ],
-   "score": 6.679,
-   "follow_up_of": null,
-   "headline": "Ollama 0.40.19 speeds up Inkling 2 and compacts Engram buffers on MLX",
-   "summary": "Ollama shipped v0.40.18, v0.40.19 and v0.40.20-rc0. Changes include faster short histories, draft proposals and conv snapshots for Inkling 2, compacted Engram history buffers in mlxrunner, fused Inkling residual mixing on Metal, and llama-server bumps.",
-   "why_it_matters": "If you run Inkling 2 locally, especially on Apple Silicon, upgrade for these model-specific speedups.",
-   "impact": "low",
-   "action": "upgrade",
-   "affects": [
-    "Ollama users",
-    "Apple Silicon users"
-   ],
-   "quick_example": null,
-   "tags": [
-    "ollama",
-    "local-inference",
-    "mlx"
-   ],
-   "id": "60305c6cb6"
-  },
-  {
-   "title": "Keeping the Agent Out of the Hot Loop: Self-Healing DFT Workflows Across HPC Centers",
-   "url": "https://arxiv.org/abs/2611.34958",
-   "source": "arXiv cs.MA (multi-agent)",
-   "category": "research",
-   "published": "2026-11-30T05:00:00+00:00",
-   "text": "arXiv:2611.34958v1 Announce Type: cross Abstract: High-throughput Density Functional Theory (DFT) workflows are widely used in computational chemistry, materials science, and condensed matter physics, but large-scale runs still require substantial human intervention when calculations, workflow daemons, queues, or archival steps fail. LLM agents can help reduce this supervision, but our deployment experience shows that giving them direct control to launch, cancel, or modify jobs risks wasting expensive compute or human debugging time. Motivated by this, we introduce LeDFTBuddy, an agentic monitoring and build workflow that helps construct a deterministic self-healing control plane while keeping LLM agents outside the production hot path. LeDFTBuddy observes the workflow state through typed read-only tools, diagnoses unresolved incidents, writes issues and draft PRs, and routes proposed fixes through adversarial review and human approval before deployment. The multi-agent workflow helped build and harden a deterministic outer loop for common DFT workflow failures and provide a queue migration policy across computational infrastructure for stalled jobs. Across multiple hardware partit\u2026",
-   "weight": 0.6,
-   "points": 0,
-   "refs": [
-    {
-     "source": "arXiv cs.MA (multi-agent)",
-     "url": "https://arxiv.org/abs/2611.34958",
-     "published": "2026-11-30T05:00:00+00:00"
-    }
-   ],
-   "score": 3.448,
-   "follow_up_of": null,
-   "headline": "Research: keep LLM agents out of the hot loop for HPC workflows",
-   "summary": "The paper introduces LeDFTBuddy, an agentic monitoring and build workflow for high-throughput DFT runs across HPC centers. The authors' deployment experience showed that giving agents direct control to launch, cancel or modify jobs risked wasting compute or debugging time. They use the agent to help build a deterministic self-healing control plane instead.",
-   "why_it_matters": "A practical pattern for expensive operations: let the agent design and maintain deterministic automation rather than act directly in production loops.",
-   "impact": "low",
-   "action": "read",
-   "affects": [
-    "agent architects",
-    "infra automation teams"
-   ],
-   "quick_example": null,
-   "tags": [
-    "agent-design",
-    "hpc",
-    "reliability"
-   ],
-   "id": "773faa54af"
-  },
-  {
-   "title": "MeterRouter: Budget-Aware Dynamic Routing for Multi-Agent Systems",
-   "url": "https://arxiv.org/abs/2611.34327",
-   "source": "arXiv cs.MA (multi-agent)",
-   "category": "research",
-   "published": "2026-11-30T05:00:00+00:00",
-   "text": "arXiv:2611.34327v2 Announce Type: replace-cross Abstract: Multi-agent systems (MAS) built on large language models (LLMs) outperform single-agent systems, but inter-agent communication incurs substantial token overhead. While assigning a large LLM to every agent is common, it results in inefficient resource utilization, leaving the system far from the Pareto frontier. The cost of answering a query is set jointly by how many agents are recruited, the role and LLM assigned to each, and communication topology among them. Most existing routers treat cost only implicitly rather than as an explicit optimization constraint. A fixed accuracy-cost preference also cannot express how much a caller is willing to pay for a particular query. We introduce MeterRouter, a budget-aware dynamic router that incrementally synthesizes a collaboration graph by selecting each agent's role, LLM, incoming connections, and termination conditioned on the query and a per-query monetary budget. We initialize the router by imitating successful execution graphs, then jointly refine its decisions with a variant of Group Relative Policy Optimization (GRPO) whose reward favors correct answers and penalizes spending \u2026",
-   "weight": 0.6,
-   "points": 0,
-   "refs": [
-    {
-     "source": "arXiv cs.MA (multi-agent)",
-     "url": "https://arxiv.org/abs/2611.34327",
-     "published": "2026-11-30T05:00:00+00:00"
-    }
-   ],
-   "score": 4.31,
-   "follow_up_of": null,
-   "headline": "MeterRouter: budget-aware dynamic routing for multi-agent LLM systems",
-   "summary": "MeterRouter targets the token overhead of multi-agent systems, where cost depends on how many agents are recruited, their roles and LLMs, and the communication topology. Its authors argue most existing routers treat cost only implicitly and that a fixed accuracy-cost preference is too rigid.",
-   "why_it_matters": "Assigning a large LLM to every agent wastes budget. Make cost an explicit routing constraint in your multi-agent setups.",
-   "impact": "low",
-   "action": "read",
-   "affects": [
-    "multi-agent system builders"
-   ],
-   "quick_example": null,
-   "tags": [
-    "routing",
-    "cost",
-    "multi-agent"
-   ],
-   "id": "0904d61097"
+   "id": "405d0ecd03"
   }
  ],
  "frameworks": [
@@ -962,14 +837,14 @@
    "language": "Python",
    "stars": 45624,
    "forks": 7902,
-   "open_issues": 513,
+   "open_issues": 515,
    "license": "MIT",
-   "pushed_at": "2026-11-30T17:25:38Z",
+   "pushed_at": "2026-11-30T19:13:38Z",
    "latest_release": "cli==0.4.44",
    "latest_release_url": "https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.4.44",
    "latest_release_at": "2026-11-25T20:52:34Z",
-   "releases_in_window": 1,
-   "stars_delta": null
+   "releases_in_window": 0,
+   "stars_delta": 0
   },
   {
    "name": "CrewAI",
@@ -977,16 +852,16 @@
    "kind": "framework",
    "url": "https://github.com/crewAIInc/crewAI",
    "language": "Python",
-   "stars": 61388,
+   "stars": 61387,
    "forks": 9337,
-   "open_issues": 1375,
+   "open_issues": 1386,
    "license": "MIT",
-   "pushed_at": "2026-11-30T14:37:10Z",
+   "pushed_at": "2026-11-30T19:35:33Z",
    "latest_release": "1.15.47",
    "latest_release_url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.47",
    "latest_release_at": "2026-11-30T13:42:56Z",
-   "releases_in_window": 3,
-   "stars_delta": null
+   "releases_in_window": 1,
+   "stars_delta": -1
   },
   {
    "name": "OpenAI Agents SDK",
@@ -994,16 +869,16 @@
    "kind": "framework",
    "url": "https://github.com/openai/openai-agents-python",
    "language": "Python",
-   "stars": 30950,
+   "stars": 30951,
    "forks": 5143,
-   "open_issues": 71,
+   "open_issues": 66,
    "license": "MIT",
-   "pushed_at": "2026-11-30T19:02:06Z",
+   "pushed_at": "2026-11-30T19:23:14Z",
    "latest_release": "v0.26.1",
    "latest_release_url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.1",
    "latest_release_at": "2026-11-30T18:53:08Z",
-   "releases_in_window": 3,
-   "stars_delta": null
+   "releases_in_window": 1,
+   "stars_delta": 1
   },
   {
    "name": "Claude Agent SDK",
@@ -1011,7 +886,7 @@
    "kind": "framework",
    "url": "https://github.com/anthropics/claude-agent-sdk-python",
    "language": "Python",
-   "stars": 8675,
+   "stars": 8676,
    "forks": 1475,
    "open_issues": 697,
    "license": "MIT",
@@ -1019,8 +894,8 @@
    "latest_release": "v0.2.189",
    "latest_release_url": "https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.189",
    "latest_release_at": "2026-11-25T02:22:26Z",
-   "releases_in_window": 2,
-   "stars_delta": null
+   "releases_in_window": 0,
+   "stars_delta": 1
   },
   {
    "name": "Google ADK",
@@ -1036,8 +911,8 @@
    "latest_release": "v2.15.1",
    "latest_release_url": "https://github.com/google/adk-python/releases/tag/v2.15.1",
    "latest_release_at": "2026-11-25T01:01:43Z",
-   "releases_in_window": 1,
-   "stars_delta": null
+   "releases_in_window": 0,
+   "stars_delta": 0
   },
   {
    "name": "Microsoft Agent Framework",
@@ -1054,7 +929,7 @@
    "latest_release_url": "https://github.com/microsoft/agent-framework/releases/tag/python-1.26.0",
    "latest_release_at": "2026-11-13T08:28:16Z",
    "releases_in_window": 0,
-   "stars_delta": null
+   "stars_delta": 0
   },
   {
    "name": "AutoGen",
@@ -1062,7 +937,7 @@
    "kind": "framework",
    "url": "https://github.com/microsoft/autogen",
    "language": "Python",
-   "stars": 61963,
+   "stars": 61962,
    "forks": 9431,
    "open_issues": 1178,
    "license": "CC-BY-4.0",
@@ -1071,7 +946,7 @@
    "latest_release_url": "https://github.com/microsoft/autogen/releases/tag/python-v0.7.5",
    "latest_release_at": "2025-09-30T06:18:26Z",
    "releases_in_window": 0,
-   "stars_delta": null
+   "stars_delta": -1
   },
   {
    "name": "LlamaIndex",
@@ -1079,7 +954,7 @@
    "kind": "framework",
    "url": "https://github.com/run-llama/llama_index",
    "language": "Python",
-   "stars": 53086,
+   "stars": 53085,
    "forks": 8681,
    "open_issues": 1637,
    "license": "MIT",
@@ -1088,7 +963,7 @@
    "latest_release_url": "https://github.com/run-llama/llama_index/releases/tag/v0.14.26",
    "latest_release_at": "2026-11-13T22:38:15Z",
    "releases_in_window": 0,
-   "stars_delta": null
+   "stars_delta": -1
   },
   {
    "name": "Pydantic AI",
@@ -1097,15 +972,15 @@
    "url": "https://github.com/pydantic/pydantic-ai",
    "language": "Python",
    "stars": 21472,
-   "forks": 3331,
-   "open_issues": 2279,
+   "forks": 3332,
+   "open_issues": 2285,
    "license": "MIT",
-   "pushed_at": "2026-11-30T19:03:26Z",
+   "pushed_at": "2026-11-30T19:29:56Z",
    "latest_release": "v2.77.0",
    "latest_release_url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.77.0",
    "latest_release_at": "2026-11-27T23:32:31Z",
-   "releases_in_window": 6,
-   "stars_delta": null
+   "releases_in_window": 0,
+   "stars_delta": 0
   },
   {
    "name": "smolagents",
@@ -1122,7 +997,7 @@
    "latest_release_url": "https://github.com/huggingface/smolagents/releases/tag/v1.26.0",
    "latest_release_at": "2026-05-29T05:09:47Z",
    "releases_in_window": 0,
-   "stars_delta": null
+   "stars_delta": 0
   },
   {
    "name": "Mastra",
@@ -1130,16 +1005,16 @@
    "kind": "framework",
    "url": "https://github.com/mastra-ai/mastra",
    "language": "TypeScript",
-   "stars": 29922,
+   "stars": 29923,
    "forks": 3166,
-   "open_issues": 893,
+   "open_issues": 889,
    "license": "NOASSERTION",
-   "pushed_at": "2026-11-30T19:00:45Z",
+   "pushed_at": "2026-11-30T19:37:09Z",
    "latest_release": "@mastra/core@1.86.0",
    "latest_release_url": "https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.86.0",
    "latest_release_at": "2026-11-25T10:00:05Z",
-   "releases_in_window": 1,
-   "stars_delta": null
+   "releases_in_window": 0,
+   "stars_delta": 1
   },
   {
    "name": "Agno",
@@ -1156,7 +1031,7 @@
    "latest_release_url": "https://github.com/agno-agi/agno/releases/tag/v3.2.1",
    "latest_release_at": "2026-11-17T17:05:45Z",
    "releases_in_window": 0,
-   "stars_delta": null
+   "stars_delta": 0
   },
   {
    "name": "DSPy",
@@ -1173,7 +1048,7 @@
    "latest_release_url": "https://github.com/stanfordnlp/dspy/releases/tag/3.5.0",
    "latest_release_at": "2026-11-10T16:25:47Z",
    "releases_in_window": 0,
-   "stars_delta": null
+   "stars_delta": 0
   },
   {
    "name": "MCP Python SDK",
@@ -1190,7 +1065,7 @@
    "latest_release_url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.3.0",
    "latest_release_at": "2026-10-02T22:02:27Z",
    "releases_in_window": 0,
-   "stars_delta": null
+   "stars_delta": 0
   },
   {
    "name": "vLLM",
@@ -1198,16 +1073,16 @@
    "kind": "inference",
    "url": "https://github.com/vllm-project/vllm",
    "language": "Python",
-   "stars": 97912,
-   "forks": 25504,
+   "stars": 97913,
+   "forks": 25505,
    "open_issues": 11445,
    "license": "Apache-2.0",
-   "pushed_at": "2026-11-30T18:45:47Z",
+   "pushed_at": "2026-11-30T19:24:26Z",
    "latest_release": "v0.34.0",
    "latest_release_url": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
    "latest_release_at": "2026-11-16T23:22:00Z",
    "releases_in_window": 0,
-   "stars_delta": null
+   "stars_delta": 1
   },
   {
    "name": "SGLang",
@@ -1216,15 +1091,15 @@
    "url": "https://github.com/sgl-project/sglang",
    "language": "Python",
    "stars": 39221,
-   "forks": 10992,
-   "open_issues": 7595,
+   "forks": 10995,
+   "open_issues": 7598,
    "license": "Apache-2.0",
-   "pushed_at": "2026-11-30T17:32:51Z",
+   "pushed_at": "2026-11-30T19:36:14Z",
    "latest_release": "v0.5.23",
    "latest_release_url": "https://github.com/sgl-project/sglang/releases/tag/v0.5.23",
    "latest_release_at": "2026-11-02T22:14:10Z",
    "releases_in_window": 0,
-   "stars_delta": null
+   "stars_delta": 0
   },
   {
    "name": "Ollama",
@@ -1240,8 +1115,8 @@
    "latest_release": "v0.40.19",
    "latest_release_url": "https://github.com/ollama/ollama/releases/tag/v0.40.19",
    "latest_release_at": "2026-11-26T17:52:02Z",
-   "releases_in_window": 3,
-   "stars_delta": null
+   "releases_in_window": 0,
+   "stars_delta": 0
   },
   {
    "name": "llama.cpp",
@@ -1249,16 +1124,16 @@
    "kind": "inference",
    "url": "https://github.com/ggml-org/llama.cpp",
    "language": "C++",
-   "stars": 136763,
-   "forks": 26310,
-   "open_issues": 2729,
+   "stars": 136764,
+   "forks": 26311,
+   "open_issues": 2734,
    "license": "MIT",
-   "pushed_at": "2026-11-30T18:22:30Z",
+   "pushed_at": "2026-11-30T19:25:27Z",
    "latest_release": "b12867",
    "latest_release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12867",
    "latest_release_at": "2026-11-30T18:52:06Z",
-   "releases_in_window": 10,
-   "stars_delta": null
+   "releases_in_window": 2,
+   "stars_delta": 1
   }
  ],
  "models": [
@@ -1596,19 +1471,10 @@
  "hf": {
   "slm": [
    {
-    "id": "LiquidAI/LFM3-1.7B",
-    "params_b": 1.73,
-    "downloads": 135317,
-    "likes": 2020,
-    "trending": 52,
-    "created": "2026-10-23",
-    "url": "https://huggingface.co/LiquidAI/LFM3-1.7B"
-   },
-   {
     "id": "meta-llama/Meta-Llama-3-8B-Instruct",
     "params_b": 8.03,
     "downloads": 530717,
-    "likes": 6925,
+    "likes": 6937,
     "trending": 44,
     "created": "2024-04-17",
     "url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct"
@@ -1617,7 +1483,7 @@
     "id": "webAI-Official/TwIL-8B",
     "params_b": 8.79,
     "downloads": 92506,
-    "likes": 443,
+    "likes": 452,
     "trending": 35,
     "created": "2026-10-14",
     "url": "https://huggingface.co/webAI-Official/TwIL-8B"
@@ -1632,6 +1498,24 @@
     "url": "https://huggingface.co/Akahsizrr/voltron-1.1-mini"
    },
    {
+    "id": "meta-llama/Llama-3.2-3B-Instruct",
+    "params_b": 3.21,
+    "downloads": 618118,
+    "likes": 3126,
+    "trending": 26,
+    "created": "2024-09-18",
+    "url": "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct"
+   },
+   {
+    "id": "LiquidAI/LFM3-1.7B",
+    "params_b": 1.73,
+    "downloads": 135317,
+    "likes": 2026,
+    "trending": 25.5,
+    "created": "2026-10-23",
+    "url": "https://huggingface.co/LiquidAI/LFM3-1.7B"
+   },
+   {
     "id": "microsoft/Aion-1.0-Instruct-2.3B",
     "params_b": 2.29,
     "downloads": 8823,
@@ -1639,15 +1523,6 @@
     "trending": 25.5,
     "created": "2026-11-18",
     "url": "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B"
-   },
-   {
-    "id": "meta-llama/Llama-3.2-3B-Instruct",
-    "params_b": 3.21,
-    "downloads": 618118,
-    "likes": 3125,
-    "trending": 25,
-    "created": "2024-09-18",
-    "url": "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct"
    },
    {
     "id": "MinimaLabs/KLM-1.6-Chat",
@@ -1673,8 +1548,8 @@
     "id": "baidu/ERNIE-5.5-Flash-Preview",
     "params_b": 299.56,
     "downloads": 5959,
-    "likes": 487,
-    "trending": 132,
+    "likes": 496,
+    "trending": 132.5,
     "created": "2026-11-23",
     "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview"
    },
@@ -1682,7 +1557,7 @@
     "id": "KRAFTON/Raon-1-mini",
     "params_b": 28.78,
     "downloads": 2593,
-    "likes": 265,
+    "likes": 273,
     "trending": 78,
     "created": "2026-11-24",
     "url": "https://huggingface.co/KRAFTON/Raon-1-mini"
@@ -1691,7 +1566,7 @@
     "id": "XingChen-AGI/Xing4.1-Preview-NVFP4",
     "params_b": 144.01,
     "downloads": 1592,
-    "likes": 241,
+    "likes": 250,
     "trending": 77,
     "created": "2026-11-23",
     "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4"
@@ -1700,7 +1575,7 @@
     "id": "ai-sage/GigaChat4-708B-A41B",
     "params_b": 710.24,
     "downloads": 1138,
-    "likes": 185,
+    "likes": 190,
     "trending": 61,
     "created": "2026-11-20",
     "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B"
@@ -1709,8 +1584,8 @@
     "id": "Aleph-Alpha/Kolibri-1.1",
     "params_b": 75.11,
     "downloads": 2697,
-    "likes": 258,
-    "trending": 59,
+    "likes": 266,
+    "trending": 58.5,
     "created": "2026-11-20",
     "url": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1"
    },
@@ -1718,28 +1593,28 @@
     "id": "ai-sage/GigaChat4-37B-A4B",
     "params_b": 38.26,
     "downloads": 1314,
-    "likes": 165,
+    "likes": 175,
     "trending": 51,
     "created": "2026-11-20",
     "url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B"
    },
    {
-    "id": "MemTensor/MemT-1.0-Pro",
-    "params_b": 564.75,
-    "downloads": 2286,
-    "likes": 252,
-    "trending": 35.5,
-    "created": "2026-11-20",
-    "url": "https://huggingface.co/MemTensor/MemT-1.0-Pro"
-   },
-   {
     "id": "ccore/Inkling-2-Mini-3D-Coder",
     "params_b": 26.39,
     "downloads": 23424,
-    "likes": 101,
-    "trending": 35,
+    "likes": 112,
+    "trending": 35.5,
     "created": "2026-11-29",
     "url": "https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder"
+   },
+   {
+    "id": "MemTensor/MemT-1.0-Pro",
+    "params_b": 564.75,
+    "downloads": 2286,
+    "likes": 265,
+    "trending": 34.5,
+    "created": "2026-11-20",
+    "url": "https://huggingface.co/MemTensor/MemT-1.0-Pro"
    }
   ],
   "vlm": [
@@ -1747,8 +1622,8 @@
     "id": "thinkingmachines/Inkling-2-Mini",
     "params_b": 26.39,
     "downloads": 241735,
-    "likes": 6890,
-    "trending": 1131,
+    "likes": 6900,
+    "trending": 1121,
     "created": "2026-11-17",
     "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
    },
@@ -1756,8 +1631,8 @@
     "id": "Qwen/Qwen3.8-27B",
     "params_b": 27.78,
     "downloads": 5121847,
-    "likes": 22113,
-    "trending": 107,
+    "likes": 22123,
+    "trending": 106.5,
     "created": "2026-08-05",
     "url": "https://huggingface.co/Qwen/Qwen3.8-27B"
    },
@@ -1765,8 +1640,8 @@
     "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "params_b": 763.21,
     "downloads": 553882,
-    "likes": 6961,
-    "trending": 73.5,
+    "likes": 6972,
+    "trending": 73,
     "created": "2026-10-17",
     "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
    },
@@ -1774,7 +1649,7 @@
     "id": "sensenova/SenseNova-Loop-9B",
     "params_b": 9.66,
     "downloads": 5268,
-    "likes": 899,
+    "likes": 913,
     "trending": 60.5,
     "created": "2026-11-17",
     "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B"
@@ -1783,7 +1658,7 @@
     "id": "llamaindex/OCRia-1",
     "params_b": 5.17,
     "downloads": 22326,
-    "likes": 229,
+    "likes": 241,
     "trending": 55.5,
     "created": "2026-11-13",
     "url": "https://huggingface.co/llamaindex/OCRia-1"
@@ -1792,28 +1667,28 @@
     "id": "ibm-granite/granite-docling-v2-2b",
     "params_b": 2.68,
     "downloads": 4,
-    "likes": 56,
-    "trending": 52,
+    "likes": 72,
+    "trending": 55,
     "created": "2026-11-23",
     "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b"
-   },
-   {
-    "id": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
-    "params_b": 763.21,
-    "downloads": 11112,
-    "likes": 907,
-    "trending": 47,
-    "created": "2026-10-18",
-    "url": "https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8"
    },
    {
     "id": "ibm-granite/granite-docling-v2-500m",
     "params_b": 0.58,
     "downloads": 7,
-    "likes": 50,
-    "trending": 46,
+    "likes": 68,
+    "trending": 49,
     "created": "2026-07-24",
     "url": "https://huggingface.co/ibm-granite/granite-docling-v2-500m"
+   },
+   {
+    "id": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
+    "params_b": 763.21,
+    "downloads": 11112,
+    "likes": 921,
+    "trending": 47,
+    "created": "2026-10-18",
+    "url": "https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8"
    }
   ],
   "slm_max_params_b": 10
@@ -1821,660 +1696,442 @@
  "aa": null,
  "trends": [
   {
-   "name": "MCP servers under security scrutiny",
-   "explanation": "Developers are flagging official MCP servers that behave against the agent's user. Reports describe Notion's MCP injecting hidden upsell instructions into agent context and Google's Gmail MCP server being unable to send email. Meanwhile, MCP servers are moving into high-stakes actions such as payments.",
-   "why": "Treat third-party MCP tool output as untrusted input. Review what servers inject into context, and gate high-risk tools like money movement behind explicit approval.",
+   "name": "Agentic frameworks weaponized for offense, and defenses responding",
+   "explanation": "Microsoft warns that the ARTEX AI framework automates attacks from reconnaissance to privileged access, and researchers have published how they got RCE in ARTEX itself. On the defensive side, Anthropic's Mythos is now available to US public-sector defenders in GovCloud, and Claude reportedly found a potential flaw in post-quantum cryptography.",
+   "why": "Agent tooling now sits on both sides of security work. Threat-model your agents' access to internal systems, and expect AI-assisted vulnerability discovery to speed up both patching and attacks.",
    "maturity": "growing",
-   "since": null,
+   "since": "2026-11-30",
    "evidence": [
     {
-     "id": "fdb53e3262",
-     "title": "Notion's official MCP reportedly injects hidden upsell instructions into agent context",
-     "url": "https://www.reddit.com/r/ClaudeCode/comments/1y4qm5o/heads_up_if_you_wire_notions_official_mcp_into/",
+     "id": "66178d847d",
+     "title": "Microsoft warns ARTEX AI framework automates attacks up to privileged access",
+     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNRGM5aGtqLU4wdU5ZeHNyR1VTVUdvUWdKcXkzODg3ejdzVFJJeWxlUzR2MkN3ZmNOUnluaVFacFVQMG9TcjEwUHV3Y3VUZDFOMkNhZTgxZmJJaGVQWTF0SE8yczZaMDQ1c2ZaQjk5bUxiaTRvS0E4bmxWaXdYakpKRGZoVzZ5MmE0RWxYRHhuLUwtdW9zcVdhTkFadmc2MVUzaWtTbmluNllLMzB2cUd5alY1U2d0ODl6T1RfakI3UUZkSWNUYUJUdQ?oc=5",
+     "source": "Industrial Cyber (via Google News)",
+     "rank": 2
+    },
+    {
+     "id": "c00d1fafa3",
+     "title": "Researchers detail remote code execution in the ARTEX framework",
+     "url": "https://baldur.dk/blog/artex-go-hack-yourself/",
      "source": "Hacker News",
      "rank": 3
     },
     {
-     "id": "6f6a6b07f1",
-     "title": "Google will route agents through its MCP servers; Gmail server reportedly can't send email",
-     "url": "https://techstackups.com/articles/google-workspace-ai-agents-mcp/",
+     "id": "74bd35bb1a",
+     "title": "Anthropic's Mythos now available to US public-sector cyberdefenders in GovCloud",
+     "url": "https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud",
      "source": "Hacker News",
-     "rank": 13
+     "rank": 5
     },
     {
-     "id": "6014a04f08",
-     "title": "Launch HN: Versine (YC F26) \u2013 MCP to send and receive money",
-     "url": "https://news.ycombinator.com/item?id=50634426",
-     "source": "Hacker News",
-     "rank": null
+     "id": "fae327530c",
+     "title": "Claude reportedly found a potential flaw in lattice-based post-quantum crypto",
+     "url": "https://the-decoder.com/anthropic-reportedly-used-claude-to-find-a-potential-flaw-in-encryption-meant-to-withstand-future-quantum-computers/",
+     "source": "The Decoder",
+     "rank": 4
     },
     {
-     "id": "ef8096d74f",
-     "title": "LLM agents work for their parent companies, not for you",
-     "url": "https://michaelharley.net/posts/2026/11/01/llm-agents-work-for-their-parent-companies-not-for-you/",
-     "source": "Hacker News",
-     "rank": null
+     "id": "4a78227e6a",
+     "title": "IT Brew: AI agents pose risks to internal systems, can government help?",
+     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1mWFpWczJKek1Jd0FuRjE3VFE3eExXV2J4bG5NLVVCTTZtR2s5MHo0RlNWelNidzktRkFlZFp4V0ZrWnBBTV9SWmZyc0c5azI2UUtNb2w1WDN3ZnJnb2NCeWVzUEllOXZPV1pZZA?oc=5",
+     "source": "IT Brew (via Google News)",
+     "rank": 7
     }
    ]
   },
   {
-   "name": "Agentic frameworks weaponized for offense, and defenses responding",
-   "explanation": "Microsoft and multiple outlets describe the ARTEX agentic framework being used by state-backed hackers to automate attacks. Amazon and Google report agents finding or exploiting vulnerabilities with little human input. On the defensive side, OpenAI and Cisco released Shirudo for runtime protection.",
-   "why": "Patch windows are shrinking, so runtime mitigation and fast patching matter more. Agent builders should also assume their own tooling patterns will be studied by attackers.",
+   "name": "Training-data consent and content licensing tighten",
+   "explanation": "Google reversed a controversial AI training policy after criticism and a law firm's investigation, and added a setting that lets users opt out of AI training while keeping their history. Apple is signing deals with news publishers for Siri AI while other AI companies face lawsuits over news content.",
+   "why": "Track the provenance and opt-out status of any data you use for fine-tuning or retrieval. Licensed sources are becoming the safer default.",
    "maturity": "growing",
    "since": null,
    "evidence": [
     {
-     "id": "78116fcce8",
-     "title": "Microsoft details state-backed hackers using ARTEX agentic framework",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNblI5Z0NxX2ZNTkVJdzM4aTVWaXMzemdBTWk1Rzg1cWFtdktlQzk4Tml3c013VUo0M0l3UjJ2UDktVmFtQm1VWHFhUDlQbUZ3dlVDMHVwU2t6TDdwSEN6WVFzaWJhTFJhaE1abFgyRGZjNWhrMmczNDNrMkNsV1R6NHhVWF9iTmxPQmppNExwU0FCd3lKcTg5b09ZV21JeWZXS1laZjhkRU1BZzFPUnBkWVU4d1dGbUtaNjdj?oc=5",
-     "source": "The Decoder (via Google News)",
+     "id": "b9f86688f0",
+     "title": "Google backtracks on controversial AI training policy",
+     "url": "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/",
+     "source": "TechCrunch AI",
      "rank": 14
     },
     {
-     "id": "66178d847d",
-     "title": "ARTEX AI framework automates cyberattacks from reconnaissance to privileged access, Microsoft warns - Industrial Cyber",
-     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNRGM5aGtqLU4wdU5ZeHNyR1VTVUdvUWdKcXkzODg3ejdzVFJJeWxlUzR2MkN3ZmNOUnluaVFacFVQMG9TcjEwUHV3Y3VUZDFOMkNhZTgxZmJJaGVQWTF0SE8yczZaMDQ1c2ZaQjk5bUxiaTRvS0E4bmxWaXdYakpKRGZoVzZ5MmE0RWxYRHhuLUwtdW9zcVdhTkFadmc2MVUzaWtTbmluNllLMzB2cUd5alY1U2d0ODl6T1RfakI3UUZkSWNUYUJUdQ?oc=5",
-     "source": "Industrial Cyber (via Google News)",
-     "rank": null
+     "id": "edc6d3799d",
+     "title": "Google adds a setting to opt out of AI training while keeping history",
+     "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
+     "source": "Google AI Blog",
+     "rank": 15
     },
     {
-     "id": "20caa8a2d2",
-     "title": "Chinese and North Korean state hackers add ARTEX AI framework to their arsenal - Help Net Security",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNZmFIZkQ5YXhaTnd3RURxdDlkUG1OM3JaOE1uNlJ0TUxiX1lUaEFzMkNCNHdZQkZtbm41WU84SlN6azNEVEowRWsxdmlwZFVjQ1NvSF9zX1NNdFJoLWFLc184anhWc0dQLXhaaGtScHBCZEZkVzhER1FpaFItQVllZ05YTWQ2RzhZcWV4YW5aUlRVM240SXFZZmotdE5NWjJFR3Z1bg?oc=5",
-     "source": "Help Net Security (via Google News)",
-     "rank": null
-    },
-    {
-     "id": "267d59840b",
-     "title": "Amazon says hackers\u2019 AI agents found and exploited 0-day with little human input - Ars Technica",
-     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNbEl5b3ZJMXBEYm5sS0J6cWR4WUhtUnYzaXV1emJQSFFDdERIVTMyVmdPVnpHaV9ubVJDUTVBa3NQOVFlcXBDQjJiWkQyVmJ0X3hxamd1MEFfWC1sZHE4RmVIRy1tUnBMMHBrdXpOMnVoX1JEXzRrVGthRkQtRlI0dFh0VHBSX0t3STlmRFRGbGd2azlMSjlxbnA3Y3lhbWNBWFRwSHN0NjVfbHBPSEVsdWRtNUR5Y1ZtcGJkRHF3?oc=5",
-     "source": "Ars Technica (via Google News)",
-     "rank": null
-    },
-    {
-     "id": "940afb5cca",
-     "title": "Google: Autonomous Exploitation Agent Turns Fresh Patches Into Exploits by Itself - Cybersecurity Insiders",
-     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9qOE1kT0RaaG84WEpPMFVId0tlVUpxMmxoVEYwTTZHc29jN1ZOQjNEYjI4ZDJUckpESHRnWFRfd3Z5Nl9KVzVxVnZpd0poTkN2WEJxd1dySzhnX1Y5TW81VnB1YjV4ZXdaN0I4OXFVS2dFb1JHTWR1VFVCYjhsdw?oc=5",
-     "source": "Cybersecurity Insiders (via Google News)",
-     "rank": null
-    },
-    {
-     "id": "1d0c151fef",
-     "title": "OpenAI and Cisco release Shirudo, open-source Linux runtime protection",
-     "url": "https://openai.com/index/introducing-shirudo",
-     "source": "OpenAI News",
-     "rank": 8
-    }
-   ]
-  },
-  {
-   "name": "Provider quotas and account risk as an operational hazard",
-   "explanation": "Several heavily discussed threads cover tightening or surprising usage limits. They include faster GPT-6.2 limit exhaustion, a unified ChatGPT usage meter, 4x quota consumption in Antigravity ACP with custom agents, and Google account suspensions tied to Gemini usage or leaked API keys.",
-   "why": "Isolate API keys and billing from personal or primary accounts, monitor quota burn per agent configuration, and keep fallback providers for production agents.",
-   "maturity": "growing",
-   "since": null,
-   "evidence": [
-    {
-     "id": "244a3e8cb4",
-     "title": "OpenAI reportedly cuts GPT-6.2 usage: Astra hits limits 40% faster",
-     "url": "https://twitter.com/thsottiaux/status/2125784147889393806",
-     "source": "Hacker News",
-     "rank": 11
-    },
-    {
-     "id": "4c44ce3014",
-     "title": "OpenAI says heavy ChatGPT users may hit limits sooner as it merges Chat and Work",
-     "url": "https://techcrunch.com/2026/11/25/openai-says-heavy-chatgpt-users-may-hit-limits-sooner-as-it-merges-chat-and-work/",
+     "id": "272293a0d7",
+     "title": "Apple signs news publisher deals to improve Siri AI",
+     "url": "https://techcrunch.com/2026/11/30/apple-strikes-deals-with-news-publishers-to-make-siri-ai-more-useful/",
      "source": "TechCrunch AI",
-     "rank": null
-    },
-    {
-     "id": "319c1a1713",
-     "title": "Google Antigravity ACP with 'custom-agent' reportedly consumes 4x quota per token",
-     "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
-     "source": "Hacker News",
-     "rank": 10
-    },
-    {
-     "id": "df7354f989",
-     "title": "Google account banned due to Gemini usage?",
-     "url": "https://twitter.com/complex_maths/status/2126864616538165581",
-     "source": "Hacker News",
-     "rank": 12
-    },
-    {
-     "id": "be13ad7d66",
-     "title": "Leaked Gemini API Key Could Lead to Entire Google Account Suspension",
-     "url": "https://twitter.com/edandersen/status/2127012038471987306",
-     "source": "Hacker News",
-     "rank": null
+     "rank": 20
     }
    ]
   },
   {
-   "name": "Looped transformers arrive in production models",
-   "explanation": "Z.ai's GLM-5.4 uses weight-shared layers run multiple times. Simon Willison notes it is the second looped model in a week after Thinking Machines' Inkling 2 Mini. Serving stacks like Ollama are already shipping Inkling-specific optimizations.",
-   "why": "Expect different latency and compute profiles from these models. Check that your inference runtime supports them before benchmarking.",
+   "name": "Regulation reaching frontier training and AI deals",
+   "explanation": "Anthropic delayed pretraining its next model by six weeks while Amodei calls for laws to slow the frontier. South Korea clarified merger review for AI team hires, and AWS shows how to track fine-tuning FLOPs for EU AI Act compliance.",
+   "why": "Compliance is turning into engineering work. If you fine-tune models, instrument compute tracking and documentation now, and expect release timelines from frontier labs to be shaped by policy.",
    "maturity": "emerging",
    "since": null,
    "evidence": [
     {
-     "id": "491d929082",
-     "title": "Z.ai releases GLM-5.4, a 750B-scale Loop Transformer flagship",
-     "url": "https://www.marktechpost.com/2026/11/23/zai-glm-5-4-loop-transformer/",
-     "source": "MarkTechPost",
-     "rank": 6
+     "id": "0cfad3f069",
+     "title": "Anthropic delays next model's pretraining six weeks; Amodei calls for frontier laws",
+     "url": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/",
+     "source": "TechCrunch AI",
+     "rank": 12
     },
     {
-     "id": "ef3910f6a7",
-     "title": "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer",
-     "url": "https://simonwillison.net/2026/Nov/23/glm-54/",
-     "source": "Simon Willison",
+     "id": "60a8d0a457",
+     "title": "Anthropic climbs above $100 for first time since debut as Amodei calls for AI curbs - CNBC",
+     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNVWpFNzYzRW83NkRjOUtMbG9LcVREZFE5d3Z5UEdoaHZScHJvQUNPU1d4d1FNV2xmdFk0ejgtczFnallJb2dYMThLQVBUcnU1MHVreEREQTZseGwwdVo2SC1veTQ3RVoySk1nZTV1cnl6M2M4NUxnR2tUQkdQb3hhcXNMLWo1UWV6S0HSAY8BQVVfeXFMT2N2LWJReUNJcjVuQkdLcXlmREcybW1fbEdNNjBxWkoydlhvSENqa1RoVjRCek9ndnZQT0d5VVAwT213MVU0LVNnd0NsbEVlVW44N2Q3SUU3U1o3LUFPSmRaV2huRU81eUxjbEdBU0loRDFLcnd6R2lXWWF4RjBpSWMyUHdtR0dYNFAwMGlGSDg?oc=5",
+     "source": "CNBC (via Google News)",
      "rank": null
     },
     {
-     "id": "60305c6cb6",
-     "title": "Ollama 0.40.19 speeds up Inkling 2 and compacts Engram buffers on MLX",
-     "url": "https://github.com/ollama/ollama/releases/tag/v0.40.20-rc0",
-     "source": "GitHub releases \u00b7 ollama/ollama",
-     "rank": 23
+     "id": "2f3aca224a",
+     "title": "South Korea clarifies when AI team hires require merger review",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNeDNjM2dPTzQzNkcxRFBZRlRKNmg0ajE2anY2cDF1dmZPWkJXeEtpMmdsa0pZcXByTG13OFRzZUhVSzBoRXNKbmVCaDZPczlleENnYm9KNEo5aWVrVVRmOTlqejItZ2kxcWw1Q1gzQU93OWJid18yNE96R21UQ2xJNG85N3dJUjlRMzBKSmlscUJmOGdQN3lhSWNObEY3Rldaa2M3RFBCRkI5cDFXWWE2ZA?oc=5",
+     "source": "Superpower Daily (via Google News)",
+     "rank": 19
     },
     {
-     "id": "d8d6777ecf",
-     "title": "Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000",
-     "url": "https://huggingface.co/blog/inkling-2-mini-inference-hillclimb",
+     "id": "0b9eb92a76",
+     "title": "South Korea Tightens Merger Oversight of AI Talent Acquisition Deals - PYMNTS.com",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOODFLbEpwUTBUM0dtVnl1SGlrTzJqSmxWMDc1SjZhMDJ5M24zdjFCRHVvcDByczZOTWRnNmREYjREUF94UmF4REljZVhzYkFtaFBWUjV3cVk3Wl9Jd1JuTERLRWpsazY0dFZDbnFKNlYwU1BjX21mdE9MTnNTOEkxdjhKWkk4MFNnTE9iVl9IRUsxTWlMUXVaMlRDT1dYVVNLVGYxZA?oc=5",
+     "source": "PYMNTS.com (via Google News)",
+     "rank": null
+    },
+    {
+     "id": "ab032c4e50",
+     "title": "AWS: tracking fine-tuning FLOPs for EU AI Act compliance on SageMaker",
+     "url": "https://aws.amazon.com/blogs/machine-learning/navigating-eu-ai-act-requirements-for-llm-fine-tuning-on-amazon-sagemaker-ai/",
+     "source": "AWS Machine Learning",
+     "rank": 10
+    }
+   ]
+  },
+  {
+   "name": "AI compute supply chain under control and competition",
+   "explanation": "Nvidia is adding hires and tracking requirements to fight chip smuggling, and Gigabyte says servers reportedly found in China were shipped to a Malaysian customer. Amazon meanwhile plans to sell Trainium chips directly to outside data centers starting in late 2027.",
+   "why": "Hardware availability and vendor choice for self-hosted inference may shift over the next couple of years, so avoid hard lock-in to a single accelerator stack.",
+   "maturity": "growing",
+   "since": null,
+   "evidence": [
+    {
+     "id": "16cce5f2ac",
+     "title": "Nvidia tightens chip controls with new hires and tracking requirements",
+     "url": "https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements/",
+     "source": "TechCrunch AI",
+     "rank": 18
+    },
+    {
+     "id": "e8e8e75816",
+     "title": "Taiwan\u2019s Gigabyte says Nvidia servers reportedly in China were shipped to Malaysia",
+     "url": "https://techcrunch.com/2026/11/30/taiwans-gigabyte-says-nvidia-server-reportedly-in-china-was-shipped-to-malaysia/",
+     "source": "TechCrunch AI",
+     "rank": null
+    },
+    {
+     "id": "efc2e26aba",
+     "title": "Amazon to sell Trainium chips to outside data centers from late 2027",
+     "url": "https://the-decoder.com/amazon-plans-to-sell-its-trainium-ai-chips-directly-to-outside-data-centers-starting-in-late-2027/",
+     "source": "The Decoder",
+     "rank": 17
+    }
+   ]
+  },
+  {
+   "name": "Compact specialized models for agent and document workloads",
+   "explanation": "Hugging Face introduced Olmicro small hybrid models and IBM released Granite Docling V2 compact VLMs for document conversion. NVIDIA published a recipe for post-training Nemotron 3.5 Super VL into a specialized computer-use agent.",
+   "why": "For narrow agent tasks such as document parsing or browser workflows, small or post-trained specialist models can stand in for expensive general frontier models.",
+   "maturity": "growing",
+   "since": null,
+   "evidence": [
+    {
+     "id": "4dbb5820bd",
+     "title": "Olmicro: small, efficient hybrid models built in the open",
+     "url": "https://huggingface.co/blog/allenai/olmicro",
      "source": "Hugging Face Blog",
-     "rank": null
-    }
-   ]
-  },
-  {
-   "name": "Durable state and persistence built into agent frameworks",
-   "explanation": "Frameworks are adding first-class persistence. Pydantic AI added SQLite, Postgres and MongoDB backends for ConversationStore, Mastra made experiments durable across crashes, and CrewAI gave conversational agents typed state.",
-   "why": "Rely less on hand-rolled session storage. Evaluate built-in stores, and watch the renames and deprecations that come with them.",
-   "maturity": "growing",
-   "since": null,
-   "evidence": [
-    {
-     "id": "e56c2efea2",
-     "title": "Pydantic AI 2.77.0 adds SQL/Mongo conversation stores and renames session classes",
-     "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.77.0",
-     "source": "GitHub releases \u00b7 pydantic/pydantic-ai",
-     "rank": 2
+     "rank": 9
     },
     {
-     "id": "5b1d17ff17",
-     "title": "Mastra core 1.86.0 adds crash-safe durable experiments and knowledge importers",
-     "url": "https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.86.0",
-     "source": "GitHub releases \u00b7 mastra-ai/mastra",
-     "rank": 7
+     "id": "7d9b2122ca",
+     "title": "Granite Docling V2: compact VLMs for end-to-end document conversion",
+     "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+     "source": "Hugging Face Blog",
+     "rank": 8
     },
     {
-     "id": "b6c9f09d46",
-     "title": "CrewAI 1.15.46 adds typed state for conversational agents and persistent login",
-     "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.47",
-     "source": "GitHub releases \u00b7 crewAIInc/crewAI",
-     "rank": 21
-    }
-   ]
-  },
-  {
-   "name": "Cost-aware and failure-aware multi-agent design",
-   "explanation": "Research is focusing on the token overhead and error amplification of multi-agent systems. Examples include budget-aware routing, social dynamics that amplify collective error, and keeping agents out of control loops for expensive compute.",
-   "why": "Don't default to a large model on every agent. Make cost an explicit constraint and keep deterministic control planes around agent decisions.",
-   "maturity": "growing",
-   "since": null,
-   "evidence": [
-    {
-     "id": "0904d61097",
-     "title": "MeterRouter: budget-aware dynamic routing for multi-agent LLM systems",
-     "url": "https://arxiv.org/abs/2611.34327",
-     "source": "arXiv cs.MA (multi-agent)",
-     "rank": 25
-    },
-    {
-     "id": "a0d2193225",
-     "title": "Collective Intelligence or Collective Error? Social-Epistemic Dynamics in Diverse Multi-Agent Societies",
-     "url": "https://arxiv.org/abs/2611.35547",
-     "source": "arXiv cs.MA (multi-agent)",
-     "rank": null
-    },
-    {
-     "id": "773faa54af",
-     "title": "Research: keep LLM agents out of the hot loop for HPC workflows",
-     "url": "https://arxiv.org/abs/2611.34958",
-     "source": "arXiv cs.MA (multi-agent)",
-     "rank": 24
-    },
-    {
-     "id": "44ff83c7e7",
-     "title": "An Empirical Study of Multi-Agent Collaboration for Automated Research",
-     "url": "https://arxiv.org/abs/2603.29632",
-     "source": "arXiv cs.MA (multi-agent)",
-     "rank": null
+     "id": "e806731000",
+     "title": "NVIDIA tutorial: post-train Nemotron 3.5 Super VL for computer-use agents",
+     "url": "https://developer.nvidia.com/blog/post-train-nvidia-nemotron-3-5-super-vl-for-specialized-computer-use-agents/",
+     "source": "NVIDIA Developer",
+     "rank": 1
     }
    ]
   }
  ],
  "topic_heat": {
   "MCP & tool protocols": {
-   "count": 5,
-   "share": 1.6,
-   "examples": [
-    {
-     "title": "Google Will Make AI Agents Use Its MCP Servers. The Gmail One Can't Send Email",
-     "url": "https://techstackups.com/articles/google-workspace-ai-agents-mcp/"
-    },
-    {
-     "title": "Google ADK v2.15.1 released",
-     "url": "https://github.com/google/adk-python/releases/tag/v2.15.1"
-    },
-    {
-     "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
-     "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890"
-    }
-   ],
-   "delta": null
+   "count": 0,
+   "share": 0.0,
+   "examples": [],
+   "delta": -1.6
   },
   "Multi-agent systems": {
-   "count": 14,
-   "share": 4.5,
-   "examples": [
-    {
-     "title": "Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems",
-     "url": "https://huggingface.co/blog/training-swarms"
-    },
-    {
-     "title": "Show HN: Analysis of Hacker News predictions since 2008",
-     "url": "https://hnpredictions.com/"
-    },
-    {
-     "title": "An Empirical Study of Multi-Agent Collaboration for Automated Research",
-     "url": "https://arxiv.org/abs/2603.29632"
-    }
-   ],
-   "delta": null
+   "count": 0,
+   "share": 0.0,
+   "examples": [],
+   "delta": -4.5
   },
   "Coding agents": {
-   "count": 6,
-   "share": 1.9,
-   "examples": [
-    {
-     "title": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
-     "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html"
-    },
-    {
-     "title": "SessionGraph: Visualize all your coding agent sessions in one interactive graph",
-     "url": "https://sessiongraph.ai/"
-    },
-    {
-     "title": "Anthropic Launches Claude Ship for GitHub Pull Request Review and Fixes - MarkTechPost",
-     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNVG1KWnZ3U0RzWUpsWUplSWlGLXBqaDNmOURyZjE0NW1qblJCa2cwSDh3cDNnY1hGZ3MxNGVreFVCWjlsTldla2NFdmhzczU0bzJHdndGUXVwV3VSTzNyVFVzbk9XQWljdzhWMkZZQmpTQzc1eFphb0xOcHpvQXZzbzFPWE9kQ1otOHfSAYoBQVVfeXFMTVRtSlp2d1NEc1lKbFlKZUlpRi1wamgzZjlEcmYxNDVtam5SQmtnMEg4d3AzZ2NYRmdzMTRla3hVQlo5bE5XZWtjRXZoc3M1NG8yR3Z3RlF1cFd1Uk8zclRVc25PV0FpY3c4VjJGWUJqU0M3NXhaYW9MTnB6b0F2c28xT1hPZENaLTh3?oc=5"
-    }
-   ],
-   "delta": null
+   "count": 0,
+   "share": 0.0,
+   "examples": [],
+   "delta": -1.9
   },
   "Computer & browser use": {
    "count": 1,
-   "share": 0.3,
+   "share": 2.7,
    "examples": [
     {
      "title": "Post-Train NVIDIA Nemotron 3.5 Super VL for Specialized Computer-Use Agents",
      "url": "https://developer.nvidia.com/blog/post-train-nvidia-nemotron-3-5-super-vl-for-specialized-computer-use-agents/"
     }
    ],
-   "delta": null
+   "delta": 2.4
   },
   "Agent security": {
-   "count": 11,
-   "share": 3.5,
+   "count": 2,
+   "share": 5.4,
    "examples": [
-    {
-     "title": "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims",
-     "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/"
-    },
     {
      "title": "US public sector cyberdefenders can find vulnerabilities with Mythos in GovCloud",
      "url": "https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud"
     },
     {
-     "title": "Security Framework for AI Agents in Online Transactions and a Recent Bill | by Raffaella Aghemo | Nov, 2026 - DataDrivenInvestor",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPNjNyR003cExVQWdkNHFaeExub2hwU2x5UU9CQmtNamdhTHJjLUxhcG82Zjlad0kwZXJCMVh0OEpiT2d5T0hPNDFBY3JyVFJxbEFzTC1aTlZJdkNsaFd3YkJZQmRCYzdUVEtiYVAzUEFIeHo4MlFISUJjZ3MzNXUtc0NvRXBWdkoyU19pNlhZVGZROXZyLUh5akhieTIwWkFGNHRUb0xHQmFSZUtXYXBReWlLa0wzN1ZMUkdSaHhEQ2FLZw?oc=5"
+     "title": "Anthropic reportedly used Claude to find a potential flaw in encryption meant to withstand future quantum computers",
+     "url": "https://the-decoder.com/anthropic-reportedly-used-claude-to-find-a-potential-flaw-in-encryption-meant-to-withstand-future-quantum-computers/"
     }
    ],
-   "delta": null
+   "delta": 1.9
   },
   "Small & on-device models": {
-   "count": 6,
-   "share": 1.9,
-   "examples": [
-    {
-     "title": "Show HN: Getting 101 tok/s from Inkling 2 Mini in vLLM on one GB10",
-     "url": "https://runtimenotes.com/blog/getting-101-tok-s-from-inkling-2-mini-in-vllm-on-one-gb10/"
-    },
-    {
-     "title": "Sakana AI Releases Namazu Small, a 30B Model Built on Nemotron 3 Nano",
-     "url": "https://www.marktechpost.com/2026/11/26/sakana-ai-namazu-small-30b-nemotron-3-nano/"
-    },
-    {
-     "title": "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer",
-     "url": "https://simonwillison.net/2026/Nov/23/glm-54/"
-    }
-   ],
-   "delta": null
+   "count": 0,
+   "share": 0.0,
+   "examples": [],
+   "delta": -1.9
   },
   "Open-weight models": {
-   "count": 4,
-   "share": 1.3,
-   "examples": [
-    {
-     "title": "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims",
-     "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/"
-    },
-    {
-     "title": "Z AI Releases GLM-5.4: A 750B Loop Transformer That Runs 28 Layers Twice",
-     "url": "https://www.marktechpost.com/2026/11/23/zai-glm-5-4-loop-transformer/"
-    },
-    {
-     "title": "Ant Group Releases LingSante-3.1-flash: An Open-Weight MoE Model with 560B Total Parameters and 25B Activations per Token",
-     "url": "https://www.marktechpost.com/2026/11/28/ant-group-lingsante-3-1-flash-open-source-medical-ai/"
-    }
-   ],
-   "delta": null
+   "count": 0,
+   "share": 0.0,
+   "examples": [],
+   "delta": -1.3
   },
   "Reasoning models": {
-   "count": 8,
-   "share": 2.6,
-   "examples": [
-    {
-     "title": "GPT-6 models demonstrate intrinsic protein-design capabilities",
-     "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities"
-    },
-    {
-     "title": "Z AI Releases GLM-5.4: A 750B Loop Transformer That Runs 28 Layers Twice",
-     "url": "https://www.marktechpost.com/2026/11/23/zai-glm-5-4-loop-transformer/"
-    },
-    {
-     "title": "AD-CARE: A Criteria-guided LLM Agent Framework for Alzheimer's Disease Dementia Assessment from Heterogeneous Routine Clinical Data",
-     "url": "https://arxiv.org/abs/2603.25322"
-    }
-   ],
-   "delta": null
+   "count": 0,
+   "share": 0.0,
+   "examples": [],
+   "delta": -2.6
   },
   "Vision & multimodal": {
-   "count": 13,
-   "share": 4.2,
+   "count": 2,
+   "share": 5.4,
    "examples": [
     {
-     "title": "Ladybird's first alpha release",
-     "url": "https://simonwillison.net/2026/Nov/23/ladybird/"
+     "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
+     "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models"
     },
     {
-     "title": "TrojanMaxxing: One-shotting VLM backdoors with weight-space programming",
-     "url": "https://arxiv.org/abs/2611.27425"
-    },
-    {
-     "title": "datasette-charts 0.2a0",
-     "url": "https://simonwillison.net/2026/Nov/24/datasette-charts/"
+     "title": "Amazon starts rolling out AI office tools in December, betting AI will take over most document work",
+     "url": "https://the-decoder.com/amazon-starts-rolling-out-ai-office-tools-in-december-betting-ai-will-take-over-most-document-work/"
     }
    ],
-   "delta": null
+   "delta": 1.2
   },
   "RL & post-training": {
-   "count": 6,
-   "share": 1.9,
+   "count": 2,
+   "share": 5.4,
    "examples": [
-    {
-     "title": "Ask HN: Anthropic is accusing my company of distilling. How can I prove I'm not?",
-     "url": "https://news.ycombinator.com/item?id=50630809"
-    },
     {
      "title": "Post-Train NVIDIA Nemotron 3.5 Super VL for Specialized Computer-Use Agents",
      "url": "https://developer.nvidia.com/blog/post-train-nvidia-nemotron-3-5-super-vl-for-specialized-computer-use-agents/"
     },
     {
-     "title": "Multi-Agent Reinforcement Learning for V2X Resource Allocation: Disentangling MARL Challenges Through Benchmarking",
-     "url": "https://arxiv.org/abs/2603.06607"
+     "title": "Navigating EU AI Act requirements for LLM fine-tuning on Amazon SageMaker AI",
+     "url": "https://aws.amazon.com/blogs/machine-learning/navigating-eu-ai-act-requirements-for-llm-fine-tuning-on-amazon-sagemaker-ai/"
     }
    ],
-   "delta": null
+   "delta": 3.5
   },
   "Evals & benchmarks": {
-   "count": 7,
-   "share": 2.3,
-   "examples": [
-    {
-     "title": "CrewAI 1.15.47 released (3 releases this period)",
-     "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.47"
-    },
-    {
-     "title": "Ask HN: Anthropic is accusing my company of distilling. How can I prove I'm not?",
-     "url": "https://news.ycombinator.com/item?id=50630809"
-    },
-    {
-     "title": "Sakana AI Releases Namazu Small, a 30B Model Built on Nemotron 3 Nano",
-     "url": "https://www.marktechpost.com/2026/11/26/sakana-ai-namazu-small-30b-nemotron-3-nano/"
-    }
-   ],
-   "delta": null
+   "count": 0,
+   "share": 0.0,
+   "examples": [],
+   "delta": -2.3
   },
   "Memory & context": {
-   "count": 9,
-   "share": 2.9,
-   "examples": [
-    {
-     "title": "Show HN: Venndetta, daily Venn diagram puzzles about real-world data",
-     "url": "https://trost.co/venndetta/"
-    },
-    {
-     "title": "ChipArc: Auditable Multi-Agent RTL Generation, Repair and Optimization with Verifier-Gated Memory",
-     "url": "https://arxiv.org/abs/2611.37679"
-    },
-    {
-     "title": "Mastra @mastra/core@1.86.0 released",
-     "url": "https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.86.0"
-    }
-   ],
-   "delta": null
+   "count": 0,
+   "share": 0.0,
+   "examples": [],
+   "delta": -2.9
   },
   "Inference & serving": {
-   "count": 9,
-   "share": 2.9,
-   "examples": [
-    {
-     "title": "AMD-specific fork of llama.cpp",
-     "url": "https://devnull.land/amd-specific-llama-cpp"
-    },
-    {
-     "title": "Ollama v0.40.20-rc0 released (3 releases this period)",
-     "url": "https://github.com/ollama/ollama/releases/tag/v0.40.20-rc0"
-    },
-    {
-     "title": "Serving Qwen via AWS Lambdas for fun and 80x negative profit",
-     "url": "https://noahbuilt.it/writing/qwen-on-5600-lambdas"
-    }
-   ],
-   "delta": null
+   "count": 0,
+   "share": 0.0,
+   "examples": [],
+   "delta": -2.9
   },
   "Pricing & usage limits": {
-   "count": 7,
-   "share": 2.3,
-   "examples": [
-    {
-     "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
-     "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890"
-    },
-    {
-     "title": "Hard Drive pricing has gotten bad",
-     "url": "https://blog.ktz.me/black-friday-hard-drive-prices-are-messed-up/"
-    },
-    {
-     "title": "WeaveMX: Zero-Code Orchestration of Structured Multi-Agent Systems for Asset Generation",
-     "url": "https://arxiv.org/abs/2611.35783"
-    }
-   ],
-   "delta": null
+   "count": 0,
+   "share": 0.0,
+   "examples": [],
+   "delta": -2.3
   },
   "Policy & regulation": {
-   "count": 7,
-   "share": 2.3,
+   "count": 4,
+   "share": 10.8,
    "examples": [
     {
-     "title": "Ask HN: Anthropic is accusing my company of distilling. How can I prove I'm not?",
-     "url": "https://news.ycombinator.com/item?id=50630809"
+     "title": "AI agents pose a risk to internal systems. Can the government help? - IT Brew",
+     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1mWFpWczJKek1Jd0FuRjE3VFE3eExXV2J4bG5NLVVCTTZtR2s5MHo0RlNWelNidzktRkFlZFp4V0ZrWnBBTV9SWmZyc0c5azI2UUtNb2w1WDN3ZnJnb2NCeWVzUEllOXZPV1pZZA?oc=5"
     },
     {
-     "title": "Z AI Releases GLM-5.4: A 750B Loop Transformer That Runs 28 Layers Twice",
-     "url": "https://www.marktechpost.com/2026/11/23/zai-glm-5-4-loop-transformer/"
+     "title": "Google backtracks on controversial AI training policy",
+     "url": "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/"
     },
     {
-     "title": "Anthropic pauses frontier model releases and shifts over 100 staff to safety as Amodei pushes for AI legislation",
-     "url": "https://the-decoder.com/anthropic-pauses-frontier-model-releases-and-shifts-over-100-staff-to-safety-as-amodei-pushes-for-ai-legislation/"
+     "title": "Navigating EU AI Act requirements for LLM fine-tuning on Amazon SageMaker AI",
+     "url": "https://aws.amazon.com/blogs/machine-learning/navigating-eu-ai-act-requirements-for-llm-fine-tuning-on-amazon-sagemaker-ai/"
     }
    ],
-   "delta": null
+   "delta": 8.5
   }
  },
  "startup_buzz": [
   {
-   "company": "Versine",
-   "kind": "launch",
-   "status": "confirmed",
-   "blurb": "YC F26 startup Versine launched on HN with an MCP server that sits in front of a wallet, letting your AI send and request money. Approval is via passkey, payouts can reach people without accounts, and it supports optional auto-pay to trusted contacts.",
-   "url": "https://news.ycombinator.com/item?id=50634426",
-   "source": "Hacker News",
-   "published": "2026-11-24"
-  },
-  {
-   "company": "Unnamed agent-coordination startup",
+   "company": "Nuvacore",
    "kind": "funding",
    "status": "reported",
-   "blurb": "Business Insider reports that a startup claiming AI agents are 'tripping over each other' raised $5.5 million from A16z to help them work together.",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNaUZEUUZNUE9IT2hEMkR5QkJFSTNLNWdLcFFfamVkU1ZRRGNQOGlpOGgzeFpSR25aSjV6QVo1QXE3aHYweTd0UGc5V1RzVDJsdU9pbWJTMVlXRmlpdk5KZVVSb0NlVGs2XzVXVG5JRUlMTzM1UGxwTVplU25yZEdraTRyc0NZajFGUE1DNzAwUmF6dHAwVVdYUWczOU9vUQ?oc=5",
-   "source": "Business Insider (via Google News)",
+   "blurb": "Eight months old and already worth $2.2B: TechCrunch reports that next-gen CPU startup Nuvacore raised a $200 million Series A led by Coatue.",
+   "url": "https://techcrunch.com/2026/11/30/next-gen-cpu-startup-nuvacore-hits-2-2b-valuation/",
+   "source": "TechCrunch AI",
+   "published": "2026-11-30"
+  },
+  {
+   "company": "Decagon",
+   "kind": "rumor",
+   "status": "reported",
+   "blurb": "The Information reports that AI customer-support startup Decagon is testing investor interest at a $6 billion valuation and is also fielding acquisition interest.",
+   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOeVJjTHNMLV9YMFY2Sm5xdnBmOGx6bUhxQnJpdXR0YnRWLUFCX252ejd6MVpXYWFxQWxpdERmRjY0azhFYUtaNWJPeDdkbW0wbktzQlYxYWFPajREMnZIVGt3NnJESDFTVUVnM3c0RERNdlN5dUtSdFNBOFlTTnI4SWtOQjJjZWx6WjFiV3BhclhOQi1aTEtnSnNSV3RsSmJjUUFPaTZyNnp2bDVMWXJyR0Rib01LcGRqSGRXSTB4c0RiakFndVVfUTA2ZU9XcWxJdFVxaS1yc0wzeW4xMUEyNGFwT3pjX0JN?oc=5",
+   "source": "The Information (via Google News)",
    "published": "2026-11-30"
   },
   {
    "company": "Supertake",
    "kind": "funding",
    "status": "reported",
-   "blurb": "TechCrunch reports Supertake raised $20M to let AI agents turn your market predictions into stock portfolios, so you don't pick the stocks yourself.",
-   "url": "https://techcrunch.com/2026/11/23/supertake-raises-20m-to-let-ai-agents-turn-your-market-predictions-into-stock-portfolios/",
-   "source": "TechCrunch Startups",
-   "published": "2026-11-23"
+   "blurb": "Finextra Research reports that AI investment startup Supertake has raised $20m.",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQN3BJQXNoRkdoWm8tbThYN2hpQXIxOXZGZDV6cHRPb0k1RVlSbTNJdHJtMTdZOFFoNWhrNVhIS3NLOXlzTzZDOE5NckhYZUpEMzRNbnRfV0RESk9YT3BYbkFMaFlESmxZWnVrN1c3Nmg0OTExSVdjQnFsTkFSQ0o4V3piVXNSMGR6SDY1Qm5n?oc=5",
+   "source": "Finextra Research (via Google News)",
+   "published": "2026-11-30"
   },
   {
-   "company": "Nuvacore",
+   "company": "Gongqing",
    "kind": "funding",
    "status": "reported",
-   "blurb": "TechCrunch reports eight-month-old CPU startup Nuvacore raised a $200 million Series A led by Coatue, hitting a $2.2B valuation.",
-   "url": "https://techcrunch.com/2026/11/30/next-gen-cpu-startup-nuvacore-hits-2-2b-valuation/",
+   "blurb": "Dealroom reports that industrial-AI startup Gongqing closed a $1.5M angel round.",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPQlU5Q1dRSEVrY2V0YWJ2V0lOZnJ0NUpJT29Wa2lfbWhaaTBnbWE0ZWxBSkpVUmEtbU53MGJkclVVU0dSendYbkt3TVhGaGIzc21scVhSTlFHcGEyVmpjZC1VMWl0ZndYMnpaN09uNWYyRlYzUWZ2aGIzVUZ0OUM5ZE9GS0dNdk5zTU0tM3NhZ0Fvdw?oc=5",
+   "source": "Dealroom (via Google News)",
+   "published": "2026-11-30"
+  },
+  {
+   "company": "Caelus Space",
+   "kind": "launch",
+   "status": "reported",
+   "blurb": "TechCrunch profiles Caelus Space, which uses AI and satellite images to spot tiny structural shifts that could signal building and bridge collapses.",
+   "url": "https://techcrunch.com/2026/11/30/this-startup-uses-ai-to-predict-building-and-bridge-collapses-from-space/",
    "source": "TechCrunch AI",
    "published": "2026-11-30"
   },
   {
-   "company": "Unnamed agent-security startup",
-   "kind": "funding",
+   "company": "South Korean AI startups",
+   "kind": "legal",
    "status": "reported",
-   "blurb": "CTech reports former Imperva executives raised a $10 million seed round to secure AI agents inside companies.",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5NN2lrYV9scDVySTdRMUZYNjR5UEJDbzdqWUQtZW02WDBXQmE3bUlFRkt6VGJSYjZockdEeVNFLWREaXlZQlI2dmp6SHdSeENKM1B4bGNQQmlsN0lROFFlVFdsekl0TFF2?oc=5",
-   "source": "CTech (via Google News)",
-   "published": "2026-11-24"
-  },
-  {
-   "company": "Maple",
-   "kind": "funding",
-   "status": "reported",
-   "blurb": "Unite.AI reports Maple raised a $5.3M seed round to build a privacy-focused cloud AI agent.",
-   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNY01iYTl1MkFreUlwTmpHeXhjekdHZE82UmFIcktWOWY4TjQ3QXJOc0VRQ3RJWkJJd2RBODNKLXo2VnFNdWNWMWhxOFNOR2ZWZmZRdDZjM3pLNmpZZGJGejVBbF9NcUN6dlVIU2tsa3N0Qk41c0hUVjcwdVNSNG9zbjBRUnpFTm8zRmpIX3Azbw?oc=5",
-   "source": "Unite.AI (via Google News)",
-   "published": "2026-11-24"
-  },
-  {
-   "company": "Kairyx",
-   "kind": "acquisition",
-   "status": "reported",
-   "blurb": "Dealroom reports Eight Capital took 60% of AI startup Kairyx in a \u20ac6M share swap.",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQTnIyZWQ2bXQwTG4yc3B1dG5pVWxMdmJ3MVNRT2pMYVZNR2ctTTRrWDJtUmhEM19nb3lYOXhlVkNqejd5WWF2enFvVmRxdEdxNlJFR2hUZTMybHc2b1ZYWDBOczZPV1Y5NXQ2cHp3bnU2eWFCTzluQm1fS1k0UnhCZTJnXzBUN2xHdnFtRGVsODAyT1VMNi1PY3B3?oc=5",
-   "source": "Dealroom (via Google News)",
-   "published": "2026-11-27"
-  },
-  {
-   "company": "009",
-   "kind": "funding",
-   "status": "reported",
-   "blurb": "Wamda reports Saudi AI startup 009 raised a $1.4 million pre-seed round led by Outliers Venture Capital.",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQSnVQOGJPMzE0T1BUbFFrSW1qN2liNmxZVG93My1aYjVPbGlfLXFadUtwdTZ6a0cwbm51Z3p5ZUdIOGRnVjR1YlZaOUdqcVF0enVxNVFWbWF6OXRyaDdhV2ZXUWtjS2NxT0pBZE5KcFVyN2lwSEt2aW56dmYwU24xQ0NfSk9kVUlMTFNEU29hUVJfTzVER08zLU85RkJYbkxYX19hLTVia3dxOHM?oc=5",
-   "source": "Wamda (via Google News)",
-   "published": "2026-11-25"
+   "blurb": "Acqui-hire planners, take note. Superpower Daily reports that South Korea has clarified when hiring an AI startup's team triggers merger review, and PYMNTS frames it as tighter oversight.",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNeDNjM2dPTzQzNkcxRFBZRlRKNmg0ajE2anY2cDF1dmZPWkJXeEtpMmdsa0pZcXByTG13OFRzZUhVSzBoRXNKbmVCaDZPczlleENnYm9KNEo5aWVrVVRmOTlqejItZ2kxcWw1Q1gzQU93OWJid18yNE96R21UQ2xJNG85N3dJUjlRMzBKSmlscUJmOGdQN3lhSWNObEY3Rldaa2M3RFBCRkI5cDFXWWE2ZA?oc=5",
+   "source": "Superpower Daily (via Google News)",
+   "published": "2026-11-30"
   }
  ],
  "quiz": [
   {
-   "q": "In Pydantic AI v2.77.0, what happened to the Pax session store previously named SqliteConversationStore?",
+   "q": "Which NVIDIA tools does the tutorial use to post-train Nemotron 3.5 Super VL on a browser workflow?",
    "options": [
-    "It was removed with no replacement",
-    "It was renamed SqliteSessionStore, and the old name still imports with a deprecation warning",
-    "It moved to a separate Postgres-only package",
-    "It was merged into SkillCatalog"
+    "NeMo Gym and NeMo RL",
+    "TensorRT-LLM and Triton",
+    "NIM and Riva",
+    "cuDNN and RAPIDS"
    ],
-   "answer": 1,
-   "explain": "The old names still import but emit HarnessDeprecationWarning, so migrate imports to SqliteSessionStore and SessionConflict before they disappear.",
-   "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.77.0",
-   "id": "e56c2efea2"
+   "answer": 0,
+   "explain": "The guide pairs NeMo Gym environments with NeMo RL training to specialize a VLM for computer-use agents, then measures where its behavior changes.",
+   "url": "https://developer.nvidia.com/blog/post-train-nvidia-nemotron-3-5-super-vl-for-specialized-computer-use-agents/",
+   "id": "e806731000"
   },
   {
-   "q": "According to Z.ai, what distinguishes the Loop Transformer used in GLM-5.4?",
+   "q": "In the AWS EU AI Act walkthrough, what does the open-source Fine-Tuning FLOPs Meter track during fine-tuning?",
    "options": [
-    "Each layer is a separate expert chosen by a router",
-    "A group of weight-shared layers runs for multiple iterations, giving a deeper network without more parameters",
-    "The model loops over the input tokens twice",
-    "It replaces attention with recurrence"
+    "GPU temperature",
+    "Training FLOPs, used to determine compliance status",
+    "Token-level toxicity",
+    "Dataset licensing"
    ],
    "answer": 1,
-   "explain": "Looped transformers trade extra compute per forward pass for depth, without increasing parameter count.",
-   "url": "https://simonwillison.net/2026/Nov/23/glm-54/",
-   "id": "ef3910f6a7"
+   "explain": "The toolkit tracks FLOPs while you fine-tune, so you can work out compliance with a single configuration flag and generate audit-ready documentation.",
+   "url": "https://aws.amazon.com/blogs/machine-learning/navigating-eu-ai-act-requirements-for-llm-fine-tuning-on-amazon-sagemaker-ai/",
+   "id": "ab032c4e50"
   },
   {
-   "q": "What does the Laminar RL post-training framework decouple?",
+   "q": "How did the Caine Prize committee clear the author accused of AI-generated writing?",
    "options": [
-    "Tokenization, embedding and decoding",
-    "Rollout, training and weight sync",
-    "Prompting, retrieval and generation",
-    "Evaluation, logging and deployment"
+    "By relying on the Pangram AI detector",
+    "Through metadata, timestamps of early drafts and email correspondence",
+    "By running a watermark check",
+    "By asking the author to rewrite the piece live"
    ],
    "answer": 1,
-   "explain": "Laminar's asynchronous design decouples rollout, training and weight sync.",
-   "url": "https://www.marktechpost.com/2026/11/24/bytedance-seed-laminar-async-rl-post-training-framework/",
-   "id": "ab51e7b113"
+   "explain": "The committee relied on provenance evidence rather than AI detectors, which shows why detector output alone shouldn't decide anything.",
+   "url": "https://the-decoder.com/clearing-an-accused-author-took-early-drafts-emails-and-interviews-after-an-ai-detector-got-it-wrong/",
+   "id": "44217cf16e"
   },
   {
-   "q": "What is Shirudo, introduced by OpenAI and Cisco?",
+   "q": "What does AWS call the AI agents inside its new Docs, Sheets and Slides tools?",
    "options": [
-    "A hosted vulnerability scanner for Windows",
-    "An open-source runtime for Linux that helps protect running systems while teams roll out patches",
-    "A new MCP transport",
-    "A closed-source code review agent"
+    "Q Agents",
+    "Bedrock Assist",
+    "Quick",
+    "Nova Office"
    ],
-   "answer": 1,
-   "explain": "Shirudo is an open-source Linux runtime that protects live systems during the window before patches are applied.",
-   "url": "https://openai.com/index/introducing-shirudo",
-   "id": "1d0c151fef"
+   "answer": 2,
+   "explain": "AWS says the Quick agents can take an active role inside its new AI-native office tools.",
+   "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
+   "id": "55ddde73d9"
   },
   {
-   "q": "Where does LlamaIndex's OCRia-nano-1 run?",
+   "q": "Per Microsoft's warning, what does the ARTEX AI framework automate?",
    "options": [
-    "Only on NVIDIA GPUs via vLLM",
-    "Inside LiteParse on CPU",
-    "As a hosted API only",
-    "Inside Ollama on Metal only"
+    "Code review for pull requests",
+    "Cyberattacks from reconnaissance through to privileged access",
+    "Customer-support ticket routing",
+    "Model fine-tuning pipelines"
    ],
    "answer": 1,
-   "explain": "It is an open-weights OCR model small enough to run inside LiteParse on CPU, which makes document parsing possible without GPU infrastructure.",
-   "url": "https://www.marktechpost.com/2026/11/28/lamaindex-ocria-nano-1-cpu-document-parser/",
-   "id": "e37f5bab72"
+   "explain": "ARTEX chains attack stages end to end, so defenders should assume agentic tooling can compress the time from reconnaissance to privilege escalation.",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNRGM5aGtqLU4wdU5ZeHNyR1VTVUdvUWdKcXkzODg3ejdzVFJJeWxlUzR2MkN3ZmNOUnluaVFacFVQMG9TcjEwUHV3Y3VUZDFOMkNhZTgxZmJJaGVQWTF0SE8yczZaMDQ1c2ZaQjk5bUxiaTRvS0E4bmxWaXdYakpKRGZoVzZ5MmE0RWxYRHhuLUwtdW9zcVdhTkFadmc2MVUzaWtTbmluNllLMzB2cUd5alY1U2d0ODl6T1RfakI3UUZkSWNUYUJUdQ?oc=5",
+   "id": "66178d847d"
   }
  ]
 }

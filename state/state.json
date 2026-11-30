@@ -1,6 +1,6 @@
 {
  "last_run": {
-  "weekly": "2026-11-30T19:05:52.572270+00:00"
+  "weekly": "2026-11-30T19:38:56.956627+00:00"
  },
  "published": {
   "https://the-decoder.com/anthropic-pauses-frontier-model-releases-and-shifts-over-100-staff-to-safety-as-amodei-pushes-for-ai-legislation": {
@@ -158,29 +158,137 @@
   "https://arxiv.org/abs/2611.34327": {
    "title": "MeterRouter: Budget-Aware Dynamic Routing for Multi-Agent Systems",
    "date": "2026-11-30"
+  },
+  "https://developer.nvidia.com/blog/post-train-nvidia-nemotron-3-5-super-vl-for-specialized-computer-use-agents": {
+   "title": "Post-Train NVIDIA Nemotron 3.5 Super VL for Specialized Computer-Use Agents",
+   "date": "2026-11-30"
+  },
+  "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNRGM5aGtqLU4wdU5ZeHNyR1VTVUdvUWdKcXkzODg3ejdzVFJJeWxlUzR2MkN3ZmNOUnluaVFacFVQMG9TcjEwUHV3Y3VUZDFOMkNhZTgxZmJJaGVQWTF0SE8yczZaMDQ1c2ZaQjk5bUxiaTRvS0E4bmxWaXdYakpKRGZoVzZ5MmE0RWxYRHhuLUwtdW9zcVdhTkFadmc2MVUzaWtTbmluNllLMzB2cUd5alY1U2d0ODl6T1RfakI3UUZkSWNUYUJUdQ": {
+   "title": "ARTEX AI framework automates cyberattacks from reconnaissance to privileged access, Microsoft warns - Industrial Cyber",
+   "date": "2026-11-30"
+  },
+  "https://baldur.dk/blog/artex-go-hack-yourself": {
+   "title": "How we got RCE in ARTEX",
+   "date": "2026-11-30"
+  },
+  "https://news.ycombinator.com/item?id=50702913": {
+   "title": "How we got RCE in ARTEX",
+   "date": "2026-11-30"
+  },
+  "https://the-decoder.com/anthropic-reportedly-used-claude-to-find-a-potential-flaw-in-encryption-meant-to-withstand-future-quantum-computers": {
+   "title": "Anthropic reportedly used Claude to find a potential flaw in encryption meant to withstand future quantum computers",
+   "date": "2026-11-30"
+  },
+  "https://news.ycombinator.com/item?id=50701430": {
+   "title": "US public sector cyberdefenders can find vulnerabilities with Mythos in GovCloud",
+   "date": "2026-11-30"
+  },
+  "https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud": {
+   "title": "US public sector cyberdefenders can find vulnerabilities with Mythos in GovCloud",
+   "date": "2026-11-30"
+  },
+  "https://news.ycombinator.com/item?id=50703563": {
+   "title": "DoorDash reduced LLM search costs by 98% without losing accuracy",
+   "date": "2026-11-30"
+  },
+  "https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy": {
+   "title": "DoorDash reduced LLM search costs by 98% without losing accuracy",
+   "date": "2026-11-30"
+  },
+  "https://news.google.com/rss/articles/CBMibEFVX3lxTE1mWFpWczJKek1Jd0FuRjE3VFE3eExXV2J4bG5NLVVCTTZtR2s5MHo0RlNWelNidzktRkFlZFp4V0ZrWnBBTV9SWmZyc0c5azI2UUtNb2w1WDN3ZnJnb2NCeWVzUEllOXZPV1pZZA": {
+   "title": "AI agents pose a risk to internal systems. Can the government help? - IT Brew",
+   "date": "2026-11-30"
+  },
+  "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models": {
+   "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
+   "date": "2026-11-30"
+  },
+  "https://huggingface.co/blog/allenai/olmicro": {
+   "title": "Introducing Olmicro: Small, efficient hybrid models built in the open",
+   "date": "2026-11-30"
+  },
+  "https://aws.amazon.com/blogs/machine-learning/navigating-eu-ai-act-requirements-for-llm-fine-tuning-on-amazon-sagemaker-ai": {
+   "title": "Navigating EU AI Act requirements for LLM fine-tuning on Amazon SageMaker AI",
+   "date": "2026-11-30"
+  },
+  "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google": {
+   "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
+   "date": "2026-11-30"
+  },
+  "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier": {
+   "title": "Anthropic delays its next AI model as Amodei calls for laws to slow the frontier",
+   "date": "2026-11-30"
+  },
+  "https://news.google.com/rss/articles/CBMimgFBVV95cUxNLUJxLW9ZUWtVc0pTOVo1N3NOOExIUU5SQXJmQ2tsMEJOek4zdmFjWHFLM25FWW1scWRSaThpYkFhSjBaYVRYUmFzWFUwcW8tck1hellEMDRvTGN4TFlLemFCZ1FLellGRDZhSlFHWU1zUXQtdmw5SWI5UmlEcTJRVUpISENrMHVZZExSalJSLVBMMTdONk9yeGtB": {
+   "title": "Anthropic\u2019s Claude Output Can Be Installed as Software - WSJ",
+   "date": "2026-11-30"
+  },
+  "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy": {
+   "title": "Google backtracks on controversial AI training policy",
+   "date": "2026-11-30"
+  },
+  "https://blog.google/products-and-platforms/products/search/search-services-history-controls": {
+   "title": "We're rolling out a new model training control for Search Services History.",
+   "date": "2026-11-30"
+  },
+  "https://huggingface.co/blog/nvidia/autofa": {
+   "title": "AutoFA: Towards Targeted AI Improvement",
+   "date": "2026-11-30"
+  },
+  "https://the-decoder.com/amazon-plans-to-sell-its-trainium-ai-chips-directly-to-outside-data-centers-starting-in-late-2027": {
+   "title": "Amazon plans to sell its Trainium AI chips directly to outside data centers starting in late 2027",
+   "date": "2026-11-30"
+  },
+  "https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements": {
+   "title": "Nvidia tightens chip controls with new hires and tracking requirements",
+   "date": "2026-11-30"
+  },
+  "https://news.google.com/rss/articles/CBMisAFBVV95cUxNeDNjM2dPTzQzNkcxRFBZRlRKNmg0ajE2anY2cDF1dmZPWkJXeEtpMmdsa0pZcXByTG13OFRzZUhVSzBoRXNKbmVCaDZPczlleENnYm9KNEo5aWVrVVRmOTlqejItZ2kxcWw1Q1gzQU93OWJid18yNE96R21UQ2xJNG85N3dJUjlRMzBKSmlscUJmOGdQN3lhSWNObEY3Rldaa2M3RFBCRkI5cDFXWWE2ZA": {
+   "title": "South Korea clarifies when hiring an AI startup\u2019s team requires merger review - Superpower Daily",
+   "date": "2026-11-30"
+  },
+  "https://techcrunch.com/2026/11/30/apple-strikes-deals-with-news-publishers-to-make-siri-ai-more-useful": {
+   "title": "Apple strikes deals with news publishers to make Siri AI more useful",
+   "date": "2026-11-30"
+  },
+  "https://the-decoder.com/clearing-an-accused-author-took-early-drafts-emails-and-interviews-after-an-ai-detector-got-it-wrong": {
+   "title": "Clearing an accused author took early drafts, emails, and interviews after an AI detector got it wrong",
+   "date": "2026-11-30"
+  },
+  "https://techcrunch.com/2026/11/30/new-ai-driven-chemistry-discovery-points-the-way-to-alien-science": {
+   "title": "New AI-driven chemistry discovery points the way to \u2018alien science\u2019",
+   "date": "2026-11-30"
+  },
+  "https://news.ycombinator.com/item?id=50699391": {
+   "title": "Uncovering Hidden TCP Throttling in the Linux Kernel",
+   "date": "2026-11-30"
+  },
+  "https://cdn77.com/blog/debugging-nginx-linux-contribution": {
+   "title": "Uncovering Hidden TCP Throttling in the Linux Kernel",
+   "date": "2026-11-30"
   }
  },
  "stars": {
-  "at": "2026-11-30T19:05:52.572270+00:00",
+  "at": "2026-11-30T19:38:56.956627+00:00",
   "values": {
    "langchain-ai/langgraph": 45624,
-   "crewAIInc/crewAI": 61388,
-   "openai/openai-agents-python": 30950,
-   "anthropics/claude-agent-sdk-python": 8675,
+   "crewAIInc/crewAI": 61387,
+   "openai/openai-agents-python": 30951,
+   "anthropics/claude-agent-sdk-python": 8676,
    "google/adk-python": 22454,
    "microsoft/agent-framework": 5,
-   "microsoft/autogen": 61963,
-   "run-llama/llama_index": 53086,
+   "microsoft/autogen": 61962,
+   "run-llama/llama_index": 53085,
    "pydantic/pydantic-ai": 21472,
    "huggingface/smolagents": 30601,
-   "mastra-ai/mastra": 29922,
+   "mastra-ai/mastra": 29923,
    "agno-agi/agno": 43344,
    "stanfordnlp/dspy": 39323,
    "modelcontextprotocol/python-sdk": 25015,
-   "vllm-project/vllm": 97912,
+   "vllm-project/vllm": 97913,
    "sgl-project/sglang": 39221,
    "ollama/ollama": 188635,
-   "ggml-org/llama.cpp": 136763
+   "ggml-org/llama.cpp": 136764
   }
  },
  "models_seen": {
@@ -213,6 +321,12 @@
    "frequency": "weekly",
    "items": 25,
    "report": "output/2026-11-30-weekly.html"
+  },
+  {
+   "date": "2026-11-30T19:38:56.956627+00:00",
+   "frequency": "weekly",
+   "items": 23,
+   "report": "output/2026-11-30-weekly.html"
   }
  ],
  "trends": {
@@ -223,7 +337,7 @@
   },
   "Agentic frameworks weaponized for offense, and defenses responding": {
    "first_seen": "2026-11-30",
-   "editions": 1,
+   "editions": 2,
    "last_seen": "2026-11-30"
   },
   "Provider quotas and account risk as an operational hazard": {
@@ -245,25 +359,45 @@
    "first_seen": "2026-11-30",
    "editions": 1,
    "last_seen": "2026-11-30"
+  },
+  "Training-data consent and content licensing tighten": {
+   "first_seen": "2026-11-30",
+   "editions": 1,
+   "last_seen": "2026-11-30"
+  },
+  "Regulation reaching frontier training and AI deals": {
+   "first_seen": "2026-11-30",
+   "editions": 1,
+   "last_seen": "2026-11-30"
+  },
+  "AI compute supply chain under control and competition": {
+   "first_seen": "2026-11-30",
+   "editions": 1,
+   "last_seen": "2026-11-30"
+  },
+  "Compact specialized models for agent and document workloads": {
+   "first_seen": "2026-11-30",
+   "editions": 1,
+   "last_seen": "2026-11-30"
   }
  },
  "topic_counts": {
   "weekly": {
-   "MCP & tool protocols": 1.6,
-   "Multi-agent systems": 4.5,
-   "Coding agents": 1.9,
-   "Computer & browser use": 0.3,
-   "Agent security": 3.5,
-   "Small & on-device models": 1.9,
-   "Open-weight models": 1.3,
-   "Reasoning models": 2.6,
-   "Vision & multimodal": 4.2,
-   "RL & post-training": 1.9,
-   "Evals & benchmarks": 2.3,
-   "Memory & context": 2.9,
-   "Inference & serving": 2.9,
-   "Pricing & usage limits": 2.3,
-   "Policy & regulation": 2.3
+   "MCP & tool protocols": 0.0,
+   "Multi-agent systems": 0.0,
+   "Coding agents": 0.0,
+   "Computer & browser use": 2.7,
+   "Agent security": 5.4,
+   "Small & on-device models": 0.0,
+   "Open-weight models": 0.0,
+   "Reasoning models": 0.0,
+   "Vision & multimodal": 5.4,
+   "RL & post-training": 5.4,
+   "Evals & benchmarks": 0.0,
+   "Memory & context": 0.0,
+   "Inference & serving": 0.0,
+   "Pricing & usage limits": 0.0,
+   "Policy & regulation": 10.8
   }
  },
  "frameworks_cache": {
@@ -275,13 +409,13 @@
    "language": "Python",
    "stars": 45624,
    "forks": 7902,
-   "open_issues": 513,
+   "open_issues": 515,
    "license": "MIT",
-   "pushed_at": "2026-11-30T17:25:38Z",
+   "pushed_at": "2026-11-30T19:13:38Z",
    "latest_release": "cli==0.4.44",
    "latest_release_url": "https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.4.44",
    "latest_release_at": "2026-11-25T20:52:34Z",
-   "releases_in_window": 1,
+   "releases_in_window": 0,
    "fetched": "2026-11-30"
   },
   "crewAIInc/crewAI": {
@@ -290,15 +424,15 @@
    "kind": "framework",
    "url": "https://github.com/crewAIInc/crewAI",
    "language": "Python",
-   "stars": 61388,
+   "stars": 61387,
    "forks": 9337,
-   "open_issues": 1375,
+   "open_issues": 1386,
    "license": "MIT",
-   "pushed_at": "2026-11-30T14:37:10Z",
+   "pushed_at": "2026-11-30T19:35:33Z",
    "latest_release": "1.15.47",
    "latest_release_url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.47",
    "latest_release_at": "2026-11-30T13:42:56Z",
-   "releases_in_window": 3,
+   "releases_in_window": 1,
    "fetched": "2026-11-30"
   },
   "openai/openai-agents-python": {
@@ -307,15 +441,15 @@
    "kind": "framework",
    "url": "https://github.com/openai/openai-agents-python",
    "language": "Python",
-   "stars": 30950,
+   "stars": 30951,
    "forks": 5143,
-   "open_issues": 71,
+   "open_issues": 66,
    "license": "MIT",
-   "pushed_at": "2026-11-30T19:02:06Z",
+   "pushed_at": "2026-11-30T19:23:14Z",
    "latest_release": "v0.26.1",
    "latest_release_url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.1",
    "latest_release_at": "2026-11-30T18:53:08Z",
-   "releases_in_window": 3,
+   "releases_in_window": 1,
    "fetched": "2026-11-30"
   },
   "anthropics/claude-agent-sdk-python": {
@@ -324,7 +458,7 @@
    "kind": "framework",
    "url": "https://github.com/anthropics/claude-agent-sdk-python",
    "language": "Python",
-   "stars": 8675,
+   "stars": 8676,
    "forks": 1475,
    "open_issues": 697,
    "license": "MIT",
@@ -332,7 +466,7 @@
    "latest_release": "v0.2.189",
    "latest_release_url": "https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.189",
    "latest_release_at": "2026-11-25T02:22:26Z",
-   "releases_in_window": 2,
+   "releases_in_window": 0,
    "fetched": "2026-11-30"
   },
   "google/adk-python": {
@@ -349,7 +483,7 @@
    "latest_release": "v2.15.1",
    "latest_release_url": "https://github.com/google/adk-python/releases/tag/v2.15.1",
    "latest_release_at": "2026-11-25T01:01:43Z",
-   "releases_in_window": 1,
+   "releases_in_window": 0,
    "fetched": "2026-11-30"
   },
   "microsoft/agent-framework": {
@@ -375,7 +509,7 @@
    "kind": "framework",
    "url": "https://github.com/microsoft/autogen",
    "language": "Python",
-   "stars": 61963,
+   "stars": 61962,
    "forks": 9431,
    "open_issues": 1178,
    "license": "CC-BY-4.0",
@@ -392,7 +526,7 @@
    "kind": "framework",
    "url": "https://github.com/run-llama/llama_index",
    "language": "Python",
-   "stars": 53086,
+   "stars": 53085,
    "forks": 8681,
    "open_issues": 1637,
    "license": "MIT",
@@ -410,14 +544,14 @@
    "url": "https://github.com/pydantic/pydantic-ai",
    "language": "Python",
    "stars": 21472,
-   "forks": 3331,
-   "open_issues": 2279,
+   "forks": 3332,
+   "open_issues": 2285,
    "license": "MIT",
-   "pushed_at": "2026-11-30T19:03:26Z",
+   "pushed_at": "2026-11-30T19:29:56Z",
    "latest_release": "v2.77.0",
    "latest_release_url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.77.0",
    "latest_release_at": "2026-11-27T23:32:31Z",
-   "releases_in_window": 6,
+   "releases_in_window": 0,
    "fetched": "2026-11-30"
   },
   "huggingface/smolagents": {
@@ -443,15 +577,15 @@
    "kind": "framework",
    "url": "https://github.com/mastra-ai/mastra",
    "language": "TypeScript",
-   "stars": 29922,
+   "stars": 29923,
    "forks": 3166,
-   "open_issues": 893,
+   "open_issues": 889,
    "license": "NOASSERTION",
-   "pushed_at": "2026-11-30T19:00:45Z",
+   "pushed_at": "2026-11-30T19:37:09Z",
    "latest_release": "@mastra/core@1.86.0",
    "latest_release_url": "https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.86.0",
    "latest_release_at": "2026-11-25T10:00:05Z",
-   "releases_in_window": 1,
+   "releases_in_window": 0,
    "fetched": "2026-11-30"
   },
   "agno-agi/agno": {
@@ -511,11 +645,11 @@
    "kind": "inference",
    "url": "https://github.com/vllm-project/vllm",
    "language": "Python",
-   "stars": 97912,
-   "forks": 25504,
+   "stars": 97913,
+   "forks": 25505,
    "open_issues": 11445,
    "license": "Apache-2.0",
-   "pushed_at": "2026-11-30T18:45:47Z",
+   "pushed_at": "2026-11-30T19:24:26Z",
    "latest_release": "v0.34.0",
    "latest_release_url": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
    "latest_release_at": "2026-11-16T23:22:00Z",
@@ -529,10 +663,10 @@
    "url": "https://github.com/sgl-project/sglang",
    "language": "Python",
    "stars": 39221,
-   "forks": 10992,
-   "open_issues": 7595,
+   "forks": 10995,
+   "open_issues": 7598,
    "license": "Apache-2.0",
-   "pushed_at": "2026-11-30T17:32:51Z",
+   "pushed_at": "2026-11-30T19:36:14Z",
    "latest_release": "v0.5.23",
    "latest_release_url": "https://github.com/sgl-project/sglang/releases/tag/v0.5.23",
    "latest_release_at": "2026-11-02T22:14:10Z",
@@ -553,7 +687,7 @@
    "latest_release": "v0.40.19",
    "latest_release_url": "https://github.com/ollama/ollama/releases/tag/v0.40.19",
    "latest_release_at": "2026-11-26T17:52:02Z",
-   "releases_in_window": 3,
+   "releases_in_window": 0,
    "fetched": "2026-11-30"
   },
   "ggml-org/llama.cpp": {
@@ -562,15 +696,15 @@
    "kind": "inference",
    "url": "https://github.com/ggml-org/llama.cpp",
    "language": "C++",
-   "stars": 136763,
-   "forks": 26310,
-   "open_issues": 2729,
+   "stars": 136764,
+   "forks": 26311,
+   "open_issues": 2734,
    "license": "MIT",
-   "pushed_at": "2026-11-30T18:22:30Z",
+   "pushed_at": "2026-11-30T19:25:27Z",
    "latest_release": "b12867",
    "latest_release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12867",
    "latest_release_at": "2026-11-30T18:52:06Z",
-   "releases_in_window": 10,
+   "releases_in_window": 2,
    "fetched": "2026-11-30"
   }
  }

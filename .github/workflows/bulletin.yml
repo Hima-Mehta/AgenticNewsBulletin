@@ -98,7 +98,8 @@ jobs:
   # Publishes output/ to GitHub Pages (enable once: Settings → Pages → Source: GitHub Actions).
   deploy:
     needs: build
-    if: needs.build.outputs.built == 'true' && vars.PUBLISH_PAGES == 'true'
+    # publish after every new edition, and on every manual run (so the site can be (re)published any time)
+    if: vars.PUBLISH_PAGES == 'true' && (needs.build.outputs.built == 'true' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

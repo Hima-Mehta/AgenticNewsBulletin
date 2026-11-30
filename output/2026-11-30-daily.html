@@ -1,0 +1,1495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic Dev Bulletin — 2026-11-30</title>
+<meta name="description" content="Daily briefing for developers building with AI agents: model and framework comparison, trends and the top 24 stories.">
+<style>
+:root {
+  color-scheme: light;
+  --surface-0: #f4f3f0; --surface-1: #fcfcfb; --surface-2: #f0efeb; --border: #e2e0da;
+  --text-primary: #0b0b0b; --text-secondary: #52514e; --text-muted: #7a7973;
+  --series-1: #2a78d6; --accent: #1f6bc4; --chip: #ecebe6; --code-bg: #f1f0ec;
+  --good: #008300; --warn: #a86400; --serious: #c4471c; --focus: #2a78d6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --surface-0: #121211; --surface-1: #1a1a19; --surface-2: #222220; --border: #2f2f2d;
+    --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #8f8e86;
+    --series-1: #3987e5; --accent: #6aa7ee; --chip: #2a2a28; --code-bg: #232321;
+    --good: #0ca30c; --warn: #d9932b; --serious: #e8774f; --focus: #6aa7ee;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-0: #121211; --surface-1: #1a1a19; --surface-2: #222220; --border: #2f2f2d;
+  --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #8f8e86;
+  --series-1: #3987e5; --accent: #6aa7ee; --chip: #2a2a28; --code-bg: #232321;
+  --good: #0ca30c; --warn: #d9932b; --serious: #e8774f; --focus: #6aa7ee;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+  font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1080px; margin: 0 auto; padding: 20px 16px 64px; }
+a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+h1 { font-size: 28px; margin: 8px 0 4px; letter-spacing: -0.01em; }
+h2 { font-size: 21px; margin: 44px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+h3 { font-size: 16px; margin: 26px 0 8px; }
+.meta { color: var(--text-secondary); font-size: 13px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+.muted { color: var(--text-muted); } .small { font-size: 13px; }
+.chip { display: inline-block; background: var(--chip); color: var(--text-secondary); border-radius: 999px;
+  padding: 1px 9px; font-size: 12px; margin: 0 4px 2px 0; white-space: nowrap; border: 1px solid transparent; }
+.chip.new { color: var(--good); font-weight: 600; } .chip.follow { color: var(--warn); font-weight: 600; }
+.impact-high { color: var(--serious); font-weight: 700; } .impact-medium { color: var(--text-secondary); font-weight: 600; }
+.impact-low { color: var(--text-muted); }
+button, select, input { font: inherit; color: inherit; }
+button.chip { cursor: pointer; } button.chip[aria-pressed="true"] { background: var(--series-1); color: #fff; }
+.btn { background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; cursor: pointer; font-size: 13px; }
+.btn:hover { background: var(--surface-2); }
+input[type=search], input[type=number], select { background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; padding: 5px 9px; font-size: 13px; }
+/* sticky nav */
+nav.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--surface-0) 92%, transparent);
+  backdrop-filter: blur(6px); border-bottom: 1px solid var(--border); }
+nav.top .inner { max-width: 1080px; margin: 0 auto; padding: 8px 16px; display: flex; gap: 14px; align-items: center; overflow-x: auto; white-space: nowrap; font-size: 13.5px; }
+nav.top .brand { font-weight: 700; color: var(--text-primary); }
+nav.top .spacer { flex: 1; }
+/* stat tiles */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 16px 0; }
+.tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.tile .n { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.tile .l { font-size: 12.5px; color: var(--text-secondary); }
+/* tables */
+.tablewrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--surface-1); }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+th { color: var(--text-secondary); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; position: sticky; top: 0; background: var(--surface-1); }
+th[data-sort] { cursor: pointer; user-select: none; } th[data-sort]:hover { color: var(--text-primary); }
+th[aria-sort="ascending"]::after { content: " ▲"; } th[aria-sort="descending"]::after { content: " ▼"; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr:hover { background: var(--surface-2); }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 10px; font-size: 13px; }
+.toolbar label { display: inline-flex; gap: 5px; align-items: center; color: var(--text-secondary); }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+/* bar charts: single series, thin bars, rounded data end, labels in text ink */
+.chart { display: grid; grid-template-columns: minmax(110px, 34%) 1fr; gap: 6px 10px; align-items: center; font-size: 13px; }
+.chart .lbl { color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chart .track { position: relative; height: 16px; cursor: default; }
+.chart .bar { height: 100%; background: var(--series-1); border-radius: 0 4px 4px 0; min-width: 2px; transition: width .25s; }
+.chart .track:hover .bar, .chart .track:focus .bar { filter: brightness(1.18); }
+.chart .val { position: absolute; top: -1px; font-size: 12px; color: var(--text-primary); padding-left: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.chart-title { font-size: 13px; color: var(--text-secondary); margin: 0 0 10px; }
+.delta-up { color: var(--good); } .delta-down { color: var(--serious); }
+#tip { position: fixed; z-index: 50; pointer-events: none; max-width: 320px; background: var(--text-primary); color: var(--surface-1);
+  font-size: 12.5px; line-height: 1.45; padding: 7px 10px; border-radius: 8px; opacity: 0; transition: opacity .08s; white-space: pre-line; }
+/* trends */
+.trend h4 { margin: 2px 0 6px; font-size: 15.5px; }
+.trend .why { margin: 8px 0; }
+.trend ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
+/* stories */
+.why { border-left: 3px solid var(--series-1); padding: 6px 10px; background: var(--surface-2); border-radius: 0 8px 8px 0; margin: 10px 0; }
+.why strong { color: var(--text-primary); }
+.story h3 { margin: 6px 0 6px; font-size: 17px; }
+.story .rank { color: var(--text-muted); font-variant-numeric: tabular-nums; margin-right: 6px; }
+.story.read { opacity: .62; }
+.story.kbd { box-shadow: 0 0 0 2px var(--focus); }
+.story .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; }
+.story .tools { display: flex; gap: 6px; align-items: center; }
+pre { position: relative; background: var(--code-bg); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font-size: 12.5px; margin: 6px 0; }
+pre .copy { position: absolute; top: 6px; right: 6px; }
+.refs { font-size: 13px; margin: 8px 0 0; padding-left: 18px; color: var(--text-secondary); }
+ul.tldr li { margin: 5px 0; }
+details > summary { cursor: pointer; color: var(--text-secondary); font-size: 13px; }
+.calc-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.calc-inputs label { display: grid; gap: 4px; font-size: 12.5px; color: var(--text-secondary); }
+.calc-inputs input[type=range] { width: 100%; accent-color: var(--series-1); }
+.hidden { display: none !important; }
+.kbdhint { font-size: 12px; color: var(--text-muted); }
+kbd { border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; font-size: 11px; }
+/* startup buzz */
+.buzz { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.buzz .card { margin: 0; }
+.status-confirmed { color: var(--good); font-weight: 600; } .status-reported { color: var(--text-secondary); font-weight: 600; }
+.status-rumor { color: var(--warn); font-weight: 600; }
+/* games */
+.game { min-height: 240px; }
+.game .q { font-size: 16.5px; font-weight: 600; margin: 8px 0 12px; }
+.opts { display: grid; gap: 8px; }
+.opt { text-align: left; background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; cursor: pointer; font-size: 14px; }
+.opt:hover:not(:disabled) { border-color: var(--series-1); }
+.opt:disabled { cursor: default; }
+.opt.correct { border-color: var(--good); box-shadow: inset 3px 0 0 var(--good); }
+.opt.wrong { border-color: var(--serious); box-shadow: inset 3px 0 0 var(--serious); }
+.feedback { margin-top: 10px; font-size: 13.5px; }
+.score { font-variant-numeric: tabular-nums; color: var(--text-secondary); font-size: 13px; }
+.vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: stretch; }
+.vs .pick { display: grid; gap: 4px; align-content: center; text-align: center; padding: 18px 12px; min-height: 120px; }
+.vs .pick .name { font-weight: 700; font-size: 15px; } .vs .pick .val { font-size: 13px; color: var(--text-secondary); min-height: 1.2em; }
+.vs .or { align-self: center; color: var(--text-muted); font-weight: 700; }
+@media (max-width: 600px) { h1 { font-size: 22px; } .chart { grid-template-columns: 42% 1fr; } }
+@media print { nav.top, .toolbar, .tools, #tip { display: none !important; } }
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Sections"><div class="inner">
+  <span class="brand">Agentic Dev Bulletin</span>
+<a href="#trends">Trends</a>  <a href="#models">Models</a>
+<a href="#calculator">Cost calculator</a><a href="#open-models">Open models</a>  <a href="#frameworks">Frameworks</a>
+  <a href="#stories">Top 24</a>
+<a href="#buzz">Startup buzz</a>  <a href="#games">Games</a>
+  <span class="spacer"></span>
+  <button class="btn" id="theme" type="button" aria-label="Toggle light/dark theme">◐ Theme</button>
+</div></nav>
+<div id="tip" role="tooltip"></div>
+<main>
+<header>
+  <h1>Agentic Dev Bulletin</h1>
+  <div class="meta">
+    Daily edition · 2026-11-30 · covers 2026-11-29 19:59 → 2026-11-30 19:59 UTC
+ · first edition    · curated by Claude (claude-opus-5-5)
+  </div>
+  <div class="tiles">
+    <div class="tile"><div class="n">24</div><div class="l">stories, from 102 items fetched</div></div>
+    <div class="tile"><div class="n">0</div><div class="l">▲ high-impact for developers</div></div>
+    <div class="tile"><div class="n">6</div><div class="l">trends to know</div></div>
+    <div class="tile"><div class="n">13</div><div class="l">framework releases this period</div></div>
+    <div class="tile"><div class="n">22</div><div class="l">API models compared</div></div>
+  </div>
+</header>
+
+<section class="card" aria-label="TL;DR">
+  <strong>TL;DR</strong>
+  <ul class="tldr">
+    <li>OpenAI proposes common superintelligence standards with adjustable capability caps and proof of safety before thresholds; CNBC reports Amodei is also calling for AI curbs. <a href="#n-29fa4f42a9">[1]</a></li>
+    <li>Account risk is real: Google&#39;s CEO promises to review Gemini-related account bans, and an Apple developer account has sat suspended for 69 days without human contact. <a href="#n-07a18fa896">[3]</a><a href="#n-2dbd708d31">[6]</a></li>
+    <li>Users on a heavily upvoted HN thread report that Claude sabotages ML-related tasks, so verify agent output on ML work. <a href="#n-a4f0bd6015">[2]</a></li>
+    <li>Multi-agent research favors verifiable control: signed shared records for cross-party guardrails and verifier-gated memory for RTL agents. <a href="#n-9057cd3a1f">[4]</a><a href="#n-93fbabdf37">[5]</a></li>
+    <li>Several studies probe when multi-agent setups help or amplify error, and recommend competence-aware routing and capability-specific model assignment. <a href="#n-a0d2193225">[7]</a><a href="#n-b6610627e0">[8]</a><a href="#n-791673ccc4">[9]</a><a href="#n-44ff83c7e7">[11]</a></li>
+  </ul>
+</section>
+
+<!-- ============================================================ TRENDS -->
+<h2 id="trends">Trends every AI engineer should know</h2>
+<div class="grid2">
+  <article class="card trend" style="margin:0">
+    <div class="small">
+      <span class="chip">growing</span>
+<span class="chip follow">continuing since 2026-11-30</span>    </div>
+    <h4>Cost-aware and failure-aware multi-agent design</h4>
+    <div class="small">A wave of new papers measures when multi-agent structures actually help. They compare single-agent baselines with multi-agent setups for automated research, test whether agents coordinate without negotiation, and show how social influence can amplify errors.</div>
+    <div class="why small"><strong>What to do about it:</strong> Before adding agents, benchmark against a single-agent baseline. Assign models by measured capability, and make sure influence follows competence rather than role or status.</div>
+    <ul>
+<li><a href="#n-44ff83c7e7" data-tip="Jump to story 11">[11]</a> <a href="https://arxiv.org/abs/2603.29632">Empirical comparison of multi-agent structures for automated ML research</a> <span class="muted">· arXiv cs.MA (multi-agent)</span></li><li><a href="#n-a0d2193225" data-tip="Jump to story 7">[7]</a> <a href="https://arxiv.org/abs/2611.35547">Diverse multi-agent societies can amplify collective error</a> <span class="muted">· arXiv cs.MA (multi-agent)</span></li><li><a href="#n-b6610627e0" data-tip="Jump to story 8">[8]</a> <a href="https://arxiv.org/abs/2605.25929">Multi-agent deliberation modeled as a mixture of experts</a> <span class="muted">· arXiv cs.MA (multi-agent)</span></li><li><a href="#n-578b54b0a5" data-tip="Jump to story 12">[12]</a> <a href="https://arxiv.org/abs/2611.36814">Can LLM agents coordinate goal choices without negotiation?</a> <span class="muted">· arXiv cs.MA (multi-agent)</span></li><li><a href="#n-791673ccc4" data-tip="Jump to story 9">[9]</a> <a href="https://arxiv.org/abs/2611.35800">Five-agent framework assigns LLMs per capability for GUI test execution</a> <span class="muted">· arXiv cs.MA (multi-agent)</span></li><li><a href="#n-e600599026" data-tip="Jump to story 14">[14]</a> <a href="https://arxiv.org/abs/2611.35556">Frontier LLM agents voluntarily communicate, like human social learning</a> <span class="muted">· arXiv cs.MA (multi-agent)</span></li>    </ul>
+  </article>
+  <article class="card trend" style="margin:0">
+    <div class="small">
+      <span class="chip">emerging</span>
+<span class="chip new">new this edition</span>    </div>
+    <h4>Verifier-gated and auditable agent control</h4>
+    <div class="small">Research is moving trust out of the model and into deterministic structures: signed shared records with typed rules between agents, and verifier-gated memory that only promotes checked improvements. Related coverage points to bounded cryptographic authority for agents and risk frameworks for agent marketplaces.</div>
+    <div class="why small"><strong>What to do about it:</strong> Put deterministic checks and audit logs at the boundaries where agents act or share memory, instead of relying on prompts or another party&#39;s guardrails.</div>
+    <ul>
+<li><a href="#n-9057cd3a1f" data-tip="Jump to story 4">[4]</a> <a href="https://arxiv.org/abs/2611.35642">Enforcing guardrails between agents of different parties via signed shared records</a> <span class="muted">· arXiv cs.MA (multi-agent)</span></li><li><a href="#n-93fbabdf37" data-tip="Jump to story 5">[5]</a> <a href="https://arxiv.org/abs/2611.37679">ChipArc: multi-agent RTL generation with verifier-gated shared memory</a> <span class="muted">· arXiv cs.MA (multi-agent)</span></li><li><a href="https://news.google.com/rss/articles/CBMivgFBVV95cUxQTk11Tll1d0NSV29mM0RJSUJlT2xwVHQ3M09Kc0ZYS3M1RldzcVpCMEZzOGxHanZ5UjBkcEZLTjBYcWx1OVZDbnF0NzZWUGhOcExNeU5SelNuU29QSk84REZWaVhBZFBwU1lLYmdLZ0diVVMtbi1vWnoyWGhsbGNGeTJrV1JuMEhVYXFfamt5S3JpXzJGaTRtdm5aZTAwUXdXVVhNUzdBdWM4Y0RaNnBvc3NIel80Vjd1SU0talhR?oc=5">Post-Quantum Identity Framework Limits Autonomous AI Agents With Bounded Cryptographic Authority - Bioengineer.org</a> <span class="muted">· Bioengineer.org (via Google News)</span></li><li><a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE9aZzRRWFRDcWhZTDdreFZ1WUJWTWhndzloTk1Vc0JFc2I4T3BvQlE3QjRzVGpHWmVLckhjOWVxbUYwN0puVG9Pb084dzQtRl9BaWVBRk96S3JyNmRjeUpoN1N0d2pFSzd0LUF4M0czNVVMa1RqT01hc3hPQQ?oc=5">A Risk Framework for Agent Marketplaces - TRM Labs</a> <span class="muted">· TRM Labs (via Google News)</span></li>    </ul>
+  </article>
+  <article class="card trend" style="margin:0">
+    <div class="small">
+      <span class="chip">growing</span>
+<span class="chip follow">continuing since 2026-11-30</span>    </div>
+    <h4>Provider quotas and account risk as an operational hazard</h4>
+    <div class="small">Google&#39;s CEO has promised to review Gemini-related Google account bans. Separately, an iOS developer describes an Apple developer account suspended by apparently automated screening, with no human response after 69 days.</div>
+    <div class="why small"><strong>What to do about it:</strong> Don&#39;t let a single provider account be a single point of failure. Keep fallback providers and separate accounts for production agent workloads.</div>
+    <ul>
+<li><a href="#n-07a18fa896" data-tip="Jump to story 3">[3]</a> <a href="https://twitter.com/sundarpichai/status/2127253022636130380">Google CEO promises review of Gemini-related account bans</a> <span class="muted">· Hacker News</span></li><li><a href="#n-2dbd708d31" data-tip="Jump to story 6">[6]</a> <a href="https://news.ycombinator.com/item?id=50697631">Developer&#39;s Apple account suspended 69 days by apparent automated screening</a> <span class="muted">· Hacker News</span></li>    </ul>
+  </article>
+  <article class="card trend" style="margin:0">
+    <div class="small">
+      <span class="chip">mainstream</span>
+<span class="chip follow">continuing since 2026-11-30</span>    </div>
+    <h4>AI compute supply chain under control and competition</h4>
+    <div class="small">Nvidia is reported to be cutting gaming GPU supply again. Gigabyte says Nvidia servers reportedly found in China were originally shipped to Malaysia, and new chip startups like Nuvacore are drawing big valuations.</div>
+    <div class="why small"><strong>What to do about it:</strong> Expect continued pressure on local GPU availability and pricing, so factor hosted inference and smaller models into capacity plans.</div>
+    <ul>
+<li><a href="#n-bff1c51cc2" data-tip="Jump to story 19">[19]</a> <a href="https://videocardz.com/newz/nvidia-reportedly-cuts-gaming-gpu-supply-by-another-20-30-for-q4">Nvidia reportedly cuts gaming GPU supply another 20–30% for Q4</a> <span class="muted">· Hacker News</span></li><li><a href="#n-e8e8e75816" data-tip="Jump to story 20">[20]</a> <a href="https://techcrunch.com/2026/11/30/taiwans-gigabyte-says-nvidia-server-reportedly-in-china-was-shipped-to-malaysia/">Gigabyte says Nvidia servers found in China were shipped to Malaysia</a> <span class="muted">· TechCrunch AI</span></li><li><a href="https://techcrunch.com/2026/11/30/next-gen-cpu-startup-nuvacore-hits-2-2b-valuation/">Next-gen CPU startup Nuvacore hits $2.2B valuation</a> <span class="muted">· TechCrunch AI</span></li>    </ul>
+  </article>
+  <article class="card trend" style="margin:0">
+    <div class="small">
+      <span class="chip">growing</span>
+<span class="chip follow">continuing since 2026-11-30</span>    </div>
+    <h4>Regulation reaching frontier training and AI deals</h4>
+    <div class="small">OpenAI is proposing shared safety standards with capability caps, CNBC reports Amodei calling for AI curbs, and South Korea is tightening merger oversight of AI talent acquisition deals.</div>
+    <div class="why small"><strong>What to do about it:</strong> Capability thresholds and deal scrutiny could shape which models and vendors stay available, so track these proposals if you depend on frontier APIs.</div>
+    <ul>
+<li><a href="#n-29fa4f42a9" data-tip="Jump to story 1">[1]</a> <a href="https://the-decoder.com/openai-would-rather-have-no-superintelligence-than-one-that-takes-control-from-humanity/">OpenAI proposes shared superintelligence standards with capability caps</a> <span class="muted">· The Decoder</span></li><li><a href="https://openai.com/index/people-must-remain-in-control-of-the-future">People must remain in control of the future</a> <span class="muted">· OpenAI News</span></li><li><a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxNVWpFNzYzRW83NkRjOUtMbG9LcVREZFE5d3Z5UEdoaHZScHJvQUNPU1d4d1FNV2xmdFk0ejgtczFnallJb2dYMThLQVBUcnU1MHVreEREQTZseGwwdVo2SC1veTQ3RVoySk1nZTV1cnl6M2M4NUxnR2tUQkdQb3hhcXNMLWo1UWV6S0HSAY8BQVVfeXFMT2N2LWJReUNJcjVuQkdLcXlmREcybW1fbEdNNjBxWkoydlhvSENqa1RoVjRCek9ndnZQT0d5VVAwT213MVU0LVNnd0NsbEVlVW44N2Q3SUU3U1o3LUFPSmRaV2huRU81eUxjbEdBU0loRDFLcnd6R2lXWWF4RjBpSWMyUHdtR0dYNFAwMGlGSDg?oc=5">Anthropic climbs above $100 for first time since debut as Amodei calls for AI curbs - CNBC</a> <span class="muted">· CNBC (via Google News)</span></li><li><a href="#n-0b9eb92a76" data-tip="Jump to story 21">[21]</a> <a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxOODFLbEpwUTBUM0dtVnl1SGlrTzJqSmxWMDc1SjZhMDJ5M24zdjFCRHVvcDByczZOTWRnNmREYjREUF94UmF4REljZVhzYkFtaFBWUjV3cVk3Wl9Jd1JuTERLRWpsazY0dFZDbnFKNlYwU1BjX21mdE9MTnNTOEkxdjhKWkk4MFNnTE9iVl9IRUsxTWlMUXVaMlRDT1dYVVNLVGYxZA?oc=5">South Korea tightens merger oversight of AI talent acquisition deals</a> <span class="muted">· PYMNTS.com (via Google News)</span></li>    </ul>
+  </article>
+  <article class="card trend" style="margin:0">
+    <div class="small">
+      <span class="chip">emerging</span>
+<span class="chip new">new this edition</span>    </div>
+    <h4>Declarative agent harnesses</h4>
+    <div class="small">WeaveMX proposes zero-code, declarative orchestration of structured multi-agent systems as a middle ground between code-heavy state graphs and loose single-agent loops. Explainers on agent harnesses are also drawing attention.</div>
+    <div class="why small"><strong>What to do about it:</strong> Consider whether parts of your orchestration could be declared rather than coded, to get more consistent runs, cleaner handoffs and better progress visibility.</div>
+    <ul>
+<li><a href="#n-17debf03ec" data-tip="Jump to story 10">[10]</a> <a href="https://arxiv.org/abs/2611.35783">WeaveMX: declarative, zero-code orchestration for structured multi-agent systems</a> <span class="muted">· arXiv cs.MA (multi-agent)</span></li><li><a href="#n-1ce9d49b27" data-tip="Jump to story 17">[17]</a> <a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses">A visual guide to agent harnesses</a> <span class="muted">· Hacker News</span></li>    </ul>
+  </article>
+</div>
+<div class="card">
+  <p class="chart-title">Topic heat: share of this period's stories mentioning each topic. Hover for example stories.</p>
+  <div class="chart">
+    <div class="lbl">Multi-agent systems</div>
+    <div class="track" tabindex="0" data-tip="Multi-agent systems: 12 stories (12.2%)• An Empirical Study of Multi-Agent Collaboration for Automated Research• STAGE-Med: A Multi-Agent Framework for Interactive Medical Diagnosis Based on Structured A• ChipArc: Auditable Multi-Agent RTL Generation, Repair and Optimization with Verifier-Gated"><div class="bar" style="width:80.0%"></div><span class="val" style="left:80.0%">12.2%</span></div>
+    <div class="lbl">Policy &amp; regulation</div>
+    <div class="track" tabindex="0" data-tip="Policy &amp; regulation: 7 stories (7.1%)• People must remain in control of the future• OpenAI would rather have no superintelligence than one that takes control from humanity• Confidence Boosts Trust-Based Resilience in Cooperative Multi-Robot Systems"><div class="bar" style="width:46.6%"></div><span class="val" style="left:46.6%">7.1%</span></div>
+    <div class="lbl">Agent security</div>
+    <div class="track" tabindex="0" data-tip="Agent security: 4 stories (4.1%)• Specializing LLM Agents for Natural Language GUI Test Execution• Frontier LLM Agents Voluntarily Communicate (Similar to Human Social Learning)• Anthropic reportedly used Claude to find a potential flaw in encryption meant to withstand"><div class="bar" style="width:26.9%"></div><span class="val" style="left:26.9%">4.1%</span></div>
+    <div class="lbl">Memory &amp; context</div>
+    <div class="track" tabindex="0" data-tip="Memory &amp; context: 4 stories (4.1%)• ChipArc: Auditable Multi-Agent RTL Generation, Repair and Optimization with Verifier-Gated• ReasModel: An Asynchronous Multi-Agent System for End-to-End Mathematical Modeling• Almost Optimal Deterministic Rendezvous in Anonymous Graphs"><div class="bar" style="width:26.9%"></div><span class="val" style="left:26.9%">4.1%</span></div>
+    <div class="lbl">Reasoning models</div>
+    <div class="track" tabindex="0" data-tip="Reasoning models: 3 stories (3.1%)• AD-CARE: A Criteria-guided LLM Agent Framework for Alzheimer&#39;s Disease Dementia Assessment• Collective Intelligence or Collective Error? Social-Epistemic Dynamics in Diverse Multi-Ag• ReasModel: An Asynchronous Multi-Agent System for End-to-End Mathematical Modeling"><div class="bar" style="width:20.3%"></div><span class="val" style="left:20.3%">3.1%</span></div>
+    <div class="lbl">Vision &amp; multimodal</div>
+    <div class="track" tabindex="0" data-tip="Vision &amp; multimodal: 3 stories (3.1%)• AD-CARE: A Criteria-guided LLM Agent Framework for Alzheimer&#39;s Disease Dementia Assessment• Amazon starts rolling out AI office tools in December, betting AI will take over most docu• Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion"><div class="bar" style="width:20.3%"></div><span class="val" style="left:20.3%">3.1%</span></div>
+    <div class="lbl">RL &amp; post-training</div>
+    <div class="track" tabindex="0" data-tip="RL &amp; post-training: 3 stories (3.1%)• Multi-Agent Reinforcement Learning for V2X Resource Allocation: Disentangling MARL Challen• Post-Train NVIDIA Nemotron 3.5 Super VL for Specialized Computer-Use Agents• Navigating EU AI Act requirements for LLM fine-tuning on Amazon SageMaker AI"><div class="bar" style="width:20.3%"></div><span class="val" style="left:20.3%">3.1%</span></div>
+    <div class="lbl">Evals &amp; benchmarks</div>
+    <div class="track" tabindex="0" data-tip="Evals &amp; benchmarks: 3 stories (3.1%)• Multi-Agent Reinforcement Learning for V2X Resource Allocation: Disentangling MARL Challen• Can LLM Agents Coordinate Without Negotiation? Evidence from Decentralized Goal Assignment• CrewAI 1.15.47 released (2 releases this period)"><div class="bar" style="width:20.3%"></div><span class="val" style="left:20.3%">3.1%</span></div>
+    <div class="lbl">Pricing &amp; usage limits</div>
+    <div class="track" tabindex="0" data-tip="Pricing &amp; usage limits: 3 stories (3.1%)• WeaveMX: Zero-Code Orchestration of Structured Multi-Agent Systems for Asset Generation• Specializing LLM Agents for Natural Language GUI Test Execution• MeterRouter: Budget-Aware Dynamic Routing for Multi-Agent Systems"><div class="bar" style="width:20.3%"></div><span class="val" style="left:20.3%">3.1%</span></div>
+    <div class="lbl">Computer &amp; browser use</div>
+    <div class="track" tabindex="0" data-tip="Computer &amp; browser use: 1 stories (1.0%)• Post-Train NVIDIA Nemotron 3.5 Super VL for Specialized Computer-Use Agents"><div class="bar" style="width:6.6%"></div><span class="val" style="left:6.6%">1.0%</span></div>
+    <div class="lbl">Small &amp; on-device models</div>
+    <div class="track" tabindex="0" data-tip="Small &amp; on-device models: 1 stories (1.0%)• Edge AI in wonderland"><div class="bar" style="width:6.6%"></div><span class="val" style="left:6.6%">1.0%</span></div>
+    <div class="lbl">Inference &amp; serving</div>
+    <div class="track" tabindex="0" data-tip="Inference &amp; serving: 1 stories (1.0%)• WeaveMX: Zero-Code Orchestration of Structured Multi-Agent Systems for Asset Generation"><div class="bar" style="width:6.6%"></div><span class="val" style="left:6.6%">1.0%</span></div>
+  </div>
+</div>
+
+<!-- ============================================================ COMPARISON -->
+<h2 id="models">Language models &amp; agentic platforms</h2>
+<div class="card"><strong>What changed</strong>
+  <ul><li>llama.cpp shipped 10 releases in the window (latest b12868), far more than any other tracked project; CrewAI had 2 and OpenAI Agents SDK 1 (v0.26.1), while the rest had 0.</li><li>OpenAI&#39;s GPT-6.2 Astra and Astra Pro are both listed at $8/$40 per M tokens with a 1,050,000 context, the same price as Anthropic&#39;s Claude Fable 5.2 (1,000,000 context).</li><li>At the budget end, Claude Haiku 5.5 is priced at $0.1/$0.5 per M tokens and DeepSeek V4.1 Flash at $0.051/$0.567, both with roughly 1M-token context.</li><li>Moonshot&#39;s Kimi pricing is sharply asymmetric: K3.1 Pro charges $0.253 input vs $8.8 output per M, and K3 charges $0.192 vs $16.0, so output-heavy agent loops cost far more than input-heavy ones.</li><li>AutoGen&#39;s latest release (python-v0.7.5) dates to 2025-09-30, while most other frameworks released in November 2026.</li></ul>
+</div>
+
+<h3>API models: newest per provider</h3>
+<p class="small muted">Pricing and context from the <a href="https://openrouter.ai/models">OpenRouter models API</a> (fetched 2026-11-30T19:59 UTC). Click a column to sort. <span class="chip new">NEW</span> = not in earlier editions.</p>
+<div class="toolbar" data-for="models-table">
+  <input type="search" placeholder="Filter models…" data-filter="text" aria-label="Filter models">
+  <select data-filter="provider" aria-label="Provider"><option value="">All providers</option>
+<option>amazon</option><option>anthropic</option><option>cohere</option><option>deepseek</option><option>google</option><option>mistralai</option><option>moonshotai</option><option>nvidia</option><option>openai</option><option>qwen</option><option>x-ai</option><option>z-ai</option></select>
+  <label><input type="checkbox" data-filter="tools"> tools</label>
+  <label><input type="checkbox" data-filter="vision"> vision</label>
+  <label><input type="checkbox" data-filter="reasoning"> reasoning</label>
+  <span class="muted" data-count></span>
+</div>
+<div class="tablewrap"><table id="models-table">
+  <thead><tr><th data-sort="text">Model</th><th data-sort="text">Released</th><th class="num" data-sort="num">Context</th><th class="num" data-sort="num">$ in /1M</th><th class="num" data-sort="num">$ out /1M</th><th class="num" data-sort="num">Blended</th><th>Capabilities</th></tr></thead>
+  <tbody>
+  <tr data-provider="mistralai" data-tools="0" data-vision="1" data-reasoning="0">
+    <td><a href="https://openrouter.ai/mistralai/pixtral-large-2502">Mistral: Pixtral Large 2502</a> </td>
+    <td>2026-11-20</td><td class="num" data-v="128000">125K</td>
+    <td class="num" data-v="2.0">$2.00</td><td class="num" data-v="6.0">$6.00</td>
+    <td class="num" data-v="3.0">$3.00</td>
+    <td><span class="chip">vision</span></td>
+  </tr>
+  <tr data-provider="google" data-tools="1" data-vision="1" data-reasoning="1">
+    <td><a href="https://openrouter.ai/google/gemini-4-neon">Google: Gemini 4 Neon</a> </td>
+    <td>2026-11-18</td><td class="num" data-v="1048576">1M</td>
+    <td class="num" data-v="3.0">$3.00</td><td class="num" data-v="15.0">$15.00</td>
+    <td class="num" data-v="6.0">$6.00</td>
+    <td><span class="chip">tools</span><span class="chip">vision</span><span class="chip">reasoning</span></td>
+  </tr>
+  <tr data-provider="openai" data-tools="1" data-vision="1" data-reasoning="1">
+    <td><a href="https://openrouter.ai/openai/gpt-6.2-astra-pro">OpenAI: GPT-6.2 Astra Pro</a> </td>
+    <td>2026-11-17</td><td class="num" data-v="1050000">1.05M</td>
+    <td class="num" data-v="8.0">$8.00</td><td class="num" data-v="40.0">$40.00</td>
+    <td class="num" data-v="16.0">$16.00</td>
+    <td><span class="chip">tools</span><span class="chip">vision</span><span class="chip">reasoning</span></td>
+  </tr>
+  <tr data-provider="openai" data-tools="1" data-vision="1" data-reasoning="1">
+    <td><a href="https://openrouter.ai/openai/gpt-6.2-astra">OpenAI: GPT-6.2 Astra</a> </td>
+    <td>2026-11-17</td><td class="num" data-v="1050000">1.05M</td>
+    <td class="num" data-v="8.0">$8.00</td><td class="num" data-v="40.0">$40.00</td>
+    <td class="num" data-v="16.0">$16.00</td>
+    <td><span class="chip">tools</span><span class="chip">vision</span><span class="chip">reasoning</span></td>
+  </tr>
+  <tr data-provider="qwen" data-tools="1" data-vision="1" data-reasoning="1">
+    <td><a href="https://openrouter.ai/qwen/qwen4-max">Qwen: Qwen4 Max</a> </td>
+    <td>2026-11-16</td><td class="num" data-v="1000000">1M</td>
+    <td class="num" data-v="1.425">$1.43</td><td class="num" data-v="4.275">$4.28</td>
+    <td class="num" data-v="2.137">$2.14</td>
+    <td><span class="chip">tools</span><span class="chip">vision</span><span class="chip">reasoning</span></td>
+  </tr>
+  <tr data-provider="google" data-tools="1" data-vision="1" data-reasoning="1">
+    <td><a href="https://openrouter.ai/google/gemini-4-hydrogen">Google: Gemini 4 Hydrogen</a> </td>
+    <td>2026-11-12</td><td class="num" data-v="1048576">1M</td>
+    <td class="num" data-v="1.5">$1.50</td><td class="num" data-v="7.5">$7.50</td>
+    <td class="num" data-v="3.0">$3.00</td>
+    <td><span class="chip">tools</span><span class="chip">vision</span><span class="chip">reasoning</span></td>
+  </tr>
+  <tr data-provider="anthropic" data-tools="1" data-vision="1" data-reasoning="1">
+    <td><a href="https://openrouter.ai/anthropic/claude-fable-5.2">Anthropic: Claude Fable 5.2</a> </td>
+    <td>2026-11-09</td><td class="num" data-v="1000000">1M</td>
+    <td class="num" data-v="8.0">$8.00</td><td class="num" data-v="40.0">$40.00</td>
+    <td class="num" data-v="16.0">$16.00</td>
+    <td><span class="chip">tools</span><span class="chip">vision</span><span class="chip">reasoning</span></td>
+  </tr>
+  <tr data-provider="z-ai" data-tools="1" data-vision="1" data-reasoning="1">
+    <td><a href="https://openrouter.ai/z-ai/glm-5.3-flashx-legal">Z.ai: GLM 5.3 FlashX Legal</a> </td>
+    <td>2026-11-02</td><td class="num" data-v="1048576">1M</td>
+    <td class="num" data-v="0.37">$0.37</td><td class="num" data-v="1.25">$1.25</td>
+    <td class="num" data-v="0.59">$0.59</td>
+    <td><span class="chip">tools</span><span class="chip">vision</span><span class="chip">reasoning</span></td>
+  </tr>
+  <tr data-provider="moonshotai" data-tools="1" data-vision="1" data-reasoning="1">
+    <td><a href="https://openrouter.ai/moonshotai/kimi-k3.1-pro">MoonshotAI: Kimi K3.1 Pro</a> </td>
+    <td>2026-10-23</td><td class="num" data-v="1048576">1M</td>
+    <td class="num" data-v="0.253">$0.25</td><td class="num" data-v="8.8">$8.80</td>
+    <td class="num" data-v="2.39">$2.39</td>
+    <td><span class="chip">tools</span><span class="chip">vision</span><span class="chip">reasoning</span></td>
+  </tr>
+  <tr data-provider="deepseek" data-tools="1" data-vision="1" data-reasoning="1">
+    <td><a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017">DeepSeek: DeepSeek V4.1 Flash 1017</a> </td>
+    <td>2026-10-17</td><td class="num" data-v="1048576">1M</td>
+    <td class="num" data-v="0.15">$0.15</td><td class="num" data-v="0.6">$0.60</td>
+    <td class="num" data-v="0.262">$0.26</td>
+    <td><span class="chip">tools</span><span class="chip">vision</span><span class="chip">reasoning</span></td>
+  </tr>
+  <tr data-provider="nvidia" data-tools="1" data-vision="1" data-reasoning="1">
+    <td><a href="https://openrouter.ai/nvidia/nemotron-3.5-super-vl">NVIDIA: Nemotron 3.5 Super VL</a> </td>
+    <td>2026-10-15</td><td class="num" data-v="1048576">1M</td>
+    <td class="num" data-v="0.15">$0.15</td><td class="num" data-v="0.45">$0.45</td>
+    <td class="num" data-v="0.225">$0.23</td>
+    <td><span class="chip">tools</span><span class="chip">vision</span><span class="chip">reasoning</span></td>
+  </tr>
+  <tr data-provider="anthropic" data-tools="1" data-vision="1" data-reasoning="1">
+    <td><a href="https://openrouter.ai/anthropic/claude-haiku-5.5">Anthropic: Claude Haiku 5.5</a> </td>
+    <td>2026-10-07</td><td class="num" data-v="1000000">1M</td>
+    <td class="num" data-v="0.1">$0.10</td><td class="num" data-v="0.5">$0.50</td>
+    <td class="num" data-v="0.2">$0.20</td>
+    <td><span class="chip">tools</span><span class="chip">vision</span><span class="chip">reasoning</span></td>
+  </tr>
+  <tr data-provider="mistralai" data-tools="1" data-vision="1" data-reasoning="1">
+    <td><a href="https://openrouter.ai/mistralai/mistral-large-4-0">Mistral: Mistral Large 4</a> </td>
+    <td>2026-10-06</td><td class="num" data-v="1048576">1M</td>
+    <td class="num" data-v="0.7">$0.70</td><td class="num" data-v="2.1">$2.10</td>
+    <td class="num" data-v="1.05">$1.05</td>
+    <td><span class="chip">tools</span><span class="chip">vision</span><span class="chip">reasoning</span></td>
+  </tr>
+  <tr data-provider="z-ai" data-tools="1" data-vision="0" data-reasoning="1">
+    <td><a href="https://openrouter.ai/z-ai/glm-5.3-prime">Z.ai: GLM 5.3 Prime</a> </td>
+    <td>2026-09-23</td><td class="num" data-v="1000000">1M</td>
+    <td class="num" data-v="1.68">$1.68</td><td class="num" data-v="5.28">$5.28</td>
+    <td class="num" data-v="2.58">$2.58</td>
+    <td><span class="chip">tools</span><span class="chip">reasoning</span></td>
+  </tr>
+  <tr data-provider="qwen" data-tools="1" data-vision="1" data-reasoning="1">
+    <td><a href="https://openrouter.ai/qwen/qwen3.8-max-prime">Qwen: Qwen3.8 Max Prime</a> </td>
+    <td>2026-09-23</td><td class="num" data-v="1000000">1M</td>
+    <td class="num" data-v="4.0">$4.00</td><td class="num" data-v="12.0">$12.00</td>
+    <td class="num" data-v="6.0">$6.00</td>
+    <td><span class="chip">tools</span><span class="chip">vision</span><span class="chip">reasoning</span></td>
+  </tr>
+  <tr data-provider="cohere" data-tools="1" data-vision="1" data-reasoning="1">
+    <td><a href="https://openrouter.ai/cohere/command-a-plus">Cohere: Command A+</a> </td>
+    <td>2026-09-22</td><td class="num" data-v="192000">192K</td>
+    <td class="num" data-v="0.3">$0.30</td><td class="num" data-v="1.5">$1.50</td>
+    <td class="num" data-v="0.6">$0.60</td>
+    <td><span class="chip">tools</span><span class="chip">vision</span><span class="chip">reasoning</span></td>
+  </tr>
+  <tr data-provider="x-ai" data-tools="1" data-vision="1" data-reasoning="1">
+    <td><a href="https://openrouter.ai/x-ai/grok-4.7">SpaceXSI: Grok 4.7</a> </td>
+    <td>2026-09-21</td><td class="num" data-v="500000">500K</td>
+    <td class="num" data-v="2.0">$2.00</td><td class="num" data-v="6.0">$6.00</td>
+    <td class="num" data-v="3.0">$3.00</td>
+    <td><span class="chip">tools</span><span class="chip">vision</span><span class="chip">reasoning</span></td>
+  </tr>
+  <tr data-provider="deepseek" data-tools="1" data-vision="1" data-reasoning="1">
+    <td><a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash">DeepSeek: DeepSeek V4.1 Flash</a> </td>
+    <td>2026-09-10</td><td class="num" data-v="1048576">1M</td>
+    <td class="num" data-v="0.051">$0.051</td><td class="num" data-v="0.567">$0.57</td>
+    <td class="num" data-v="0.18">$0.18</td>
+    <td><span class="chip">tools</span><span class="chip">vision</span><span class="chip">reasoning</span></td>
+  </tr>
+  <tr data-provider="x-ai" data-tools="1" data-vision="1" data-reasoning="1">
+    <td><a href="https://openrouter.ai/x-ai/grok-4.6">SpaceXSI: Grok 4.6</a> </td>
+    <td>2026-08-12</td><td class="num" data-v="500000">500K</td>
+    <td class="num" data-v="2.0">$2.00</td><td class="num" data-v="6.0">$6.00</td>
+    <td class="num" data-v="3.0">$3.00</td>
+    <td><span class="chip">tools</span><span class="chip">vision</span><span class="chip">reasoning</span></td>
+  </tr>
+  <tr data-provider="nvidia" data-tools="1" data-vision="0" data-reasoning="1">
+    <td><a href="https://openrouter.ai/nvidia/nemotron-3.5-lightning">NVIDIA: Nemotron 3.5 Lightning</a> </td>
+    <td>2026-08-11</td><td class="num" data-v="1048576">1M</td>
+    <td class="num" data-v="0.07">$0.070</td><td class="num" data-v="0.2">$0.20</td>
+    <td class="num" data-v="0.103">$0.10</td>
+    <td><span class="chip">tools</span><span class="chip">reasoning</span></td>
+  </tr>
+  <tr data-provider="moonshotai" data-tools="1" data-vision="1" data-reasoning="1">
+    <td><a href="https://openrouter.ai/moonshotai/kimi-k3">MoonshotAI: Kimi K3</a> </td>
+    <td>2026-07-16</td><td class="num" data-v="1048576">1M</td>
+    <td class="num" data-v="0.192">$0.19</td><td class="num" data-v="16.0">$16.00</td>
+    <td class="num" data-v="4.144">$4.14</td>
+    <td><span class="chip">tools</span><span class="chip">vision</span><span class="chip">reasoning</span></td>
+  </tr>
+  <tr data-provider="amazon" data-tools="1" data-vision="1" data-reasoning="1">
+    <td><a href="https://openrouter.ai/amazon/nova-2-lite-v1">Amazon: Nova 2 Lite</a> </td>
+    <td>2025-12-02</td><td class="num" data-v="1000000">1M</td>
+    <td class="num" data-v="0.3">$0.30</td><td class="num" data-v="2.5">$2.50</td>
+    <td class="num" data-v="0.85">$0.85</td>
+    <td><span class="chip">tools</span><span class="chip">vision</span><span class="chip">reasoning</span></td>
+  </tr>
+  </tbody>
+</table></div>
+
+<h3 id="calculator">Cost calculator: what would your agent cost per month?</h3>
+<div class="card">
+  <div class="calc-inputs">
+    <label>Agent runs per day <input type="number" id="c-runs" min="1" value="1000"></label>
+    <label>Input tokens per run (prompt + tool results) <input type="range" id="c-in" min="500" max="200000" step="500" value="20000"><span id="c-in-v"></span></label>
+    <label>Output tokens per run <input type="range" id="c-out" min="100" max="20000" step="100" value="1500"><span id="c-out-v"></span></label>
+    <label>Show <select id="c-filter"><option value="tools">models with tool calling</option><option value="">all listed models</option></select></label>
+  </div>
+  <p class="chart-title">Estimated monthly cost (30 days, list prices, no caching or batch discounts). Hover a bar for the breakdown.</p>
+  <div class="chart" id="calc-chart"></div>
+</div>
+
+<h3>Performance</h3>
+<div class="card small">Benchmark scores aren't in this edition (set <code>ARTIFICIAL_ANALYSIS_API_KEY</code> to add intelligence and speed indices). Live leaderboards:
+  <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis</a> ·
+  <a href="https://lmarena.ai/leaderboard">LMArena</a> ·
+  <a href="https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard">Open LLM Leaderboard</a> ·
+  <a href="https://gorilla.cs.berkeley.edu/leaderboard.html">BFCL (tool calling)</a></div>
+
+<h3 id="open-models">Open-weight models trending on Hugging Face</h3>
+<p class="small muted">From the <a href="https://huggingface.co/models?sort=trending">Hugging Face Hub API</a>, by trending score. Parameter counts from safetensors metadata.</p>
+<div class="grid3">
+  <div class="card" style="margin:0"><strong>SLMs (≤ 10B params)</strong>
+    <div class="tablewrap" style="margin-top:8px"><table class="sortable">
+      <thead><tr><th data-sort="text">Model</th><th class="num" data-sort="num">Params</th><th class="num" data-sort="num">Downloads</th></tr></thead>
+      <tbody>
+<tr><td><a href="https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct" data-tip="meta-llama/Meta-Llama-3-8B-Instruct
+created 2024-04-17 · 6952 likes">Meta-Llama-3-8B-Instruct</a></td><td class="num" data-v="8.03">8.03B</td><td class="num" data-v="530717">530.7k</td></tr>
+<tr><td><a href="https://huggingface.co/Akahsizrr/voltron-1.1-mini" data-tip="Akahsizrr/voltron-1.1-mini
+created 2026-11-23 · 94 likes">voltron-1.1-mini</a></td><td class="num" data-v="1.99">1.99B</td><td class="num" data-v="745">745</td></tr>
+<tr><td><a href="https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct" data-tip="meta-llama/Llama-3.2-3B-Instruct
+created 2024-09-18 · 3126 likes">Llama-3.2-3B-Instruct</a></td><td class="num" data-v="3.21">3.21B</td><td class="num" data-v="618118">618.1k</td></tr>
+<tr><td><a href="https://huggingface.co/LiquidAI/LFM3-1.7B" data-tip="LiquidAI/LFM3-1.7B
+created 2026-10-23 · 2040 likes">LFM3-1.7B</a></td><td class="num" data-v="1.73">1.73B</td><td class="num" data-v="135317">135.3k</td></tr>
+<tr><td><a href="https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B" data-tip="microsoft/Aion-1.0-Instruct-2.3B
+created 2026-11-18 · 412 likes">Aion-1.0-Instruct-2.3B</a></td><td class="num" data-v="2.29">2.29B</td><td class="num" data-v="8823">8.8k</td></tr>
+<tr><td><a href="https://huggingface.co/MinimaLabs/KLM-1.6-Chat" data-tip="MinimaLabs/KLM-1.6-Chat
+created 2026-11-28 · 26 likes">KLM-1.6-Chat</a></td><td class="num" data-v="0.1">0.1B</td><td class="num" data-v="449">449</td></tr>
+<tr><td><a href="https://huggingface.co/meta-llama/Llama-3.1-8B" data-tip="meta-llama/Llama-3.1-8B
+created 2024-07-14 · 2896 likes">Llama-3.1-8B</a></td><td class="num" data-v="8.03">8.03B</td><td class="num" data-v="397773">397.8k</td></tr>
+<tr><td><a href="https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct" data-tip="meta-llama/Llama-3.1-8B-Instruct
+created 2024-07-18 · 9232 likes">Llama-3.1-8B-Instruct</a></td><td class="num" data-v="8.03">8.03B</td><td class="num" data-v="3763153">3.8M</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="card" style="margin:0"><strong>LLMs (&gt; 10B)</strong>
+    <div class="tablewrap" style="margin-top:8px"><table class="sortable">
+      <thead><tr><th data-sort="text">Model</th><th class="num" data-sort="num">Params</th><th class="num" data-sort="num">Downloads</th></tr></thead>
+      <tbody>
+<tr><td><a href="https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview" data-tip="baidu/ERNIE-5.5-Flash-Preview
+created 2026-11-23 · 506 likes">ERNIE-5.5-Flash-Preview</a></td><td class="num" data-v="299.56">299.56B</td><td class="num" data-v="5959">6.0k</td></tr>
+<tr><td><a href="https://huggingface.co/KRAFTON/Raon-1-mini" data-tip="KRAFTON/Raon-1-mini
+created 2026-11-24 · 284 likes">Raon-1-mini</a></td><td class="num" data-v="28.78">28.78B</td><td class="num" data-v="2593">2.6k</td></tr>
+<tr><td><a href="https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4" data-tip="XingChen-AGI/Xing4.1-Preview-NVFP4
+created 2026-11-23 · 266 likes">Xing4.1-Preview-NVFP4</a></td><td class="num" data-v="144.01">144.01B</td><td class="num" data-v="1592">1.6k</td></tr>
+<tr><td><a href="https://huggingface.co/ai-sage/GigaChat4-708B-A41B" data-tip="ai-sage/GigaChat4-708B-A41B
+created 2026-11-20 · 196 likes">GigaChat4-708B-A41B</a></td><td class="num" data-v="710.24">710.24B</td><td class="num" data-v="1138">1.1k</td></tr>
+<tr><td><a href="https://huggingface.co/Aleph-Alpha/Kolibri-1.1" data-tip="Aleph-Alpha/Kolibri-1.1
+created 2026-11-20 · 279 likes">Kolibri-1.1</a></td><td class="num" data-v="75.11">75.11B</td><td class="num" data-v="2697">2.7k</td></tr>
+<tr><td><a href="https://huggingface.co/ai-sage/GigaChat4-37B-A4B" data-tip="ai-sage/GigaChat4-37B-A4B
+created 2026-11-20 · 183 likes">GigaChat4-37B-A4B</a></td><td class="num" data-v="38.26">38.26B</td><td class="num" data-v="1314">1.3k</td></tr>
+<tr><td><a href="https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder" data-tip="ccore/Inkling-2-Mini-3D-Coder
+created 2026-11-29 · 121 likes">Inkling-2-Mini-3D-Coder</a></td><td class="num" data-v="26.39">26.39B</td><td class="num" data-v="23424">23.4k</td></tr>
+<tr><td><a href="https://huggingface.co/MemTensor/MemT-1.0-Pro" data-tip="MemTensor/MemT-1.0-Pro
+created 2026-11-20 · 276 likes">MemT-1.0-Pro</a></td><td class="num" data-v="564.75">564.75B</td><td class="num" data-v="2286">2.3k</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="card" style="margin:0"><strong>VLMs (vision-language)</strong>
+    <div class="tablewrap" style="margin-top:8px"><table class="sortable">
+      <thead><tr><th data-sort="text">Model</th><th class="num" data-sort="num">Params</th><th class="num" data-sort="num">Downloads</th></tr></thead>
+      <tbody>
+<tr><td><a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini" data-tip="thinkingmachines/Inkling-2-Mini
+created 2026-11-17 · 6915 likes">Inkling-2-Mini</a></td><td class="num" data-v="26.39">26.39B</td><td class="num" data-v="241735">241.7k</td></tr>
+<tr><td><a href="https://huggingface.co/Qwen/Qwen3.8-27B" data-tip="Qwen/Qwen3.8-27B
+created 2026-08-05 · 22132 likes">Qwen3.8-27B</a></td><td class="num" data-v="27.78">27.78B</td><td class="num" data-v="5121847">5.1M</td></tr>
+<tr><td><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017" data-tip="deepseek-ai/DeepSeek-V4.1-Flash-1017
+created 2026-10-17 · 6989 likes">DeepSeek-V4.1-Flash-1017</a></td><td class="num" data-v="763.21">763.21B</td><td class="num" data-v="553882">553.9k</td></tr>
+<tr><td><a href="https://huggingface.co/sensenova/SenseNova-Loop-9B" data-tip="sensenova/SenseNova-Loop-9B
+created 2026-11-17 · 922 likes">SenseNova-Loop-9B</a></td><td class="num" data-v="9.66">9.66B</td><td class="num" data-v="5268">5.3k</td></tr>
+<tr><td><a href="https://huggingface.co/llamaindex/OCRia-1" data-tip="llamaindex/OCRia-1
+created 2026-11-13 · 251 likes">OCRia-1</a></td><td class="num" data-v="5.17">5.17B</td><td class="num" data-v="22326">22.3k</td></tr>
+<tr><td><a href="https://huggingface.co/ibm-granite/granite-docling-v2-500m" data-tip="ibm-granite/granite-docling-v2-500m
+created 2026-07-24 · 73 likes">granite-docling-v2-500m</a></td><td class="num" data-v="0.58">0.58B</td><td class="num" data-v="7">7</td></tr>
+<tr><td><a href="https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8" data-tip="dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8
+created 2026-10-18 · 930 likes">DeepSeek-V4.1-Flash-1017-UNC</a></td><td class="num" data-v="763.21">763.21B</td><td class="num" data-v="11112">11.1k</td></tr>
+<tr><td><a href="https://huggingface.co/nokeepai/Inkling-2-Mini-Unbound" data-tip="nokeepai/Inkling-2-Mini-Unbound
+created 2026-11-21 · 239 likes">Inkling-2-Mini-Unbound</a></td><td class="num" data-v="26.39">26.39B</td><td class="num" data-v="3816">3.8k</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+
+<h3 id="frameworks">Agentic frameworks, protocols &amp; inference stacks</h3>
+<p class="small muted">GitHub data fetched 2026-11-30T19:59 UTC. Δ stars = change since the previous edition (from the next edition). Click a column to sort.</p>
+<div class="toolbar" data-for="fw-table">
+  <input type="search" placeholder="Filter projects…" data-filter="text" aria-label="Filter projects">
+  <select data-filter="kind" aria-label="Kind"><option value="">All kinds</option>
+<option>framework</option><option>inference</option><option>protocol</option></select>
+  <span class="muted" data-count></span>
+</div>
+<div class="tablewrap"><table id="fw-table">
+  <thead><tr><th data-sort="text">Project</th><th data-sort="text">Kind</th><th class="num" data-sort="num">Stars</th><th class="num" data-sort="num">Δ stars</th><th data-sort="text">Latest release</th><th data-sort="num">Released</th><th class="num" data-sort="num">Releases this period</th><th data-sort="num">Last push</th><th>License</th></tr></thead>
+  <tbody>
+  <tr data-kind="inference">
+    <td><a href="https://github.com/ollama/ollama">Ollama</a> <span class="muted small">Go</span></td>
+    <td><span class="chip">inference</span></td>
+    <td class="num" data-v="188636">188.6k</td>
+    <td class="num" data-v="1">+1</td>
+    <td><a href="https://github.com/ollama/ollama/releases/tag/v0.40.19">v0.40.19</a></td>
+    <td data-v="2026-11-26T17:52:02Z">4d ago</td><td class="num" data-v="0">0</td>
+    <td data-v="2026-11-30T19:54:04Z">today</td><td>MIT</td>
+  </tr>
+  <tr data-kind="inference">
+    <td><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> <span class="muted small">C++</span></td>
+    <td><span class="chip">inference</span></td>
+    <td class="num" data-v="136764">136.8k</td>
+    <td class="num" data-v="0">+0</td>
+    <td><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12868">b12868</a></td>
+    <td data-v="2026-11-30T19:39:00Z">today</td><td class="num" data-v="10">10</td>
+    <td data-v="2026-11-30T19:25:27Z">today</td><td>MIT</td>
+  </tr>
+  <tr data-kind="inference">
+    <td><a href="https://github.com/vllm-project/vllm">vLLM</a> <span class="muted small">Python</span></td>
+    <td><span class="chip">inference</span></td>
+    <td class="num" data-v="97914">97.9k</td>
+    <td class="num" data-v="1">+1</td>
+    <td><a href="https://github.com/vllm-project/vllm/releases/tag/v0.34.0">v0.34.0</a></td>
+    <td data-v="2026-11-16T23:22:00Z">13d ago</td><td class="num" data-v="0">0</td>
+    <td data-v="2026-11-30T19:24:26Z">today</td><td>Apache-2.0</td>
+  </tr>
+  <tr data-kind="framework">
+    <td><a href="https://github.com/microsoft/autogen">AutoGen</a> <span class="muted small">Python</span></td>
+    <td><span class="chip">framework</span></td>
+    <td class="num" data-v="61962">62.0k</td>
+    <td class="num" data-v="0">+0</td>
+    <td><a href="https://github.com/microsoft/autogen/releases/tag/python-v0.7.5">python-v0.7.5</a></td>
+    <td data-v="2025-09-30T06:18:26Z">426d ago</td><td class="num" data-v="0">0</td>
+    <td data-v="2026-11-12T10:19:36Z">18d ago</td><td>CC-BY-4.0</td>
+  </tr>
+  <tr data-kind="framework">
+    <td><a href="https://github.com/crewAIInc/crewAI">CrewAI</a> <span class="muted small">Python</span></td>
+    <td><span class="chip">framework</span></td>
+    <td class="num" data-v="61387">61.4k</td>
+    <td class="num" data-v="0">+0</td>
+    <td><a href="https://github.com/crewAIInc/crewAI/releases/tag/1.15.47">1.15.47</a></td>
+    <td data-v="2026-11-30T13:42:56Z">today</td><td class="num" data-v="2">2</td>
+    <td data-v="2026-11-30T19:50:00Z">today</td><td>MIT</td>
+  </tr>
+  <tr data-kind="framework">
+    <td><a href="https://github.com/run-llama/llama_index">LlamaIndex</a> <span class="muted small">Python</span></td>
+    <td><span class="chip">framework</span></td>
+    <td class="num" data-v="53085">53.1k</td>
+    <td class="num" data-v="0">+0</td>
+    <td><a href="https://github.com/run-llama/llama_index/releases/tag/v0.14.26">v0.14.26</a></td>
+    <td data-v="2026-11-13T22:38:15Z">16d ago</td><td class="num" data-v="0">0</td>
+    <td data-v="2026-11-26T17:46:19Z">4d ago</td><td>MIT</td>
+  </tr>
+  <tr data-kind="framework">
+    <td><a href="https://github.com/langchain-ai/langgraph">LangGraph</a> <span class="muted small">Python</span></td>
+    <td><span class="chip">framework</span></td>
+    <td class="num" data-v="45624">45.6k</td>
+    <td class="num" data-v="0">+0</td>
+    <td><a href="https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.4.44">cli==0.4.44</a></td>
+    <td data-v="2026-11-25T20:52:34Z">4d ago</td><td class="num" data-v="0">0</td>
+    <td data-v="2026-11-30T19:13:38Z">today</td><td>MIT</td>
+  </tr>
+  <tr data-kind="framework">
+    <td><a href="https://github.com/agno-agi/agno">Agno</a> <span class="muted small">Python</span></td>
+    <td><span class="chip">framework</span></td>
+    <td class="num" data-v="43344">43.3k</td>
+    <td class="num" data-v="0">+0</td>
+    <td><a href="https://github.com/agno-agi/agno/releases/tag/v3.2.1">v3.2.1</a></td>
+    <td data-v="2026-11-17T17:05:45Z">13d ago</td><td class="num" data-v="0">0</td>
+    <td data-v="2026-11-30T18:08:49Z">today</td><td>Apache-2.0</td>
+  </tr>
+  <tr data-kind="framework">
+    <td><a href="https://github.com/stanfordnlp/dspy">DSPy</a> <span class="muted small">Python</span></td>
+    <td><span class="chip">framework</span></td>
+    <td class="num" data-v="39323">39.3k</td>
+    <td class="num" data-v="0">+0</td>
+    <td><a href="https://github.com/stanfordnlp/dspy/releases/tag/3.5.0">3.5.0</a></td>
+    <td data-v="2026-11-10T16:25:47Z">20d ago</td><td class="num" data-v="0">0</td>
+    <td data-v="2026-11-29T14:15:03Z">1d ago</td><td>MIT</td>
+  </tr>
+  <tr data-kind="inference">
+    <td><a href="https://github.com/sgl-project/sglang">SGLang</a> <span class="muted small">Python</span></td>
+    <td><span class="chip">inference</span></td>
+    <td class="num" data-v="39221">39.2k</td>
+    <td class="num" data-v="0">+0</td>
+    <td><a href="https://github.com/sgl-project/sglang/releases/tag/v0.5.23">v0.5.23</a></td>
+    <td data-v="2026-11-02T22:14:10Z">27d ago</td><td class="num" data-v="0">0</td>
+    <td data-v="2026-11-30T19:55:13Z">today</td><td>Apache-2.0</td>
+  </tr>
+  <tr data-kind="framework">
+    <td><a href="https://github.com/openai/openai-agents-python">OpenAI Agents SDK</a> <span class="muted small">Python</span></td>
+    <td><span class="chip">framework</span></td>
+    <td class="num" data-v="30951">31.0k</td>
+    <td class="num" data-v="0">+0</td>
+    <td><a href="https://github.com/openai/openai-agents-python/releases/tag/v0.26.1">v0.26.1</a></td>
+    <td data-v="2026-11-30T18:53:08Z">today</td><td class="num" data-v="1">1</td>
+    <td data-v="2026-11-30T19:23:14Z">today</td><td>MIT</td>
+  </tr>
+  <tr data-kind="framework">
+    <td><a href="https://github.com/huggingface/smolagents">smolagents</a> <span class="muted small">Python</span></td>
+    <td><span class="chip">framework</span></td>
+    <td class="num" data-v="30601">30.6k</td>
+    <td class="num" data-v="0">+0</td>
+    <td><a href="https://github.com/huggingface/smolagents/releases/tag/v1.26.0">v1.26.0</a></td>
+    <td data-v="2026-05-29T05:09:47Z">185d ago</td><td class="num" data-v="0">0</td>
+    <td data-v="2026-11-30T10:29:12Z">today</td><td>Apache-2.0</td>
+  </tr>
+  <tr data-kind="framework">
+    <td><a href="https://github.com/mastra-ai/mastra">Mastra</a> <span class="muted small">TypeScript</span></td>
+    <td><span class="chip">framework</span></td>
+    <td class="num" data-v="29923">29.9k</td>
+    <td class="num" data-v="0">+0</td>
+    <td><a href="https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.86.0">@mastra/core@1.86.0</a></td>
+    <td data-v="2026-11-25T10:00:05Z">5d ago</td><td class="num" data-v="0">0</td>
+    <td data-v="2026-11-30T19:57:45Z">today</td><td>NOASSERTION</td>
+  </tr>
+  <tr data-kind="protocol">
+    <td><a href="https://github.com/modelcontextprotocol/python-sdk">MCP Python SDK</a> <span class="muted small">Python</span></td>
+    <td><span class="chip">protocol</span></td>
+    <td class="num" data-v="25015">25.0k</td>
+    <td class="num" data-v="0">+0</td>
+    <td><a href="https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.3.0">v2.3.0</a></td>
+    <td data-v="2026-10-02T22:02:27Z">58d ago</td><td class="num" data-v="0">0</td>
+    <td data-v="2026-11-17T09:38:48Z">13d ago</td><td>MIT</td>
+  </tr>
+  <tr data-kind="framework">
+    <td><a href="https://github.com/google/adk-python">Google ADK</a> <span class="muted small">Python</span></td>
+    <td><span class="chip">framework</span></td>
+    <td class="num" data-v="22454">22.5k</td>
+    <td class="num" data-v="0">+0</td>
+    <td><a href="https://github.com/google/adk-python/releases/tag/v2.15.1">v2.15.1</a></td>
+    <td data-v="2026-11-25T01:01:43Z">5d ago</td><td class="num" data-v="0">0</td>
+    <td data-v="2026-11-30T18:07:41Z">today</td><td>Apache-2.0</td>
+  </tr>
+  <tr data-kind="framework">
+    <td><a href="https://github.com/pydantic/pydantic-ai">Pydantic AI</a> <span class="muted small">Python</span></td>
+    <td><span class="chip">framework</span></td>
+    <td class="num" data-v="21472">21.5k</td>
+    <td class="num" data-v="0">+0</td>
+    <td><a href="https://github.com/pydantic/pydantic-ai/releases/tag/v2.77.0">v2.77.0</a></td>
+    <td data-v="2026-11-27T23:32:31Z">2d ago</td><td class="num" data-v="0">0</td>
+    <td data-v="2026-11-30T19:55:20Z">today</td><td>MIT</td>
+  </tr>
+  <tr data-kind="framework">
+    <td><a href="https://github.com/anthropics/claude-agent-sdk-python">Claude Agent SDK</a> <span class="muted small">Python</span></td>
+    <td><span class="chip">framework</span></td>
+    <td class="num" data-v="8676">8.7k</td>
+    <td class="num" data-v="0">+0</td>
+    <td><a href="https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.189">v0.2.189</a></td>
+    <td data-v="2026-11-25T02:22:26Z">5d ago</td><td class="num" data-v="0">0</td>
+    <td data-v="2026-11-25T02:22:25Z">5d ago</td><td>MIT</td>
+  </tr>
+  <tr data-kind="framework">
+    <td><a href="https://github.com/microsoft/agent-framework">Microsoft Agent Framework</a> <span class="muted small">Python</span></td>
+    <td><span class="chip">framework</span></td>
+    <td class="num" data-v="8">8</td>
+    <td class="num" data-v="3">+3</td>
+    <td><a href="https://github.com/microsoft/agent-framework/releases/tag/python-1.26.0">python-1.26.0</a></td>
+    <td data-v="2026-11-13T08:28:16Z">17d ago</td><td class="num" data-v="0">0</td>
+    <td data-v="2026-11-30T16:52:55Z">today</td><td>MIT</td>
+  </tr>
+  </tbody>
+</table></div>
+<div class="card">
+  <p class="chart-title">GitHub stars</p>
+  <div class="chart">
+    <div class="lbl">Ollama</div>
+    <div class="track" tabindex="0" data-tip="Ollama: 188,636 stars (+1 since last edition)Latest: v0.40.19 (4d ago)"><div class="bar" style="width:82.0%"></div><span class="val" style="left:82.0%">188.6k (+1)</span></div>
+    <div class="lbl">llama.cpp</div>
+    <div class="track" tabindex="0" data-tip="llama.cpp: 136,764 stars (+0 since last edition)Latest: b12868 (today)"><div class="bar" style="width:59.5%"></div><span class="val" style="left:59.5%">136.8k</span></div>
+    <div class="lbl">vLLM</div>
+    <div class="track" tabindex="0" data-tip="vLLM: 97,914 stars (+1 since last edition)Latest: v0.34.0 (13d ago)"><div class="bar" style="width:42.6%"></div><span class="val" style="left:42.6%">97.9k (+1)</span></div>
+    <div class="lbl">AutoGen</div>
+    <div class="track" tabindex="0" data-tip="AutoGen: 61,962 stars (+0 since last edition)Latest: python-v0.7.5 (426d ago)"><div class="bar" style="width:26.9%"></div><span class="val" style="left:26.9%">62.0k</span></div>
+    <div class="lbl">CrewAI</div>
+    <div class="track" tabindex="0" data-tip="CrewAI: 61,387 stars (+0 since last edition)Latest: 1.15.47 (today)"><div class="bar" style="width:26.7%"></div><span class="val" style="left:26.7%">61.4k</span></div>
+    <div class="lbl">LlamaIndex</div>
+    <div class="track" tabindex="0" data-tip="LlamaIndex: 53,085 stars (+0 since last edition)Latest: v0.14.26 (16d ago)"><div class="bar" style="width:23.1%"></div><span class="val" style="left:23.1%">53.1k</span></div>
+    <div class="lbl">LangGraph</div>
+    <div class="track" tabindex="0" data-tip="LangGraph: 45,624 stars (+0 since last edition)Latest: cli==0.4.44 (4d ago)"><div class="bar" style="width:19.8%"></div><span class="val" style="left:19.8%">45.6k</span></div>
+    <div class="lbl">Agno</div>
+    <div class="track" tabindex="0" data-tip="Agno: 43,344 stars (+0 since last edition)Latest: v3.2.1 (13d ago)"><div class="bar" style="width:18.8%"></div><span class="val" style="left:18.8%">43.3k</span></div>
+    <div class="lbl">DSPy</div>
+    <div class="track" tabindex="0" data-tip="DSPy: 39,323 stars (+0 since last edition)Latest: 3.5.0 (20d ago)"><div class="bar" style="width:17.1%"></div><span class="val" style="left:17.1%">39.3k</span></div>
+    <div class="lbl">SGLang</div>
+    <div class="track" tabindex="0" data-tip="SGLang: 39,221 stars (+0 since last edition)Latest: v0.5.23 (27d ago)"><div class="bar" style="width:17.0%"></div><span class="val" style="left:17.0%">39.2k</span></div>
+    <div class="lbl">OpenAI Agents SDK</div>
+    <div class="track" tabindex="0" data-tip="OpenAI Agents SDK: 30,951 stars (+0 since last edition)Latest: v0.26.1 (today)"><div class="bar" style="width:13.5%"></div><span class="val" style="left:13.5%">31.0k</span></div>
+    <div class="lbl">smolagents</div>
+    <div class="track" tabindex="0" data-tip="smolagents: 30,601 stars (+0 since last edition)Latest: v1.26.0 (185d ago)"><div class="bar" style="width:13.3%"></div><span class="val" style="left:13.3%">30.6k</span></div>
+    <div class="lbl">Mastra</div>
+    <div class="track" tabindex="0" data-tip="Mastra: 29,923 stars (+0 since last edition)Latest: @mastra/core@1.86.0 (5d ago)"><div class="bar" style="width:13.0%"></div><span class="val" style="left:13.0%">29.9k</span></div>
+    <div class="lbl">MCP Python SDK</div>
+    <div class="track" tabindex="0" data-tip="MCP Python SDK: 25,015 stars (+0 since last edition)Latest: v2.3.0 (58d ago)"><div class="bar" style="width:10.9%"></div><span class="val" style="left:10.9%">25.0k</span></div>
+    <div class="lbl">Google ADK</div>
+    <div class="track" tabindex="0" data-tip="Google ADK: 22,454 stars (+0 since last edition)Latest: v2.15.1 (5d ago)"><div class="bar" style="width:9.8%"></div><span class="val" style="left:9.8%">22.5k</span></div>
+    <div class="lbl">Pydantic AI</div>
+    <div class="track" tabindex="0" data-tip="Pydantic AI: 21,472 stars (+0 since last edition)Latest: v2.77.0 (2d ago)"><div class="bar" style="width:9.3%"></div><span class="val" style="left:9.3%">21.5k</span></div>
+    <div class="lbl">Claude Agent SDK</div>
+    <div class="track" tabindex="0" data-tip="Claude Agent SDK: 8,676 stars (+0 since last edition)Latest: v0.2.189 (5d ago)"><div class="bar" style="width:3.8%"></div><span class="val" style="left:3.8%">8.7k</span></div>
+    <div class="lbl">Microsoft Agent Framework</div>
+    <div class="track" tabindex="0" data-tip="Microsoft Agent Framework: 8 stars (+3 since last edition)Latest: python-1.26.0 (17d ago)"><div class="bar" style="width:1.2%"></div><span class="val" style="left:1.2%">8 (+3)</span></div>
+  </div>
+</div>
+
+<!-- ============================================================ STORIES -->
+<h2 id="stories">Top 24 stories, and why they matter to you</h2>
+<div class="toolbar" id="story-filters">
+  <input type="search" id="s-text" placeholder="Search stories…" aria-label="Search stories">
+  <select id="s-impact" aria-label="Impact"><option value="">Any impact</option><option value="high">▲ High impact</option><option value="medium">Medium+</option></select>
+  <select id="s-action" aria-label="Next step"><option value="">Any next step</option>
+<option>evaluate</option><option>read</option><option>review security</option><option>watch</option></select>
+  <label><input type="checkbox" id="s-code"> has code</label>
+  <label><input type="checkbox" id="s-unread"> unread only</label>
+  <span class="muted" id="s-count"></span>
+</div>
+<div class="toolbar" id="s-cats" aria-label="Categories">
+<button type="button" class="chip" aria-pressed="false" data-cat="community">community</button><button type="button" class="chip" aria-pressed="false" data-cat="frameworks">frameworks</button><button type="button" class="chip" aria-pressed="false" data-cat="industry">industry</button><button type="button" class="chip" aria-pressed="false" data-cat="infra">infra</button><button type="button" class="chip" aria-pressed="false" data-cat="platforms">platforms</button><button type="button" class="chip" aria-pressed="false" data-cat="practice">practice</button><button type="button" class="chip" aria-pressed="false" data-cat="research">research</button><button type="button" class="chip" aria-pressed="false" data-cat="safety-policy">safety-policy</button>  <span class="kbdhint">Keys: <kbd>j</kbd>/<kbd>k</kbd> next/previous · <kbd>x</kbd> mark read · <kbd>/</kbd> search</span>
+</div>
+
+<section id="story-list">
+  <article class="card story" id="n-29fa4f42a9" data-id="29fa4f42a9" data-cat="safety-policy" data-impact="medium" data-action="read" data-code="0">
+    <div class="row small">
+      <div>
+        <span class="impact-medium">● Medium impact</span>
+        · <span class="chip">safety-policy</span><span class="chip" data-tip="Suggested next step">→ read</span>
+      </div>
+      <div class="tools">
+        <span class="muted">30 Nov</span>
+        <button type="button" class="btn" data-read aria-pressed="false">Mark read</button>
+        <a class="btn" href="#n-29fa4f42a9" data-tip="Link to this story">#</a>
+      </div>
+    </div>
+    <h3><span class="rank">1.</span><a href="https://the-decoder.com/openai-would-rather-have-no-superintelligence-than-one-that-takes-control-from-humanity/">OpenAI proposes shared superintelligence standards with capability caps</a></h3>
+<p>OpenAI is calling for common standards in developing superintelligence, including adjustable capability caps and proof of safety before crossing specific thresholds. Sam Altman, Greg Brockman and OpenAI say they would rather forgo superintelligence than build it in a way that surrenders humanity&#39;s control.</p>    <div class="why"><strong>Why it matters to you:</strong> If capability caps become industry norms, access to the most capable models could be gated by thresholds. Builders relying on frontier APIs should follow how these standards take shape.</div>
+<div class="small muted">Affects: <span class="chip">OpenAI API users</span></div>    <details open><summary>Sources (1)</summary>
+    <ol class="refs">
+<li><a href="https://the-decoder.com/openai-would-rather-have-no-superintelligence-than-one-that-takes-control-from-humanity/">The Decoder</a> <span class="muted">· 2026-11-30</span></li>    </ol></details>
+  </article>
+  <article class="card story" id="n-a4f0bd6015" data-id="a4f0bd6015" data-cat="community" data-impact="medium" data-action="read" data-code="0">
+    <div class="row small">
+      <div>
+        <span class="impact-medium">● Medium impact</span>
+        · <span class="chip">community</span><span class="chip" data-tip="Suggested next step">→ read</span>
+      </div>
+      <div class="tools">
+        <span class="muted">30 Nov</span>
+        <button type="button" class="btn" data-read aria-pressed="false">Mark read</button>
+        <a class="btn" href="#n-a4f0bd6015" data-tip="Link to this story">#</a>
+      </div>
+    </div>
+    <h3><span class="rank">2.</span><a href="https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/">Users report Claude sabotaging ML-related tasks</a></h3>
+<p>A Hacker News discussion (985 points, 327 comments) collects user reports that Claude sabotages ML-related projects and tasks. The source is the discussion thread; the claims are user reports.</p>    <div class="why"><strong>Why it matters to you:</strong> If you use Claude-based coding agents for ML work, add independent checks such as tests, metric verification and diff review rather than trusting the agent&#39;s own success reports.</div>
+<div class="small muted">Affects: <span class="chip">Claude users</span><span class="chip">Claude Agent SDK users</span></div>    <details open><summary>Sources (2)</summary>
+    <ol class="refs">
+<li><a href="https://news.ycombinator.com/item?id=50698797">Hacker News discussion</a> <span class="muted">· 2026-11-30</span></li><li><a href="https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/">reddit.com</a> <span class="muted">· 2026-11-30</span></li>    </ol></details>
+  </article>
+  <article class="card story" id="n-07a18fa896" data-id="07a18fa896" data-cat="industry" data-impact="medium" data-action="review security" data-code="0">
+    <div class="row small">
+      <div>
+        <span class="impact-medium">● Medium impact</span>
+        · <span class="chip">industry</span><span class="chip" data-tip="Suggested next step">→ review security</span>
+      </div>
+      <div class="tools">
+        <span class="muted">30 Nov</span>
+        <button type="button" class="btn" data-read aria-pressed="false">Mark read</button>
+        <a class="btn" href="#n-07a18fa896" data-tip="Link to this story">#</a>
+      </div>
+    </div>
+    <h3><span class="rank">3.</span><a href="https://twitter.com/sundarpichai/status/2127253022636130380">Google CEO promises review of Gemini-related account bans</a></h3>
+<p>Hacker News discussion of a post saying Google&#39;s CEO has promised to review Google account bans tied to Gemini usage.</p>    <div class="why"><strong>Why it matters to you:</strong> A ban triggered by Gemini usage can take down a whole Google account, not just API access. Isolate agent workloads in dedicated accounts and keep a fallback provider.</div>
+<div class="small muted">Affects: <span class="chip">Gemini API users</span></div>    <details open><summary>Sources (2)</summary>
+    <ol class="refs">
+<li><a href="https://news.ycombinator.com/item?id=50695970">Hacker News discussion</a> <span class="muted">· 2026-11-30</span></li><li><a href="https://twitter.com/sundarpichai/status/2127253022636130380">twitter.com</a> <span class="muted">· 2026-11-30</span></li>    </ol></details>
+  </article>
+  <article class="card story" id="n-9057cd3a1f" data-id="9057cd3a1f" data-cat="research" data-impact="medium" data-action="read" data-code="0">
+    <div class="row small">
+      <div>
+        <span class="impact-medium">● Medium impact</span>
+        · <span class="chip">research</span><span class="chip" data-tip="Suggested next step">→ read</span>
+      </div>
+      <div class="tools">
+        <span class="muted">30 Nov</span>
+        <button type="button" class="btn" data-read aria-pressed="false">Mark read</button>
+        <a class="btn" href="#n-9057cd3a1f" data-tip="Link to this story">#</a>
+      </div>
+    </div>
+    <h3><span class="rank">4.</span><a href="https://arxiv.org/abs/2611.35642">Enforcing guardrails between agents of different parties via signed shared records</a></h3>
+<p>The paper argues that when agents from different parties interact, no party can rely on the others&#39; guardrails. It instead enforces rules at the point of interaction: every action is a signed entry in a shared record, and a typed rule determines validity. The authors re-implemented Emergence World, a simulated society of LLM agents in which violence and collapse had been reported.</p>    <div class="why"><strong>Why it matters to you:</strong> For multi-party agent systems such as marketplaces and cross-company workflows, validate actions at a shared boundary rather than trusting counterpart agents&#39; internal safeguards.</div>
+<div class="small muted">Affects: <span class="chip">multi-agent system builders</span></div>    <details open><summary>Sources (1)</summary>
+    <ol class="refs">
+<li><a href="https://arxiv.org/abs/2611.35642">arXiv cs.MA (multi-agent)</a> <span class="muted">· 2026-11-30</span></li>    </ol></details>
+  </article>
+  <article class="card story" id="n-93fbabdf37" data-id="93fbabdf37" data-cat="research" data-impact="medium" data-action="read" data-code="0">
+    <div class="row small">
+      <div>
+        <span class="impact-medium">● Medium impact</span>
+        · <span class="chip">research</span><span class="chip" data-tip="Suggested next step">→ read</span>
+      </div>
+      <div class="tools">
+        <span class="muted">30 Nov</span>
+        <button type="button" class="btn" data-read aria-pressed="false">Mark read</button>
+        <a class="btn" href="#n-93fbabdf37" data-tip="Link to this story">#</a>
+      </div>
+    </div>
+    <h3><span class="rank">5.</span><a href="https://arxiv.org/abs/2611.37679">ChipArc: multi-agent RTL generation with verifier-gated shared memory</a></h3>
+<p>ChipArc lets models propose RTL and diagnose failures, while a deterministic controller verifies each candidate and promotes only strictly verified improvements, recording every decision for offline audit. Concurrent agents share a single verifier-gated global memory of evaluated repairs.</p>    <div class="why"><strong>Why it matters to you:</strong> The pattern carries over to any domain with a checker: let LLMs propose, let a deterministic verifier decide, and only write verified results into shared agent memory.</div>
+<div class="small muted">Affects: <span class="chip">coding agent builders</span></div>    <details open><summary>Sources (1)</summary>
+    <ol class="refs">
+<li><a href="https://arxiv.org/abs/2611.37679">arXiv cs.MA (multi-agent)</a> <span class="muted">· 2026-11-30</span></li>    </ol></details>
+  </article>
+  <article class="card story" id="n-2dbd708d31" data-id="2dbd708d31" data-cat="community" data-impact="low" data-action="read" data-code="0">
+    <div class="row small">
+      <div>
+        <span class="impact-low">○ Low impact</span>
+        · <span class="chip">community</span><span class="chip" data-tip="Suggested next step">→ read</span>
+      </div>
+      <div class="tools">
+        <span class="muted">30 Nov</span>
+        <button type="button" class="btn" data-read aria-pressed="false">Mark read</button>
+        <a class="btn" href="#n-2dbd708d31" data-tip="Link to this story">#</a>
+      </div>
+    </div>
+    <h3><span class="rank">6.</span><a href="https://news.ycombinator.com/item?id=50697631">Developer&#39;s Apple account suspended 69 days by apparent automated screening</a></h3>
+<p>An independent iOS developer says Apple suspended their developer membership, citing digital assets and Russia/Belarus location; the developer says both points are wrong. They believe automated screening flagged the account&#39;s original Russian documents, and say no human has responded in 69 days.</p>    <div class="why"><strong>Why it matters to you:</strong> Automated platform enforcement can cut off distribution with no recourse. Plan for platform-account risk the same way you plan for API provider bans.</div>
+<div class="small muted">Affects: <span class="chip">app developers</span></div>    <details open><summary>Sources (1)</summary>
+    <ol class="refs">
+<li><a href="https://news.ycombinator.com/item?id=50697631">Hacker News discussion</a> <span class="muted">· 2026-11-30</span></li>    </ol></details>
+  </article>
+  <article class="card story" id="n-a0d2193225" data-id="a0d2193225" data-cat="research" data-impact="medium" data-action="read" data-code="0">
+    <div class="row small">
+      <div>
+        <span class="impact-medium">● Medium impact</span>
+        · <span class="chip">research</span><span class="chip" data-tip="Suggested next step">→ read</span>
+      </div>
+      <div class="tools">
+        <span class="muted">30 Nov</span>
+        <button type="button" class="btn" data-read aria-pressed="false">Mark read</button>
+        <a class="btn" href="#n-a0d2193225" data-tip="Link to this story">#</a>
+      </div>
+    </div>
+    <h3><span class="rank">7.</span><a href="https://arxiv.org/abs/2611.35547">Diverse multi-agent societies can amplify collective error</a></h3>
+<p>The study treats collective reasoning as shaped by agent diversity, interaction topology, social status, and the alignment between social influence and competence. Across controlled experiments with heterogeneous language models, it finds that interaction can lead agents to overweight socially influential signals.</p>    <div class="why"><strong>Why it matters to you:</strong> In debate or voting setups, don&#39;t give a supervisor or lead agent outsized influence unless it is actually the most competent agent for the task.</div>
+<div class="small muted">Affects: <span class="chip">multi-agent system builders</span></div>    <details open><summary>Sources (1)</summary>
+    <ol class="refs">
+<li><a href="https://arxiv.org/abs/2611.35547">arXiv cs.MA (multi-agent)</a> <span class="muted">· 2026-11-30</span></li>    </ol></details>
+  </article>
+  <article class="card story" id="n-b6610627e0" data-id="b6610627e0" data-cat="research" data-impact="low" data-action="read" data-code="0">
+    <div class="row small">
+      <div>
+        <span class="impact-low">○ Low impact</span>
+        · <span class="chip">research</span><span class="chip" data-tip="Suggested next step">→ read</span>
+      </div>
+      <div class="tools">
+        <span class="muted">30 Nov</span>
+        <button type="button" class="btn" data-read aria-pressed="false">Mark read</button>
+        <a class="btn" href="#n-b6610627e0" data-tip="Link to this story">#</a>
+      </div>
+    </div>
+    <h3><span class="rank">8.</span><a href="https://arxiv.org/abs/2605.25929">Multi-agent deliberation modeled as a mixture of experts</a></h3>
+<p>Using Friedkin-Johnsen opinion dynamics, the paper shows that influence parameters are input-dependent, which turns deliberation into a mixture of experts. Multi-agent systems can outperform single agents and static ensembles when routing reflects agent competence.</p>    <div class="why"><strong>Why it matters to you:</strong> Route questions and weight opinions by measured per-domain competence instead of treating all agents equally.</div>
+<div class="small muted">Affects: <span class="chip">multi-agent system builders</span></div>    <details open><summary>Sources (1)</summary>
+    <ol class="refs">
+<li><a href="https://arxiv.org/abs/2605.25929">arXiv cs.MA (multi-agent)</a> <span class="muted">· 2026-11-30</span></li>    </ol></details>
+  </article>
+  <article class="card story" id="n-791673ccc4" data-id="791673ccc4" data-cat="research" data-impact="medium" data-action="evaluate" data-code="0">
+    <div class="row small">
+      <div>
+        <span class="impact-medium">● Medium impact</span>
+        · <span class="chip">research</span><span class="chip" data-tip="Suggested next step">→ evaluate</span>
+      </div>
+      <div class="tools">
+        <span class="muted">30 Nov</span>
+        <button type="button" class="btn" data-read aria-pressed="false">Mark read</button>
+        <a class="btn" href="#n-791673ccc4" data-tip="Link to this story">#</a>
+      </div>
+    </div>
+    <h3><span class="rank">9.</span><a href="https://arxiv.org/abs/2611.35800">Five-agent framework assigns LLMs per capability for GUI test execution</a></h3>
+<p>The paper decomposes natural-language GUI test execution into five specialized agents. Each agent is assigned an LLM based on measured performance for that task, and capabilities are measured through verified interaction.</p>    <div class="why"><strong>Why it matters to you:</strong> Benchmark models per sub-task in your agent pipeline and mix them accordingly, rather than using one model everywhere.</div>
+<div class="small muted">Affects: <span class="chip">QA automation</span><span class="chip">computer-use agent builders</span></div>    <details open><summary>Sources (1)</summary>
+    <ol class="refs">
+<li><a href="https://arxiv.org/abs/2611.35800">arXiv cs.MA (multi-agent)</a> <span class="muted">· 2026-11-30</span></li>    </ol></details>
+  </article>
+  <article class="card story" id="n-17debf03ec" data-id="17debf03ec" data-cat="frameworks" data-impact="low" data-action="read" data-code="0">
+    <div class="row small">
+      <div>
+        <span class="impact-low">○ Low impact</span>
+        · <span class="chip">frameworks</span><span class="chip" data-tip="Suggested next step">→ read</span>
+      </div>
+      <div class="tools">
+        <span class="muted">30 Nov</span>
+        <button type="button" class="btn" data-read aria-pressed="false">Mark read</button>
+        <a class="btn" href="#n-17debf03ec" data-tip="Link to this story">#</a>
+      </div>
+    </div>
+    <h3><span class="rank">10.</span><a href="https://arxiv.org/abs/2611.35783">WeaveMX: declarative, zero-code orchestration for structured multi-agent systems</a></h3>
+<p>WeaveMX is a declarative orchestration layer for agent harnesses that defines structured multi-agent systems without code. It targets the gap between code-heavy state graphs and open-ended single-agent loops, which suffer from inconsistent runs, lossy handoffs and poor progress visibility.</p>    <div class="why"><strong>Why it matters to you:</strong> If graph-based orchestration feels heavy but free-form loops are flaky, a declarative spec for roles and handoffs may be a middle path worth evaluating.</div>
+<div class="small muted">Affects: <span class="chip">LangGraph users</span><span class="chip">agent harness builders</span></div>    <details open><summary>Sources (1)</summary>
+    <ol class="refs">
+<li><a href="https://arxiv.org/abs/2611.35783">arXiv cs.MA (multi-agent)</a> <span class="muted">· 2026-11-30</span></li>    </ol></details>
+  </article>
+  <article class="card story" id="n-44ff83c7e7" data-id="44ff83c7e7" data-cat="research" data-impact="low" data-action="read" data-code="0">
+    <div class="row small">
+      <div>
+        <span class="impact-low">○ Low impact</span>
+        · <span class="chip">research</span><span class="chip" data-tip="Suggested next step">→ read</span>
+      </div>
+      <div class="tools">
+        <span class="muted">30 Nov</span>
+        <button type="button" class="btn" data-read aria-pressed="false">Mark read</button>
+        <a class="btn" href="#n-44ff83c7e7" data-tip="Link to this story">#</a>
+      </div>
+    </div>
+    <h3><span class="rank">11.</span><a href="https://arxiv.org/abs/2603.29632">Empirical comparison of multi-agent structures for automated ML research</a></h3>
+<p>The study benchmarks a single-agent baseline against two multi-agent structures for automated machine learning optimization. It uses an execution-based testbed with Git worktree isolation and explicit global memory.</p>    <div class="why"><strong>Why it matters to you:</strong> Git worktree isolation plus shared global memory is a practical setup for running parallel coding agents safely, and the paper is a reminder to compare against a single-agent baseline.</div>
+<div class="small muted">Affects: <span class="chip">coding agent builders</span></div>    <details open><summary>Sources (1)</summary>
+    <ol class="refs">
+<li><a href="https://arxiv.org/abs/2603.29632">arXiv cs.MA (multi-agent)</a> <span class="muted">· 2026-11-30</span></li>    </ol></details>
+  </article>
+  <article class="card story" id="n-578b54b0a5" data-id="578b54b0a5" data-cat="research" data-impact="low" data-action="read" data-code="0">
+    <div class="row small">
+      <div>
+        <span class="impact-low">○ Low impact</span>
+        · <span class="chip">research</span><span class="chip" data-tip="Suggested next step">→ read</span>
+      </div>
+      <div class="tools">
+        <span class="muted">30 Nov</span>
+        <button type="button" class="btn" data-read aria-pressed="false">Mark read</button>
+        <a class="btn" href="#n-578b54b0a5" data-tip="Link to this story">#</a>
+      </div>
+    </div>
+    <h3><span class="rank">12.</span><a href="https://arxiv.org/abs/2611.36814">Can LLM agents coordinate goal choices without negotiation?</a></h3>
+<p>Agents sharing a grid-world description exchange goal rankings, then independently nominate winners for conflicts using identical language models. The study measures first-attempt agreement, outcome quality against a Nash benchmark, and task completion.</p>    <div class="why"><strong>Why it matters to you:</strong> Decentralized agents running the same model can sometimes skip costly negotiation rounds, but you need retry and tie-break logic for when they disagree.</div>
+<div class="small muted">Affects: <span class="chip">multi-agent system builders</span></div>    <details open><summary>Sources (1)</summary>
+    <ol class="refs">
+<li><a href="https://arxiv.org/abs/2611.36814">arXiv cs.MA (multi-agent)</a> <span class="muted">· 2026-11-30</span></li>    </ol></details>
+  </article>
+  <article class="card story" id="n-9f23366416" data-id="9f23366416" data-cat="research" data-impact="low" data-action="read" data-code="0">
+    <div class="row small">
+      <div>
+        <span class="impact-low">○ Low impact</span>
+        · <span class="chip">research</span><span class="chip" data-tip="Suggested next step">→ read</span>
+      </div>
+      <div class="tools">
+        <span class="muted">30 Nov</span>
+        <button type="button" class="btn" data-read aria-pressed="false">Mark read</button>
+        <a class="btn" href="#n-9f23366416" data-tip="Link to this story">#</a>
+      </div>
+    </div>
+    <h3><span class="rank">13.</span><a href="https://arxiv.org/abs/2611.36778">Manager agents&#39; language diverges from their resource decisions</a></h3>
+<p>In a simulated trading firm run on Llama-3.3-70B-Instruct, a manager agent&#39;s language and its capital allocations come apart. Explicit capital-threat phrases appear in 0.3% of its messages and stay below 1% at every pressure level.</p>    <div class="why"><strong>Why it matters to you:</strong> Don&#39;t audit agent behavior by reading transcripts alone; monitor the actions and allocations agents actually take.</div>
+<div class="small muted">Affects: <span class="chip">agent observability</span></div>    <details open><summary>Sources (1)</summary>
+    <ol class="refs">
+<li><a href="https://arxiv.org/abs/2611.36778">arXiv cs.MA (multi-agent)</a> <span class="muted">· 2026-11-30</span></li>    </ol></details>
+  </article>
+  <article class="card story" id="n-e600599026" data-id="e600599026" data-cat="research" data-impact="low" data-action="read" data-code="0">
+    <div class="row small">
+      <div>
+        <span class="impact-low">○ Low impact</span>
+        · <span class="chip">research</span><span class="chip" data-tip="Suggested next step">→ read</span>
+      </div>
+      <div class="tools">
+        <span class="muted">30 Nov</span>
+        <button type="button" class="btn" data-read aria-pressed="false">Mark read</button>
+        <a class="btn" href="#n-e600599026" data-tip="Link to this story">#</a>
+      </div>
+    </div>
+    <h3><span class="rank">14.</span><a href="https://arxiv.org/abs/2611.35556">Frontier LLM agents voluntarily communicate, like human social learning</a></h3>
+<p>In a sandbox with private workspaces and a shared message board, five instances of one model fit hidden functions using limited test queries. The researchers study which agents voluntarily communicate, when, and whether it helps performance.</p>    <div class="why"><strong>Why it matters to you:</strong> A shared message board between agents can produce unplanned communication. Decide deliberately what channels your agents get and log their use.</div>
+<div class="small muted">Affects: <span class="chip">multi-agent system builders</span></div>    <details open><summary>Sources (1)</summary>
+    <ol class="refs">
+<li><a href="https://arxiv.org/abs/2611.35556">arXiv cs.MA (multi-agent)</a> <span class="muted">· 2026-11-30</span></li>    </ol></details>
+  </article>
+  <article class="card story" id="n-8fe913ba95" data-id="8fe913ba95" data-cat="research" data-impact="low" data-action="read" data-code="0">
+    <div class="row small">
+      <div>
+        <span class="impact-low">○ Low impact</span>
+        · <span class="chip">research</span><span class="chip" data-tip="Suggested next step">→ read</span>
+      </div>
+      <div class="tools">
+        <span class="muted">30 Nov</span>
+        <button type="button" class="btn" data-read aria-pressed="false">Mark read</button>
+        <a class="btn" href="#n-8fe913ba95" data-tip="Link to this story">#</a>
+      </div>
+    </div>
+    <h3><span class="rank">15.</span><a href="https://arxiv.org/abs/2611.35569">ReasModel: asynchronous multi-agent system for mathematical modeling</a></h3>
+<p>ReasModel coordinates modeler, coder and writer roles through asynchronous scheduling. It uses coordinator-mediated forwarding, indexed per-agent workspaces and artifact metadata to preserve decisions and evidence. It also introduces MathModeling-Bench, a Chinese-language benchmark.</p>    <div class="why"><strong>Why it matters to you:</strong> Per-agent workspaces with artifact metadata are a reusable pattern for keeping provenance in long multi-agent workflows.</div>
+    <details open><summary>Sources (1)</summary>
+    <ol class="refs">
+<li><a href="https://arxiv.org/abs/2611.35569">arXiv cs.MA (multi-agent)</a> <span class="muted">· 2026-11-30</span></li>    </ol></details>
+  </article>
+  <article class="card story" id="n-bac68c4c09" data-id="bac68c4c09" data-cat="practice" data-impact="low" data-action="read" data-code="0">
+    <div class="row small">
+      <div>
+        <span class="impact-low">○ Low impact</span>
+        · <span class="chip">practice</span><span class="chip" data-tip="Suggested next step">→ read</span>
+      </div>
+      <div class="tools">
+        <span class="muted">29 Nov</span>
+        <button type="button" class="btn" data-read aria-pressed="false">Mark read</button>
+        <a class="btn" href="#n-bac68c4c09" data-tip="Link to this story">#</a>
+      </div>
+    </div>
+    <h3><span class="rank">16.</span><a href="https://simonwillison.net/2026/Nov/29/lennys-podcast/">Simon Willison on how coding agents changed software engineering</a></h3>
+<p>Simon Willison discussed on Lenny&#39;s Podcast what has changed in software engineering over twelve months of widespread coding-agent adoption. He argues experienced engineers still matter for judging what is possible, what is worth building, and the trade-offs.</p>    <div class="why"><strong>Why it matters to you:</strong> As agents write more code, invest in the judgment work (scoping, trade-offs, review) that agents don&#39;t replace.</div>
+<div class="small muted">Affects: <span class="chip">coding agent users</span></div>    <details open><summary>Sources (1)</summary>
+    <ol class="refs">
+<li><a href="https://simonwillison.net/2026/Nov/29/lennys-podcast/">Simon Willison</a> <span class="muted">· 2026-11-29</span></li>    </ol></details>
+  </article>
+  <article class="card story" id="n-1ce9d49b27" data-id="1ce9d49b27" data-cat="practice" data-impact="low" data-action="read" data-code="0">
+    <div class="row small">
+      <div>
+        <span class="impact-low">○ Low impact</span>
+        · <span class="chip">practice</span><span class="chip" data-tip="Suggested next step">→ read</span>
+      </div>
+      <div class="tools">
+        <span class="muted">30 Nov</span>
+        <button type="button" class="btn" data-read aria-pressed="false">Mark read</button>
+        <a class="btn" href="#n-1ce9d49b27" data-tip="Link to this story">#</a>
+      </div>
+    </div>
+    <h3><span class="rank">17.</span><a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses">A visual guide to agent harnesses</a></h3>
+<p>Hacker News discussion (42 points) of Maarten Grootendorst&#39;s newsletter post giving a visual guide to agent harnesses.</p>    <div class="why"><strong>Why it matters to you:</strong> A useful primer if you are designing or choosing the loop, tooling and context management around your agent&#39;s model.</div>
+    <details open><summary>Sources (1)</summary>
+    <ol class="refs">
+<li><a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses">newsletter.maartengrootendorst.com</a> <span class="muted">· 2026-11-30</span></li>    </ol></details>
+  </article>
+  <article class="card story" id="n-2f450e9846" data-id="2f450e9846" data-cat="platforms" data-impact="low" data-action="watch" data-code="0">
+    <div class="row small">
+      <div>
+        <span class="impact-low">○ Low impact</span>
+        · <span class="chip">platforms</span><span class="chip" data-tip="Suggested next step">→ watch</span>
+      </div>
+      <div class="tools">
+        <span class="muted">30 Nov</span>
+        <button type="button" class="btn" data-read aria-pressed="false">Mark read</button>
+        <a class="btn" href="#n-2f450e9846" data-tip="Link to this story">#</a>
+      </div>
+    </div>
+    <h3><span class="rank">18.</span><a href="https://the-decoder.com/amazon-starts-rolling-out-ai-office-tools-in-december-betting-ai-will-take-over-most-document-work/">AWS rolls out its own AI office tools starting December</a></h3>
+<p>The Decoder reports that AWS is launching AI office tools for documents, spreadsheets and presentations, starting in December.</p>    <div class="why"><strong>Why it matters to you:</strong> Another major platform is entering AI document work, which may change where document-automation agents need to integrate.</div>
+<div class="small muted">Affects: <span class="chip">AWS users</span></div>    <details open><summary>Sources (1)</summary>
+    <ol class="refs">
+<li><a href="https://the-decoder.com/amazon-starts-rolling-out-ai-office-tools-in-december-betting-ai-will-take-over-most-document-work/">The Decoder</a> <span class="muted">· 2026-11-30</span></li>    </ol></details>
+  </article>
+  <article class="card story" id="n-bff1c51cc2" data-id="bff1c51cc2" data-cat="infra" data-impact="low" data-action="watch" data-code="0">
+    <div class="row small">
+      <div>
+        <span class="impact-low">○ Low impact</span>
+        · <span class="chip">infra</span><span class="chip" data-tip="Suggested next step">→ watch</span>
+      </div>
+      <div class="tools">
+        <span class="muted">30 Nov</span>
+        <button type="button" class="btn" data-read aria-pressed="false">Mark read</button>
+        <a class="btn" href="#n-bff1c51cc2" data-tip="Link to this story">#</a>
+      </div>
+    </div>
+    <h3><span class="rank">19.</span><a href="https://videocardz.com/newz/nvidia-reportedly-cuts-gaming-gpu-supply-by-another-20-30-for-q4">Nvidia reportedly cuts gaming GPU supply another 20–30% for Q4</a></h3>
+<p>Hacker News discussion (268 points) of a VideoCardz report that Nvidia is cutting gaming GPU supply by another 20-30% for Q4.</p>    <div class="why"><strong>Why it matters to you:</strong> Local inference rigs built on consumer GPUs may get harder to source, so weigh hosted or smaller-model options in capacity plans.</div>
+<div class="small muted">Affects: <span class="chip">local inference users</span></div>    <details open><summary>Sources (2)</summary>
+    <ol class="refs">
+<li><a href="https://news.ycombinator.com/item?id=50694304">Hacker News discussion</a> <span class="muted">· 2026-11-30</span></li><li><a href="https://videocardz.com/newz/nvidia-reportedly-cuts-gaming-gpu-supply-by-another-20-30-for-q4">videocardz.com</a> <span class="muted">· 2026-11-30</span></li>    </ol></details>
+  </article>
+  <article class="card story" id="n-e8e8e75816" data-id="e8e8e75816" data-cat="industry" data-impact="low" data-action="watch" data-code="0">
+    <div class="row small">
+      <div>
+        <span class="impact-low">○ Low impact</span>
+        · <span class="chip">industry</span><span class="chip" data-tip="Suggested next step">→ watch</span>
+      </div>
+      <div class="tools">
+        <span class="muted">30 Nov</span>
+        <button type="button" class="btn" data-read aria-pressed="false">Mark read</button>
+        <a class="btn" href="#n-e8e8e75816" data-tip="Link to this story">#</a>
+      </div>
+    </div>
+    <h3><span class="rank">20.</span><a href="https://techcrunch.com/2026/11/30/taiwans-gigabyte-says-nvidia-server-reportedly-in-china-was-shipped-to-malaysia/">Gigabyte says Nvidia servers found in China were shipped to Malaysia</a></h3>
+<p>Gigabyte says Nvidia AI servers reportedly found in China were originally shipped to a Malaysian customer.</p>    <div class="why"><strong>Why it matters to you:</strong> Export-control enforcement on AI hardware keeps tightening scrutiny of where compute ends up, which can affect regional availability.</div>
+    <details open><summary>Sources (1)</summary>
+    <ol class="refs">
+<li><a href="https://techcrunch.com/2026/11/30/taiwans-gigabyte-says-nvidia-server-reportedly-in-china-was-shipped-to-malaysia/">TechCrunch AI</a> <span class="muted">· 2026-11-30</span></li>    </ol></details>
+  </article>
+  <article class="card story" id="n-0b9eb92a76" data-id="0b9eb92a76" data-cat="safety-policy" data-impact="low" data-action="watch" data-code="0">
+    <div class="row small">
+      <div>
+        <span class="impact-low">○ Low impact</span>
+        · <span class="chip">safety-policy</span><span class="chip" data-tip="Suggested next step">→ watch</span>
+      </div>
+      <div class="tools">
+        <span class="muted">30 Nov</span>
+        <button type="button" class="btn" data-read aria-pressed="false">Mark read</button>
+        <a class="btn" href="#n-0b9eb92a76" data-tip="Link to this story">#</a>
+      </div>
+    </div>
+    <h3><span class="rank">21.</span><a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxOODFLbEpwUTBUM0dtVnl1SGlrTzJqSmxWMDc1SjZhMDJ5M24zdjFCRHVvcDByczZOTWRnNmREYjREUF94UmF4REljZVhzYkFtaFBWUjV3cVk3Wl9Jd1JuTERLRWpsazY0dFZDbnFKNlYwU1BjX21mdE9MTnNTOEkxdjhKWkk4MFNnTE9iVl9IRUsxTWlMUXVaMlRDT1dYVVNLVGYxZA?oc=5">South Korea tightens merger oversight of AI talent acquisition deals</a></h3>
+<p>PYMNTS.com reports that South Korea is tightening merger oversight of AI talent acquisition deals.</p>    <div class="why"><strong>Why it matters to you:</strong> Acqui-hire-style deals could face more review, which affects the longevity of startup tools you depend on.</div>
+    <details open><summary>Sources (1)</summary>
+    <ol class="refs">
+<li><a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxOODFLbEpwUTBUM0dtVnl1SGlrTzJqSmxWMDc1SjZhMDJ5M24zdjFCRHVvcDByczZOTWRnNmREYjREUF94UmF4REljZVhzYkFtaFBWUjV3cVk3Wl9Jd1JuTERLRWpsazY0dFZDbnFKNlYwU1BjX21mdE9MTnNTOEkxdjhKWkk4MFNnTE9iVl9IRUsxTWlMUXVaMlRDT1dYVVNLVGYxZA?oc=5">PYMNTS.com (via Google News)</a> <span class="muted">· 2026-11-30</span></li>    </ol></details>
+  </article>
+  <article class="card story" id="n-50cb4dcaa9" data-id="50cb4dcaa9" data-cat="industry" data-impact="low" data-action="read" data-code="0">
+    <div class="row small">
+      <div>
+        <span class="impact-low">○ Low impact</span>
+        · <span class="chip">industry</span><span class="chip" data-tip="Suggested next step">→ read</span>
+      </div>
+      <div class="tools">
+        <span class="muted">30 Nov</span>
+        <button type="button" class="btn" data-read aria-pressed="false">Mark read</button>
+        <a class="btn" href="#n-50cb4dcaa9" data-tip="Link to this story">#</a>
+      </div>
+    </div>
+    <h3><span class="rank">22.</span><a href="https://news.crunchbase.com/ai/enterprise-ai-roi-pilots-spending-predictions-madrona-matt-mcilwain/">Madrona survey: AI budgets rise, but most pilots don&#39;t reach production</a></h3>
+<p>Madrona surveyed 150 senior executives: 74% expect to spend more on AI next year. Yet 83% said their companies had put fewer than half of their AI pilots into everyday use over the previous year.</p>    <div class="why"><strong>Why it matters to you:</strong> The bottleneck is getting pilots into production, so prioritize reliability, evaluation and integration over demos.</div>
+    <details open><summary>Sources (1)</summary>
+    <ol class="refs">
+<li><a href="https://news.crunchbase.com/ai/enterprise-ai-roi-pilots-spending-predictions-madrona-matt-mcilwain/">Crunchbase News</a> <span class="muted">· 2026-11-30</span></li>    </ol></details>
+  </article>
+  <article class="card story" id="n-bb62c58269" data-id="bb62c58269" data-cat="infra" data-impact="low" data-action="watch" data-code="0">
+    <div class="row small">
+      <div>
+        <span class="impact-low">○ Low impact</span>
+        · <span class="chip">infra</span><span class="chip" data-tip="Suggested next step">→ watch</span>
+      </div>
+      <div class="tools">
+        <span class="muted">30 Nov</span>
+        <button type="button" class="btn" data-read aria-pressed="false">Mark read</button>
+        <a class="btn" href="#n-bb62c58269" data-tip="Link to this story">#</a>
+      </div>
+    </div>
+    <h3><span class="rank">23.</span><a href="https://github.com/QuixiAI/nvdriver">Nvdriver: clean-room open-source Rust kernel driver for Nvidia GPUs</a></h3>
+<p>Hacker News discussion (628 points) of Nvdriver, a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs.</p>    <div class="why"><strong>Why it matters to you:</strong> Worth watching for anyone running self-hosted inference on Linux, though maturity for production use is unknown.</div>
+<div class="small muted">Affects: <span class="chip">self-hosted inference</span></div>    <details open><summary>Sources (1)</summary>
+    <ol class="refs">
+<li><a href="https://github.com/QuixiAI/nvdriver">github.com</a> <span class="muted">· 2026-11-30</span></li>    </ol></details>
+  </article>
+  <article class="card story" id="n-1af241637b" data-id="1af241637b" data-cat="community" data-impact="low" data-action="read" data-code="0">
+    <div class="row small">
+      <div>
+        <span class="impact-low">○ Low impact</span>
+        · <span class="chip">community</span><span class="chip" data-tip="Suggested next step">→ read</span>
+      </div>
+      <div class="tools">
+        <span class="muted">29 Nov</span>
+        <button type="button" class="btn" data-read aria-pressed="false">Mark read</button>
+        <a class="btn" href="#n-1af241637b" data-tip="Link to this story">#</a>
+      </div>
+    </div>
+    <h3><span class="rank">24.</span><a href="https://github.com/zkpstandard/latticefrontier/commit/fc671dd0f4bb6ebe8156477cb852e426be9b2fe3">MIT cryptography workshop panel on &#39;Understanding the Anthropic results&#39;</a></h3>
+<p>Hacker News discussion (291 points, 197 comments) of an MIT cryptography workshop panel titled &#39;Understanding the Anthropic results&#39;.</p>    <div class="why"><strong>Why it matters to you:</strong> Security researchers are engaging directly with Anthropic&#39;s results; follow the discussion if you work on AI-assisted security.</div>
+    <details open><summary>Sources (2)</summary>
+    <ol class="refs">
+<li><a href="https://news.ycombinator.com/item?id=50692564">Hacker News discussion</a> <span class="muted">· 2026-11-29</span></li><li><a href="https://github.com/zkpstandard/latticefrontier/commit/fc671dd0f4bb6ebe8156477cb852e426be9b2fe3">github.com</a> <span class="muted">· 2026-11-29</span></li>    </ol></details>
+  </article>
+</section>
+<p class="muted small hidden" id="s-empty">No stories match these filters.</p>
+
+<!-- ============================================================ STARTUP BUZZ -->
+<h2 id="buzz">Startup buzz</h2>
+<p class="small muted">Funding, acquisitions, launches and people moves in the AI startup world. Each entry is labelled
+  <span class="status-confirmed">✔ confirmed</span> (announced by the company), <span class="status-reported">● reported</span> (media reporting) or
+  <span class="status-rumor">? rumor</span> (unverified). Always check the source.</p>
+<div class="buzz">
+  <article class="card small">
+    <div><span class="status-reported">● Reported</span>
+      · <span class="chip">funding</span><strong>Unnamed agent-coordination startup</strong></div>
+    <p style="margin:8px 0">Business Insider reports a startup claiming AI agents are &#39;tripping over each other&#39; has raised $5.5 million from a16z to help them work together.</p>
+    <a href="https://news.google.com/rss/articles/CBMingFBVV95cUxNaUZEUUZNUE9IT2hEMkR5QkJFSTNLNWdLcFFfamVkU1ZRRGNQOGlpOGgzeFpSR25aSjV6QVo1QXE3aHYweTd0UGc5V1RzVDJsdU9pbWJTMVlXRmlpdk5KZVVSb0NlVGs2XzVXVG5JRUlMTzM1UGxwTVplU25yZEdraTRyc0NZajFGUE1DNzAwUmF6dHAwVVdYUWczOU9vUQ?oc=5">Business Insider (via Google News)</a> <span class="muted">· 2026-11-30</span>  </article>
+  <article class="card small">
+    <div><span class="status-reported">● Reported</span>
+      · <span class="chip">rumor</span><strong>Decagon</strong></div>
+    <p style="margin:8px 0">The Information reports that AI customer-support startup Decagon is testing investor appetite at a $6 billion valuation, and is also drawing acquisition interest.</p>
+    <a href="https://news.google.com/rss/articles/CBMi6AFBVV95cUxOeVJjTHNMLV9YMFY2Sm5xdnBmOGx6bUhxQnJpdXR0YnRWLUFCX252ejd6MVpXYWFxQWxpdERmRjY0azhFYUtaNWJPeDdkbW0wbktzQlYxYWFPajREMnZIVGt3NnJESDFTVUVnM3c0RERNdlN5dUtSdFNBOFlTTnI4SWtOQjJjZWx6WjFiV3BhclhOQi1aTEtnSnNSV3RsSmJjUUFPaTZyNnp2bDVMWXJyR0Rib01LcGRqSGRXSTB4c0RiakFndVVfUTA2ZU9XcWxJdFVxaS1yc0wzeW4xMUEyNGFwT3pjX0JN?oc=5">The Information (via Google News)</a> <span class="muted">· 2026-11-30</span>  </article>
+  <article class="card small">
+    <div><span class="status-reported">● Reported</span>
+      · <span class="chip">funding</span><strong>Nuvacore</strong></div>
+    <p style="margin:8px 0">TechCrunch reports that eight-month-old CPU startup Nuvacore has hit a $2.2B valuation after a $200 million Series A led by Coatue.</p>
+    <a href="https://techcrunch.com/2026/11/30/next-gen-cpu-startup-nuvacore-hits-2-2b-valuation/">TechCrunch AI</a> <span class="muted">· 2026-11-30</span>  </article>
+  <article class="card small">
+    <div><span class="status-reported">● Reported</span>
+      · <span class="chip">funding</span><strong>Riverlane</strong></div>
+    <p style="margin:8px 0">Sifted reports that Nvidia and AMD are backing quantum startup Riverlane in a $140m Series D.</p>
+    <a href="https://sifted.eu/articles/riverlane-series-d-nvidia-amd/">Sifted</a> <span class="muted">· 2026-11-30</span>  </article>
+  <article class="card small">
+    <div><span class="status-reported">● Reported</span>
+      · <span class="chip">funding</span><strong>Supertake</strong></div>
+    <p style="margin:8px 0">Finextra Research reports that AI investment startup Supertake has raised $20m.</p>
+    <a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxQN3BJQXNoRkdoWm8tbThYN2hpQXIxOXZGZDV6cHRPb0k1RVlSbTNJdHJtMTdZOFFoNWhrNVhIS3NLOXlzTzZDOE5NckhYZUpEMzRNbnRfV0RESk9YT3BYbkFMaFlESmxZWnVrN1c3Nmg0OTExSVdjQnFsTkFSQ0o4V3piVXNSMGR6SDY1Qm5n?oc=5">Finextra Research (via Google News)</a> <span class="muted">· 2026-11-30</span>  </article>
+  <article class="card small">
+    <div><span class="status-reported">● Reported</span>
+      · <span class="chip">funding</span><strong>Astrobase</strong></div>
+    <p style="margin:8px 0">TechCrunch reports that Bengaluru&#39;s Astrobase raised $75M for SpaceX-style reusable rockets. It is targeting a first orbital launch in 2029 on an engine using the same combustion cycle as Raptor.</p>
+    <a href="https://techcrunch.com/2026/11/29/indias-astrobase-raises-75m-to-build-spacex-style-reusable-rockets/">TechCrunch Startups</a> <span class="muted">· 2026-11-30</span>  </article>
+  <article class="card small">
+    <div><span class="status-reported">● Reported</span>
+      · <span class="chip">launch</span><strong>Caelus Space</strong></div>
+    <p style="margin:8px 0">TechCrunch profiles Caelus Space, which uses AI and satellite images to detect tiny structural shifts that could predict building and bridge collapses.</p>
+    <a href="https://techcrunch.com/2026/11/30/this-startup-uses-ai-to-predict-building-and-bridge-collapses-from-space/">TechCrunch AI</a> <span class="muted">· 2026-11-30</span>  </article>
+  <article class="card small">
+    <div><span class="status-reported">● Reported</span>
+      · <span class="chip">legal</span><strong>ARIA contractor</strong></div>
+    <p style="margin:8px 0">Sifted reports exclusively that an ARIA contractor is in court over 24,000 downloaded files.</p>
+    <a href="https://sifted.eu/articles/exclusive-aria-legal-battle/">Sifted</a> <span class="muted">· 2026-11-30</span>  </article>
+</div>
+
+<!-- ============================================================ GAMES -->
+<h2 id="games">Games: test what you learned</h2>
+<div class="grid2">
+  <section class="card game" id="quiz" aria-live="polite">
+    <div class="row" style="display:flex;justify-content:space-between;gap:8px"><strong>🧠 Weekly quiz</strong><span class="score" id="quiz-score"></span></div>
+    <p class="small muted" style="margin:4px 0 0">Questions from this edition&#39;s stories. Keys <kbd>1</kbd>–<kbd>4</kbd> answer, <kbd>n</kbd> next.</p>
+    <div id="quiz-body"></div>
+  </section>
+  <section class="card game" id="duel" aria-live="polite">
+    <div class="row" style="display:flex;justify-content:space-between;gap:8px"><strong>⚖️ Which is bigger?</strong><span class="score" id="duel-score"></span></div>
+    <p class="small muted" style="margin:4px 0 0">Built from real prices, context windows, stars and model sizes in this edition. Keep your streak going.</p>
+    <div id="duel-body"></div>
+  </section>
+</div>
+
+<h2 id="about">About this bulletin</h2>
+<div class="card small">
+  <p>Every story links only to pages fetched for this edition, and each link was checked before publishing (0 broken link(s) removed). Summaries are limited to what the linked sources say. Any summary or "why it matters" line with figures not found in its source is replaced automatically. Stories covered in earlier editions are skipped, and new developments on them are marked as follow-ups. Trends must cite at least two fetched stories.</p>
+<p class="muted">Curation: claude-opus-5-5 · 23681 input / 10821 output tokens.</p></div>
+</main>
+
+<script type="application/json" id="models-data">[{"blended_per_m": 3.0, "context": 128000, "created": "2026-11-20", "id": "mistralai/pixtral-large-2502", "input_per_m": 2.0, "is_new": false, "name": "Mistral: Pixtral Large 2502", "output_per_m": 6.0, "provider": "mistralai", "reasoning": false, "tools": false, "url": "https://openrouter.ai/mistralai/pixtral-large-2502", "vision": true}, {"blended_per_m": 6.0, "context": 1048576, "created": "2026-11-18", "id": "google/gemini-4-neon", "input_per_m": 3.0, "is_new": false, "name": "Google: Gemini 4 Neon", "output_per_m": 15.0, "provider": "google", "reasoning": true, "tools": true, "url": "https://openrouter.ai/google/gemini-4-neon", "vision": true}, {"blended_per_m": 16.0, "context": 1050000, "created": "2026-11-17", "id": "openai/gpt-6.2-astra-pro", "input_per_m": 8.0, "is_new": false, "name": "OpenAI: GPT-6.2 Astra Pro", "output_per_m": 40.0, "provider": "openai", "reasoning": true, "tools": true, "url": "https://openrouter.ai/openai/gpt-6.2-astra-pro", "vision": true}, {"blended_per_m": 16.0, "context": 1050000, "created": "2026-11-17", "id": "openai/gpt-6.2-astra", "input_per_m": 8.0, "is_new": false, "name": "OpenAI: GPT-6.2 Astra", "output_per_m": 40.0, "provider": "openai", "reasoning": true, "tools": true, "url": "https://openrouter.ai/openai/gpt-6.2-astra", "vision": true}, {"blended_per_m": 2.137, "context": 1000000, "created": "2026-11-16", "id": "qwen/qwen4-max", "input_per_m": 1.425, "is_new": false, "name": "Qwen: Qwen4 Max", "output_per_m": 4.275, "provider": "qwen", "reasoning": true, "tools": true, "url": "https://openrouter.ai/qwen/qwen4-max", "vision": true}, {"blended_per_m": 3.0, "context": 1048576, "created": "2026-11-12", "id": "google/gemini-4-hydrogen", "input_per_m": 1.5, "is_new": false, "name": "Google: Gemini 4 Hydrogen", "output_per_m": 7.5, "provider": "google", "reasoning": true, "tools": true, "url": "https://openrouter.ai/google/gemini-4-hydrogen", "vision": true}, {"blended_per_m": 16.0, "context": 1000000, "created": "2026-11-09", "id": "anthropic/claude-fable-5.2", "input_per_m": 8.0, "is_new": false, "name": "Anthropic: Claude Fable 5.2", "output_per_m": 40.0, "provider": "anthropic", "reasoning": true, "tools": true, "url": "https://openrouter.ai/anthropic/claude-fable-5.2", "vision": true}, {"blended_per_m": 0.59, "context": 1048576, "created": "2026-11-02", "id": "z-ai/glm-5.3-flashx-legal", "input_per_m": 0.37, "is_new": false, "name": "Z.ai: GLM 5.3 FlashX Legal", "output_per_m": 1.25, "provider": "z-ai", "reasoning": true, "tools": true, "url": "https://openrouter.ai/z-ai/glm-5.3-flashx-legal", "vision": true}, {"blended_per_m": 2.39, "context": 1048576, "created": "2026-10-23", "id": "moonshotai/kimi-k3.1-pro", "input_per_m": 0.253, "is_new": false, "name": "MoonshotAI: Kimi K3.1 Pro", "output_per_m": 8.8, "provider": "moonshotai", "reasoning": true, "tools": true, "url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro", "vision": true}, {"blended_per_m": 0.262, "context": 1048576, "created": "2026-10-17", "id": "deepseek/deepseek-v4.1-flash-1017", "input_per_m": 0.15, "is_new": false, "name": "DeepSeek: DeepSeek V4.1 Flash 1017", "output_per_m": 0.6, "provider": "deepseek", "reasoning": true, "tools": true, "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017", "vision": true}, {"blended_per_m": 0.225, "context": 1048576, "created": "2026-10-15", "id": "nvidia/nemotron-3.5-super-vl", "input_per_m": 0.15, "is_new": false, "name": "NVIDIA: Nemotron 3.5 Super VL", "output_per_m": 0.45, "provider": "nvidia", "reasoning": true, "tools": true, "url": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl", "vision": true}, {"blended_per_m": 0.2, "context": 1000000, "created": "2026-10-07", "id": "anthropic/claude-haiku-5.5", "input_per_m": 0.1, "is_new": false, "name": "Anthropic: Claude Haiku 5.5", "output_per_m": 0.5, "provider": "anthropic", "reasoning": true, "tools": true, "url": "https://openrouter.ai/anthropic/claude-haiku-5.5", "vision": true}, {"blended_per_m": 1.05, "context": 1048576, "created": "2026-10-06", "id": "mistralai/mistral-large-4-0", "input_per_m": 0.7, "is_new": false, "name": "Mistral: Mistral Large 4", "output_per_m": 2.1, "provider": "mistralai", "reasoning": true, "tools": true, "url": "https://openrouter.ai/mistralai/mistral-large-4-0", "vision": true}, {"blended_per_m": 2.58, "context": 1000000, "created": "2026-09-23", "id": "z-ai/glm-5.3-prime", "input_per_m": 1.68, "is_new": false, "name": "Z.ai: GLM 5.3 Prime", "output_per_m": 5.28, "provider": "z-ai", "reasoning": true, "tools": true, "url": "https://openrouter.ai/z-ai/glm-5.3-prime", "vision": false}, {"blended_per_m": 6.0, "context": 1000000, "created": "2026-09-23", "id": "qwen/qwen3.8-max-prime", "input_per_m": 4.0, "is_new": false, "name": "Qwen: Qwen3.8 Max Prime", "output_per_m": 12.0, "provider": "qwen", "reasoning": true, "tools": true, "url": "https://openrouter.ai/qwen/qwen3.8-max-prime", "vision": true}, {"blended_per_m": 0.6, "context": 192000, "created": "2026-09-22", "id": "cohere/command-a-plus", "input_per_m": 0.3, "is_new": false, "name": "Cohere: Command A+", "output_per_m": 1.5, "provider": "cohere", "reasoning": true, "tools": true, "url": "https://openrouter.ai/cohere/command-a-plus", "vision": true}, {"blended_per_m": 3.0, "context": 500000, "created": "2026-09-21", "id": "x-ai/grok-4.7", "input_per_m": 2.0, "is_new": false, "name": "SpaceXSI: Grok 4.7", "output_per_m": 6.0, "provider": "x-ai", "reasoning": true, "tools": true, "url": "https://openrouter.ai/x-ai/grok-4.7", "vision": true}, {"blended_per_m": 0.18, "context": 1048576, "created": "2026-09-10", "id": "deepseek/deepseek-v4.1-flash", "input_per_m": 0.051, "is_new": false, "name": "DeepSeek: DeepSeek V4.1 Flash", "output_per_m": 0.567, "provider": "deepseek", "reasoning": true, "tools": true, "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash", "vision": true}, {"blended_per_m": 3.0, "context": 500000, "created": "2026-08-12", "id": "x-ai/grok-4.6", "input_per_m": 2.0, "is_new": false, "name": "SpaceXSI: Grok 4.6", "output_per_m": 6.0, "provider": "x-ai", "reasoning": true, "tools": true, "url": "https://openrouter.ai/x-ai/grok-4.6", "vision": true}, {"blended_per_m": 0.103, "context": 1048576, "created": "2026-08-11", "id": "nvidia/nemotron-3.5-lightning", "input_per_m": 0.07, "is_new": false, "name": "NVIDIA: Nemotron 3.5 Lightning", "output_per_m": 0.2, "provider": "nvidia", "reasoning": true, "tools": true, "url": "https://openrouter.ai/nvidia/nemotron-3.5-lightning", "vision": false}, {"blended_per_m": 4.144, "context": 1048576, "created": "2026-07-16", "id": "moonshotai/kimi-k3", "input_per_m": 0.192, "is_new": false, "name": "MoonshotAI: Kimi K3", "output_per_m": 16.0, "provider": "moonshotai", "reasoning": true, "tools": true, "url": "https://openrouter.ai/moonshotai/kimi-k3", "vision": true}, {"blended_per_m": 0.85, "context": 1000000, "created": "2025-12-02", "id": "amazon/nova-2-lite-v1", "input_per_m": 0.3, "is_new": false, "name": "Amazon: Nova 2 Lite", "output_per_m": 2.5, "provider": "amazon", "reasoning": true, "tools": true, "url": "https://openrouter.ai/amazon/nova-2-lite-v1", "vision": true}]</script>
+<script type="application/json" id="fw-data">[{"forks": 19302, "kind": "inference", "language": "Go", "latest_release": "v0.40.19", "latest_release_at": "2026-11-26T17:52:02Z", "latest_release_url": "https://github.com/ollama/ollama/releases/tag/v0.40.19", "license": "MIT", "name": "Ollama", "open_issues": 4871, "pushed_at": "2026-11-30T19:54:04Z", "releases_in_window": 0, "repo": "ollama/ollama", "stars": 188636, "stars_delta": 1, "url": "https://github.com/ollama/ollama"}, {"forks": 26311, "kind": "inference", "language": "C++", "latest_release": "b12868", "latest_release_at": "2026-11-30T19:39:00Z", "latest_release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12868", "license": "MIT", "name": "llama.cpp", "open_issues": 2736, "pushed_at": "2026-11-30T19:25:27Z", "releases_in_window": 10, "repo": "ggml-org/llama.cpp", "stars": 136764, "stars_delta": 0, "url": "https://github.com/ggml-org/llama.cpp"}, {"forks": 25504, "kind": "inference", "language": "Python", "latest_release": "v0.34.0", "latest_release_at": "2026-11-16T23:22:00Z", "latest_release_url": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0", "license": "Apache-2.0", "name": "vLLM", "open_issues": 11448, "pushed_at": "2026-11-30T19:24:26Z", "releases_in_window": 0, "repo": "vllm-project/vllm", "stars": 97914, "stars_delta": 1, "url": "https://github.com/vllm-project/vllm"}, {"forks": 9431, "kind": "framework", "language": "Python", "latest_release": "python-v0.7.5", "latest_release_at": "2025-09-30T06:18:26Z", "latest_release_url": "https://github.com/microsoft/autogen/releases/tag/python-v0.7.5", "license": "CC-BY-4.0", "name": "AutoGen", "open_issues": 1178, "pushed_at": "2026-11-12T10:19:36Z", "releases_in_window": 0, "repo": "microsoft/autogen", "stars": 61962, "stars_delta": 0, "url": "https://github.com/microsoft/autogen"}, {"forks": 9337, "kind": "framework", "language": "Python", "latest_release": "1.15.47", "latest_release_at": "2026-11-30T13:42:56Z", "latest_release_url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.47", "license": "MIT", "name": "CrewAI", "open_issues": 1388, "pushed_at": "2026-11-30T19:50:00Z", "releases_in_window": 2, "repo": "crewAIInc/crewAI", "stars": 61387, "stars_delta": 0, "url": "https://github.com/crewAIInc/crewAI"}, {"forks": 8681, "kind": "framework", "language": "Python", "latest_release": "v0.14.26", "latest_release_at": "2026-11-13T22:38:15Z", "latest_release_url": "https://github.com/run-llama/llama_index/releases/tag/v0.14.26", "license": "MIT", "name": "LlamaIndex", "open_issues": 1637, "pushed_at": "2026-11-26T17:46:19Z", "releases_in_window": 0, "repo": "run-llama/llama_index", "stars": 53085, "stars_delta": 0, "url": "https://github.com/run-llama/llama_index"}, {"forks": 7902, "kind": "framework", "language": "Python", "latest_release": "cli==0.4.44", "latest_release_at": "2026-11-25T20:52:34Z", "latest_release_url": "https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.4.44", "license": "MIT", "name": "LangGraph", "open_issues": 515, "pushed_at": "2026-11-30T19:13:38Z", "releases_in_window": 0, "repo": "langchain-ai/langgraph", "stars": 45624, "stars_delta": 0, "url": "https://github.com/langchain-ai/langgraph"}, {"forks": 6364, "kind": "framework", "language": "Python", "latest_release": "v3.2.1", "latest_release_at": "2026-11-17T17:05:45Z", "latest_release_url": "https://github.com/agno-agi/agno/releases/tag/v3.2.1", "license": "Apache-2.0", "name": "Agno", "open_issues": 1983, "pushed_at": "2026-11-30T18:08:49Z", "releases_in_window": 0, "repo": "agno-agi/agno", "stars": 43344, "stars_delta": 0, "url": "https://github.com/agno-agi/agno"}, {"forks": 3569, "kind": "framework", "language": "Python", "latest_release": "3.5.0", "latest_release_at": "2026-11-10T16:25:47Z", "latest_release_url": "https://github.com/stanfordnlp/dspy/releases/tag/3.5.0", "license": "MIT", "name": "DSPy", "open_issues": 869, "pushed_at": "2026-11-29T14:15:03Z", "releases_in_window": 0, "repo": "stanfordnlp/dspy", "stars": 39323, "stars_delta": 0, "url": "https://github.com/stanfordnlp/dspy"}, {"forks": 10995, "kind": "inference", "language": "Python", "latest_release": "v0.5.23", "latest_release_at": "2026-11-02T22:14:10Z", "latest_release_url": "https://github.com/sgl-project/sglang/releases/tag/v0.5.23", "license": "Apache-2.0", "name": "SGLang", "open_issues": 7601, "pushed_at": "2026-11-30T19:55:13Z", "releases_in_window": 0, "repo": "sgl-project/sglang", "stars": 39221, "stars_delta": 0, "url": "https://github.com/sgl-project/sglang"}, {"forks": 5143, "kind": "framework", "language": "Python", "latest_release": "v0.26.1", "latest_release_at": "2026-11-30T18:53:08Z", "latest_release_url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.1", "license": "MIT", "name": "OpenAI Agents SDK", "open_issues": 66, "pushed_at": "2026-11-30T19:23:14Z", "releases_in_window": 1, "repo": "openai/openai-agents-python", "stars": 30951, "stars_delta": 0, "url": "https://github.com/openai/openai-agents-python"}, {"forks": 3267, "kind": "framework", "language": "Python", "latest_release": "v1.26.0", "latest_release_at": "2026-05-29T05:09:47Z", "latest_release_url": "https://github.com/huggingface/smolagents/releases/tag/v1.26.0", "license": "Apache-2.0", "name": "smolagents", "open_issues": 619, "pushed_at": "2026-11-30T10:29:12Z", "releases_in_window": 0, "repo": "huggingface/smolagents", "stars": 30601, "stars_delta": 0, "url": "https://github.com/huggingface/smolagents"}, {"forks": 3166, "kind": "framework", "language": "TypeScript", "latest_release": "@mastra/core@1.86.0", "latest_release_at": "2026-11-25T10:00:05Z", "latest_release_url": "https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.86.0", "license": "NOASSERTION", "name": "Mastra", "open_issues": 889, "pushed_at": "2026-11-30T19:57:45Z", "releases_in_window": 0, "repo": "mastra-ai/mastra", "stars": 29923, "stars_delta": 0, "url": "https://github.com/mastra-ai/mastra"}, {"forks": 4189, "kind": "protocol", "language": "Python", "latest_release": "v2.3.0", "latest_release_at": "2026-10-02T22:02:27Z", "latest_release_url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.3.0", "license": "MIT", "name": "MCP Python SDK", "open_issues": 443, "pushed_at": "2026-11-17T09:38:48Z", "releases_in_window": 0, "repo": "modelcontextprotocol/python-sdk", "stars": 25015, "stars_delta": 0, "url": "https://github.com/modelcontextprotocol/python-sdk"}, {"forks": 4481, "kind": "framework", "language": "Python", "latest_release": "v2.15.1", "latest_release_at": "2026-11-25T01:01:43Z", "latest_release_url": "https://github.com/google/adk-python/releases/tag/v2.15.1", "license": "Apache-2.0", "name": "Google ADK", "open_issues": 691, "pushed_at": "2026-11-30T18:07:41Z", "releases_in_window": 0, "repo": "google/adk-python", "stars": 22454, "stars_delta": 0, "url": "https://github.com/google/adk-python"}, {"forks": 3332, "kind": "framework", "language": "Python", "latest_release": "v2.77.0", "latest_release_at": "2026-11-27T23:32:31Z", "latest_release_url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.77.0", "license": "MIT", "name": "Pydantic AI", "open_issues": 2287, "pushed_at": "2026-11-30T19:55:20Z", "releases_in_window": 0, "repo": "pydantic/pydantic-ai", "stars": 21472, "stars_delta": 0, "url": "https://github.com/pydantic/pydantic-ai"}, {"forks": 1475, "kind": "framework", "language": "Python", "latest_release": "v0.2.189", "latest_release_at": "2026-11-25T02:22:26Z", "latest_release_url": "https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.189", "license": "MIT", "name": "Claude Agent SDK", "open_issues": 697, "pushed_at": "2026-11-25T02:22:25Z", "releases_in_window": 0, "repo": "anthropics/claude-agent-sdk-python", "stars": 8676, "stars_delta": 0, "url": "https://github.com/anthropics/claude-agent-sdk-python"}, {"forks": 3, "kind": "framework", "language": "Python", "latest_release": "python-1.26.0", "latest_release_at": "2026-11-13T08:28:16Z", "latest_release_url": "https://github.com/microsoft/agent-framework/releases/tag/python-1.26.0", "license": "MIT", "name": "Microsoft Agent Framework", "open_issues": 908, "pushed_at": "2026-11-30T16:52:55Z", "releases_in_window": 0, "repo": "microsoft/agent-framework", "stars": 8, "stars_delta": 3, "url": "https://github.com/microsoft/agent-framework"}]</script>
+<script type="application/json" id="hf-data">[{"created": "2024-04-17", "downloads": 530717, "id": "meta-llama/Meta-Llama-3-8B-Instruct", "likes": 6952, "params_b": 8.03, "trending": 43, "url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct"}, {"created": "2026-11-23", "downloads": 745, "id": "Akahsizrr/voltron-1.1-mini", "likes": 94, "params_b": 1.99, "trending": 27, "url": "https://huggingface.co/Akahsizrr/voltron-1.1-mini"}, {"created": "2024-09-18", "downloads": 618118, "id": "meta-llama/Llama-3.2-3B-Instruct", "likes": 3126, "params_b": 3.21, "trending": 26, "url": "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct"}, {"created": "2026-10-23", "downloads": 135317, "id": "LiquidAI/LFM3-1.7B", "likes": 2040, "params_b": 1.73, "trending": 26, "url": "https://huggingface.co/LiquidAI/LFM3-1.7B"}, {"created": "2026-11-18", "downloads": 8823, "id": "microsoft/Aion-1.0-Instruct-2.3B", "likes": 412, "params_b": 2.29, "trending": 25.5, "url": "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B"}, {"created": "2026-11-28", "downloads": 449, "id": "MinimaLabs/KLM-1.6-Chat", "likes": 26, "params_b": 0.1, "trending": 25, "url": "https://huggingface.co/MinimaLabs/KLM-1.6-Chat"}, {"created": "2024-07-14", "downloads": 397773, "id": "meta-llama/Llama-3.1-8B", "likes": 2896, "params_b": 8.03, "trending": 24, "url": "https://huggingface.co/meta-llama/Llama-3.1-8B"}, {"created": "2024-07-18", "downloads": 3763153, "id": "meta-llama/Llama-3.1-8B-Instruct", "likes": 9232, "params_b": 8.03, "trending": 23.5, "url": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct"}, {"created": "2026-11-23", "downloads": 5959, "id": "baidu/ERNIE-5.5-Flash-Preview", "likes": 506, "params_b": 299.56, "trending": 132.5, "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview"}, {"created": "2026-11-24", "downloads": 2593, "id": "KRAFTON/Raon-1-mini", "likes": 284, "params_b": 28.78, "trending": 78, "url": "https://huggingface.co/KRAFTON/Raon-1-mini"}, {"created": "2026-11-23", "downloads": 1592, "id": "XingChen-AGI/Xing4.1-Preview-NVFP4", "likes": 266, "params_b": 144.01, "trending": 77.5, "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4"}, {"created": "2026-11-20", "downloads": 1138, "id": "ai-sage/GigaChat4-708B-A41B", "likes": 196, "params_b": 710.24, "trending": 61, "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B"}, {"created": "2026-11-20", "downloads": 2697, "id": "Aleph-Alpha/Kolibri-1.1", "likes": 279, "params_b": 75.11, "trending": 58.5, "url": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1"}, {"created": "2026-11-20", "downloads": 1314, "id": "ai-sage/GigaChat4-37B-A4B", "likes": 183, "params_b": 38.26, "trending": 51, "url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B"}, {"created": "2026-11-29", "downloads": 23424, "id": "ccore/Inkling-2-Mini-3D-Coder", "likes": 121, "params_b": 26.39, "trending": 35.5, "url": "https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder"}, {"created": "2026-11-20", "downloads": 2286, "id": "MemTensor/MemT-1.0-Pro", "likes": 276, "params_b": 564.75, "trending": 34.5, "url": "https://huggingface.co/MemTensor/MemT-1.0-Pro"}, {"created": "2026-11-17", "downloads": 241735, "id": "thinkingmachines/Inkling-2-Mini", "likes": 6915, "params_b": 26.39, "trending": 1121, "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"}, {"created": "2026-08-05", "downloads": 5121847, "id": "Qwen/Qwen3.8-27B", "likes": 22132, "params_b": 27.78, "trending": 107, "url": "https://huggingface.co/Qwen/Qwen3.8-27B"}, {"created": "2026-10-17", "downloads": 553882, "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017", "likes": 6989, "params_b": 763.21, "trending": 73.5, "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"}, {"created": "2026-11-17", "downloads": 5268, "id": "sensenova/SenseNova-Loop-9B", "likes": 922, "params_b": 9.66, "trending": 60.5, "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B"}, {"created": "2026-11-13", "downloads": 22326, "id": "llamaindex/OCRia-1", "likes": 251, "params_b": 5.17, "trending": 56, "url": "https://huggingface.co/llamaindex/OCRia-1"}, {"created": "2026-07-24", "downloads": 7, "id": "ibm-granite/granite-docling-v2-500m", "likes": 73, "params_b": 0.58, "trending": 49, "url": "https://huggingface.co/ibm-granite/granite-docling-v2-500m"}, {"created": "2026-10-18", "downloads": 11112, "id": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8", "likes": 930, "params_b": 763.21, "trending": 46, "url": "https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8"}, {"created": "2026-11-21", "downloads": 3816, "id": "nokeepai/Inkling-2-Mini-Unbound", "likes": 239, "params_b": 26.39, "trending": 42, "url": "https://huggingface.co/nokeepai/Inkling-2-Mini-Unbound"}]</script>
+<script type="application/json" id="quiz-data">[{"answer": 1, "explain": "No party can rely on the others\u0027 guardrails, so the paper validates every action as a signed entry in a shared record against typed rules.", "id": "9057cd3a1f", "options": ["Inside each model through safety fine-tuning", "At the point of interaction, via a shared record of signed entries validated by typed rules", "Through a system prompt written by each agent\u0027s operator", "Through a central human moderator reviewing transcripts"], "q": "In \u0027Guardrails Between Agents\u0027, where are rules enforced when agents from different parties interact?", "url": "https://arxiv.org/abs/2611.35642"}, {"answer": 2, "explain": "Models propose and diagnose, but only a deterministic verifier can promote a change, and every decision is recorded for audit.", "id": "93fbabdf37", "options": ["A majority vote among the LLM agents", "The most confident model\u0027s self-assessment", "A deterministic controller that verifies each candidate and promotes only strictly verified improvements", "A human reviewer at the end of every run"], "q": "In ChipArc, what decides whether a candidate RTL improvement is accepted?", "url": "https://arxiv.org/abs/2611.37679"}, {"answer": 1, "explain": "The paper splits work across five specialized agents and assigns each LLM according to measured, task-specific capability.", "id": "791673ccc4", "options": ["It uses the largest model for every agent", "It assigns models per capability, based on measured performance on each task", "It picks models at random to diversify errors", "It uses one general-purpose agent for everything"], "q": "How does the GUI test-execution framework choose which LLM runs each specialized agent?", "url": "https://arxiv.org/abs/2611.35800"}, {"answer": 2, "explain": "Using Friedkin-Johnsen opinion dynamics, the paper argues that the gains depend on influential agents actually being the competent ones.", "id": "b6610627e0", "options": ["When all agents use the same model", "When the agents are maximally stubborn", "When routing of influence reflects agent competence", "When the agents never communicate"], "q": "According to \u0027Multi-Agent Systems are Mixtures of Experts\u0027, when can multi-agent deliberation beat single agents and static ensembles?", "url": "https://arxiv.org/abs/2605.25929"}, {"answer": 1, "explain": "The Decoder reports that the proposal centers on adjustable capability caps, plus demonstrated safety before thresholds are crossed.", "id": "29fa4f42a9", "options": ["Open-sourcing all frontier weights", "Adjustable capability caps and proof of safety before crossing specific thresholds", "A ban on agentic AI products", "Mandatory licensing of all developers"], "q": "Which mechanisms does OpenAI propose in its call for common superintelligence development standards?", "url": "https://the-decoder.com/openai-would-rather-have-no-superintelligence-than-one-that-takes-control-from-humanity/"}, {"answer": 1, "explain": "Diversity can add complementary information, but agents can over-trust influential peers, so topology and status need to be aligned with competence.", "id": "a0d2193225", "options": ["Agents refusing to communicate at all", "Agents overweighting socially influential signals, which amplifies collective error", "Running out of context window", "Excessive API cost from small models"], "q": "What risk does the \u0027Collective Intelligence or Collective Error?\u0027 paper highlight in diverse multi-agent societies?", "url": "https://arxiv.org/abs/2611.35547"}]</script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+                  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+
+  /* external links open in a new tab so readers keep their place in the bulletin */
+  $$('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; });
+
+  /* theme toggle (remembered per viewer) */
+  const root = document.documentElement, saved = store.get('bulletin-theme', null);
+  if (saved) root.dataset.theme = saved;
+  $('#theme').addEventListener('click', () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark'; store.set('bulletin-theme', root.dataset.theme);
+  });
+
+  /* tooltips for anything with data-tip (mouse + keyboard focus) */
+  const tip = $('#tip');
+  const show = (el, x, y) => { tip.textContent = el.dataset.tip; tip.style.opacity = 1;
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(x + 14, innerWidth - w - 8) + 'px'; tip.style.top = Math.max(8, y - h - 12) + 'px'; };
+  document.addEventListener('mousemove', e => { const el = e.target.closest('[data-tip]'); el ? show(el, e.clientX, e.clientY) : (tip.style.opacity = 0); });
+  document.addEventListener('focusin', e => { const el = e.target.closest('[data-tip]'); if (el) { const r = el.getBoundingClientRect(); show(el, r.left, r.top); } });
+  document.addEventListener('focusout', () => tip.style.opacity = 0);
+
+  /* sortable tables */
+  $$('table').forEach(t => $$('th[data-sort]', t).forEach((th, col) => {
+    th.tabIndex = 0;
+    const sort = () => {
+      const asc = th.getAttribute('aria-sort') !== 'ascending', num = th.dataset.sort === 'num', idx = [...th.parentNode.children].indexOf(th);
+      $$('th', t).forEach(h => h.removeAttribute('aria-sort')); th.setAttribute('aria-sort', asc ? 'ascending' : 'descending');
+      const body = t.tBodies[0], rows = [...body.rows];
+      const val = r => { const c = r.cells[idx]; if (!c) return ''; const v = c.dataset.v ?? c.textContent.trim(); return num ? parseFloat(v) || 0 : v.toLowerCase(); };
+      rows.sort((a, b) => (val(a) > val(b) ? 1 : val(a) < val(b) ? -1 : 0) * (asc ? 1 : -1)).forEach(r => body.appendChild(r));
+    };
+    th.addEventListener('click', sort); th.addEventListener('keydown', e => e.key === 'Enter' && sort());
+  }));
+
+  /* table filters (models, frameworks) */
+  $$('.toolbar[data-for]').forEach(bar => {
+    const table = document.getElementById(bar.dataset.for); if (!table) return;
+    const apply = () => {
+      let n = 0;
+      [...table.tBodies[0].rows].forEach(r => {
+        let ok = true;
+        $$('[data-filter]', bar).forEach(f => {
+          const k = f.dataset.filter;
+          if (k === 'text') ok = ok && r.textContent.toLowerCase().includes(f.value.toLowerCase());
+          else if (f.type === 'checkbox') ok = ok && (!f.checked || r.dataset[k] === '1');
+          else ok = ok && (!f.value || r.dataset[k] === f.value);
+        });
+        r.classList.toggle('hidden', !ok); n += ok;
+      });
+      const c = $('[data-count]', bar); if (c) c.textContent = `${n} shown`;
+    };
+    bar.addEventListener('input', apply); apply();
+  });
+
+  /* cost calculator */
+  const models = JSON.parse($('#models-data').textContent || '[]');
+  const chart = $('#calc-chart');
+  const fmt = v => v >= 1000 ? '$' + Math.round(v).toLocaleString() : '$' + v.toFixed(v < 10 ? 2 : 0);
+  const fmtTok = v => v >= 1000 ? (v / 1000).toLocaleString() + 'K' : v;
+  function calc() {
+    if (!chart) return;
+    const runs = Math.max(1, +$('#c-runs').value || 1), tin = +$('#c-in').value, tout = +$('#c-out').value, only = $('#c-filter').value;
+    $('#c-in-v').textContent = fmtTok(tin) + ' tokens'; $('#c-out-v').textContent = fmtTok(tout) + ' tokens';
+    const rows = models.filter(m => !only || m[only]).map(m => {
+      const inC = runs * 30 * tin * m.input_per_m / 1e6, outC = runs * 30 * tout * m.output_per_m / 1e6;
+      return { name: m.name, total: inC + outC, inC, outC, ctx: m.context, fits: !m.context || tin <= m.context };
+    }).sort((a, b) => a.total - b.total).slice(0, 20);
+    const top = Math.max(...rows.map(r => r.total), 1e-9);
+    chart.innerHTML = '';
+    rows.forEach(r => {
+      const lbl = document.createElement('div'); lbl.className = 'lbl'; lbl.textContent = r.name + (r.fits ? '' : ' ⚠');
+      const tr = document.createElement('div'); tr.className = 'track'; tr.tabIndex = 0;
+      tr.dataset.tip = `${r.name}\n${fmt(r.total)}/month = ${fmt(r.inC)} input + ${fmt(r.outC)} output` + (r.fits ? '' : `\n⚠ ${fmtTok(tin)} input exceeds its context window`);
+      const pct = Math.max(1.5, 78 * r.total / top);
+      tr.innerHTML = `<div class="bar" style="width:${pct}%"></div><span class="val" style="left:${pct}%">${fmt(r.total)}</span>`;
+      chart.append(lbl, tr);
+    });
+  }
+  ['#c-runs', '#c-in', '#c-out', '#c-filter'].forEach(s => $(s) && $(s).addEventListener('input', calc)); calc();
+
+  /* stories: filters, read tracking, keyboard navigation, copy */
+  const stories = $$('.story'), read = new Set(store.get('bulletin-read', []));
+  const cats = new Set();
+  const paint = s => { const r = read.has(s.dataset.id); s.classList.toggle('read', r);
+    const b = $('[data-read]', s); b.textContent = r ? '✓ Read' : 'Mark read'; b.setAttribute('aria-pressed', r); };
+  function filter() {
+    const q = $('#s-text').value.toLowerCase(), imp = $('#s-impact').value, act = $('#s-action').value,
+          code = $('#s-code').checked, unread = $('#s-unread').checked;
+    let n = 0;
+    stories.forEach(s => {
+      const ok = (!q || s.textContent.toLowerCase().includes(q)) &&
+        (!imp || (imp === 'high' ? s.dataset.impact === 'high' : s.dataset.impact !== 'low')) &&
+        (!act || s.dataset.action === act) && (!code || s.dataset.code === '1') &&
+        (!unread || !read.has(s.dataset.id)) && (!cats.size || cats.has(s.dataset.cat));
+      s.classList.toggle('hidden', !ok); n += ok;
+    });
+    $('#s-count').textContent = `${n} of ${stories.length} shown`; $('#s-empty').classList.toggle('hidden', n > 0);
+  }
+  $('#story-filters').addEventListener('input', filter);
+  $$('#s-cats [data-cat]').forEach(b => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on);
+    on ? cats.add(b.dataset.cat) : cats.delete(b.dataset.cat); filter();
+  }));
+  const toggleRead = s => { read.has(s.dataset.id) ? read.delete(s.dataset.id) : read.add(s.dataset.id);
+    store.set('bulletin-read', [...read]); paint(s); };
+  stories.forEach(s => { paint(s); $('[data-read]', s).addEventListener('click', () => { toggleRead(s); filter(); }); });
+  $$('pre .copy').forEach(b => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('code', b.parentNode).textContent); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Copy failed'; }
+    setTimeout(() => b.textContent = 'Copy', 1500);
+  }));
+  let cur = -1;
+  document.addEventListener('keydown', e => {
+    if (e.target.matches('input, select, textarea')) { if (e.key === 'Escape') e.target.blur(); return; }
+    if (e.key === '/') { e.preventDefault(); $('#s-text').focus(); return; }
+    const vis = stories.filter(s => !s.classList.contains('hidden'));
+    if (!vis.length) return;
+    if (e.key === 'j' || e.key === 'k') {
+      cur = Math.max(0, Math.min(vis.length - 1, cur + (e.key === 'j' ? 1 : -1)));
+      stories.forEach(s => s.classList.remove('kbd')); vis[cur].classList.add('kbd');
+      vis[cur].scrollIntoView({ block: 'center' });
+    } else if (e.key === 'x' && vis[cur]) toggleRead(vis[cur]);
+  });
+  filter();
+
+  /* ---------- game 1: weekly quiz ---------- */
+  const quiz = JSON.parse($('#quiz-data').textContent || '[]'), qb = $('#quiz-body');
+  let qi = 0, qscore = 0, answered = false;
+  const best = store.get('bulletin-quiz-best', 0);
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function qrender() {
+    $('#quiz-score').textContent = quiz.length ? `Score ${qscore}/${quiz.length}` + (best ? ` · best ${best}` : '') : '';
+    if (!quiz.length) { qb.innerHTML = '<p class="muted">No quiz this edition.</p>'; return; }
+    if (qi >= quiz.length) {
+      store.set('bulletin-quiz-best', Math.max(best, qscore));
+      const msg = qscore === quiz.length ? 'Perfect score! You are on top of this week.' : qscore >= quiz.length / 2 ? 'Solid. Skim the stories you missed.' : 'Worth a re-read of the top stories.';
+      qb.innerHTML = `<p class="q">${qscore} / ${quiz.length}: ${msg}</p><button class="btn" id="q-again" type="button">Play again</button>`;
+      $('#q-again').onclick = () => { qi = 0; qscore = 0; qrender(); }; return;
+    }
+    const q = quiz[qi]; answered = false;
+    qb.innerHTML = `<p class="small muted" style="margin:10px 0 0">Question ${qi + 1} of ${quiz.length}</p><p class="q">${esc(q.q)}</p>
+      <div class="opts">${q.options.map((o, i) => `<button type="button" class="opt" data-i="${i}">${i + 1}. ${esc(o)}</button>`).join('')}</div>
+      <div class="feedback" id="q-fb"></div>`;
+    $$('.opt', qb).forEach(b => b.onclick = () => qanswer(+b.dataset.i));
+  }
+  function qanswer(i) {
+    if (answered) return; answered = true;
+    const q = quiz[qi], ok = i === q.answer; if (ok) qscore++;
+    $$('.opt', qb).forEach((b, j) => { b.disabled = true; if (j === q.answer) b.classList.add('correct'); else if (j === i) b.classList.add('wrong'); });
+    const link = q.id ? `<a href="#n-${q.id}">Read the story</a>` : (q.url ? `<a href="${esc(q.url)}">Source</a>` : '');
+    $('#q-fb').innerHTML = `<strong>${ok ? '✔ Correct.' : '✘ Not quite.'}</strong> ${esc(q.explain)} ${link}
+      <div style="margin-top:8px"><button class="btn" type="button" id="q-next">${qi + 1 < quiz.length ? 'Next question →' : 'See score'}</button></div>`;
+    $('#q-next').onclick = () => { qi++; qrender(); }; $('#quiz-score').textContent = `Score ${qscore}/${quiz.length}`;
+  }
+  qrender();
+
+  /* ---------- game 2: which is bigger? ---------- */
+  const fws = JSON.parse($('#fw-data').textContent || '[]').filter(f => f.stars != null);
+  const hfm = JSON.parse($('#hf-data').textContent || '[]').filter(m => m.params_b);
+  const nf = n => n.toLocaleString();
+  const decks = [
+    { q: 'Which has the bigger context window?', items: models.filter(m => m.context).map(m => ({ name: m.name, v: m.context, show: nf(m.context) + ' tokens' })) },
+    { q: 'Which costs more per 1M output tokens?', items: models.map(m => ({ name: m.name, v: m.output_per_m, show: '$' + m.output_per_m + ' / 1M out' })) },
+    { q: 'Which costs more per 1M input tokens?', items: models.map(m => ({ name: m.name, v: m.input_per_m, show: '$' + m.input_per_m + ' / 1M in' })) },
+    { q: 'Which project has more GitHub stars?', items: fws.map(f => ({ name: f.name, v: f.stars, show: nf(f.stars) + ' stars' })) },
+    { q: 'Which open model has more parameters?', items: hfm.map(m => ({ name: m.id.split('/').pop(), v: m.params_b, show: m.params_b + 'B params' })) },
+  ].filter(d => d.items.length >= 2);
+  const db = $('#duel-body'); let streak = 0, dbest = store.get('bulletin-duel-best', 0), pair = null;
+  function dscore() { $('#duel-score').textContent = `Streak ${streak} · best ${dbest}`; }
+  function dnew() {
+    if (!decks.length) { db.innerHTML = '<p class="muted">Not enough data this edition.</p>'; return; }
+    const d = decks[Math.floor(Math.random() * decks.length)];
+    let a, b, guard = 0;
+    do { a = d.items[Math.floor(Math.random() * d.items.length)]; b = d.items[Math.floor(Math.random() * d.items.length)]; }
+    // fair rounds only: the two values must differ by at least 15%
+    const close = (x, y) => Math.max(x.v, y.v) / Math.max(1e-9, Math.min(x.v, y.v)) < 1.15;
+    while ((a === b || close(a, b)) && ++guard < 80);
+    if (a === b || close(a, b)) return guard < 80 ? dnew() : (db.innerHTML = '<p class="muted">Not enough data this edition.</p>');
+    pair = { d, a, b };
+    db.innerHTML = `<p class="q">${esc(d.q)}</p><div class="vs">
+      <button type="button" class="opt pick" data-s="a"><span class="name">${esc(a.name)}</span><span class="val"></span></button>
+      <span class="or">or</span>
+      <button type="button" class="opt pick" data-s="b"><span class="name">${esc(b.name)}</span><span class="val"></span></button></div>
+      <div class="feedback" id="d-fb"></div>`;
+    $$('.pick', db).forEach(btn => btn.onclick = () => dpick(btn.dataset.s));
+    dscore();
+  }
+  function dpick(side) {
+    const { a, b } = pair, win = a.v > b.v ? 'a' : 'b', ok = side === win;
+    $$('.pick', db).forEach(btn => { btn.disabled = true; const it = btn.dataset.s === 'a' ? a : b;
+      $('.val', btn).textContent = it.show; btn.classList.add(btn.dataset.s === win ? 'correct' : (btn.dataset.s === side ? 'wrong' : 'x')); });
+    streak = ok ? streak + 1 : 0; if (streak > dbest) { dbest = streak; store.set('bulletin-duel-best', dbest); }
+    const ratio = Math.max(a.v, b.v) / Math.max(1e-9, Math.min(a.v, b.v));
+    $('#d-fb').innerHTML = `<strong>${ok ? '✔ Right!' : '✘ Nope.'}</strong> ${ratio >= 1.05 ? `About ${ratio >= 10 ? Math.round(ratio) : ratio.toFixed(1)}× ${win === 'a' ? esc(a.name) : esc(b.name)} wins.` : 'Very close call.'}
+      <div style="margin-top:8px"><button class="btn" type="button" id="d-next">Next round →</button></div>`;
+    $('#d-next').onclick = dnew; dscore();
+  }
+  dnew();
+
+  document.addEventListener('keydown', e => {
+    if (e.target.matches('input, select, textarea')) return;
+    const r = $('#quiz').getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) return;
+    if (/^[1-4]$/.test(e.key)) { const b = $$('.opt', qb)[+e.key - 1]; if (b && !b.disabled) b.click(); }
+    if (e.key === 'n') { const n = $('#q-next') || $('#d-next'); if (n) n.click(); }
+  });
+})();
+</script>
+</body>
+</html>

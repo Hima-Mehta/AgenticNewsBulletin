@@ -1,6 +1,7 @@
 {
  "last_run": {
-  "weekly": "2026-11-30T19:38:56.956627+00:00"
+  "weekly": "2026-11-30T19:38:56.956627+00:00",
+  "daily": "2026-11-30T20:00:55.431722+00:00"
  },
  "published": {
   "https://the-decoder.com/anthropic-pauses-frontier-model-releases-and-shifts-over-100-staff-to-safety-as-amodei-pushes-for-ai-legislation": {
@@ -266,17 +267,129 @@
   "https://cdn77.com/blog/debugging-nginx-linux-contribution": {
    "title": "Uncovering Hidden TCP Throttling in the Linux Kernel",
    "date": "2026-11-30"
+  },
+  "https://the-decoder.com/openai-would-rather-have-no-superintelligence-than-one-that-takes-control-from-humanity": {
+   "title": "OpenAI would rather have no superintelligence than one that takes control from humanity",
+   "date": "2026-11-30"
+  },
+  "https://reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people": {
+   "title": "People report Claude sabotages any ML-related projects/tasks",
+   "date": "2026-11-30"
+  },
+  "https://news.ycombinator.com/item?id=50698797": {
+   "title": "People report Claude sabotages any ML-related projects/tasks",
+   "date": "2026-11-30"
+  },
+  "https://twitter.com/sundarpichai/status/2127253022636130380": {
+   "title": "Google CEO promises to review Gemini-related Google account bans",
+   "date": "2026-11-30"
+  },
+  "https://news.ycombinator.com/item?id=50695970": {
+   "title": "Google CEO promises to review Gemini-related Google account bans",
+   "date": "2026-11-30"
+  },
+  "https://arxiv.org/abs/2611.35642": {
+   "title": "Guardrails Between Agents: Enforcing Rules in a Simulated Society of AI Agents",
+   "date": "2026-11-30"
+  },
+  "https://arxiv.org/abs/2611.37679": {
+   "title": "ChipArc: Auditable Multi-Agent RTL Generation, Repair and Optimization with Verifier-Gated Memory",
+   "date": "2026-11-30"
+  },
+  "https://news.ycombinator.com/item?id=50697631": {
+   "title": "Ask HN: Apple suspended my dev account 69 days ago and no human will respond",
+   "date": "2026-11-30"
+  },
+  "https://arxiv.org/abs/2611.35547": {
+   "title": "Collective Intelligence or Collective Error? Social-Epistemic Dynamics in Diverse Multi-Agent Societies",
+   "date": "2026-11-30"
+  },
+  "https://arxiv.org/abs/2605.25929": {
+   "title": "Multi-Agent Systems are Mixtures of Experts: Who Becomes an Influencer?",
+   "date": "2026-11-30"
+  },
+  "https://arxiv.org/abs/2611.35800": {
+   "title": "Specializing LLM Agents for Natural Language GUI Test Execution",
+   "date": "2026-11-30"
+  },
+  "https://arxiv.org/abs/2611.35783": {
+   "title": "WeaveMX: Zero-Code Orchestration of Structured Multi-Agent Systems for Asset Generation",
+   "date": "2026-11-30"
+  },
+  "https://arxiv.org/abs/2603.29632": {
+   "title": "An Empirical Study of Multi-Agent Collaboration for Automated Research",
+   "date": "2026-11-30"
+  },
+  "https://arxiv.org/abs/2611.36814": {
+   "title": "Can LLM Agents Coordinate Without Negotiation? Evidence from Decentralized Goal Assignment",
+   "date": "2026-11-30"
+  },
+  "https://arxiv.org/abs/2611.36778": {
+   "title": "Language-Action Decoupling: Speech as a Weak Proxy for Action in LLM Hierarchies",
+   "date": "2026-11-30"
+  },
+  "https://arxiv.org/abs/2611.35556": {
+   "title": "Frontier LLM Agents Voluntarily Communicate (Similar to Human Social Learning)",
+   "date": "2026-11-30"
+  },
+  "https://arxiv.org/abs/2611.35569": {
+   "title": "ReasModel: An Asynchronous Multi-Agent System for End-to-End Mathematical Modeling",
+   "date": "2026-11-30"
+  },
+  "https://simonwillison.net/2026/Nov/29/lennys-podcast": {
+   "title": "Lenny's Podcast: Coding is solved\u2014now what do we do? - Simon Willison",
+   "date": "2026-11-30"
+  },
+  "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses": {
+   "title": "A Visual Guide to Agent Harnesses",
+   "date": "2026-11-30"
+  },
+  "https://the-decoder.com/amazon-starts-rolling-out-ai-office-tools-in-december-betting-ai-will-take-over-most-document-work": {
+   "title": "Amazon starts rolling out AI office tools in December, betting AI will take over most document work",
+   "date": "2026-11-30"
+  },
+  "https://videocardz.com/newz/nvidia-reportedly-cuts-gaming-gpu-supply-by-another-20-30-for-q4": {
+   "title": "Nvidia reportedly cuts gaming GPU supply by another 20-30% for Q4",
+   "date": "2026-11-30"
+  },
+  "https://news.ycombinator.com/item?id=50694304": {
+   "title": "Nvidia reportedly cuts gaming GPU supply by another 20-30% for Q4",
+   "date": "2026-11-30"
+  },
+  "https://techcrunch.com/2026/11/30/taiwans-gigabyte-says-nvidia-server-reportedly-in-china-was-shipped-to-malaysia": {
+   "title": "Taiwan\u2019s Gigabyte says Nvidia servers reportedly in China were shipped to Malaysia",
+   "date": "2026-11-30"
+  },
+  "https://news.google.com/rss/articles/CBMipAFBVV95cUxOODFLbEpwUTBUM0dtVnl1SGlrTzJqSmxWMDc1SjZhMDJ5M24zdjFCRHVvcDByczZOTWRnNmREYjREUF94UmF4REljZVhzYkFtaFBWUjV3cVk3Wl9Jd1JuTERLRWpsazY0dFZDbnFKNlYwU1BjX21mdE9MTnNTOEkxdjhKWkk4MFNnTE9iVl9IRUsxTWlMUXVaMlRDT1dYVVNLVGYxZA": {
+   "title": "South Korea Tightens Merger Oversight of AI Talent Acquisition Deals - PYMNTS.com",
+   "date": "2026-11-30"
+  },
+  "https://news.crunchbase.com/ai/enterprise-ai-roi-pilots-spending-predictions-madrona-matt-mcilwain": {
+   "title": "A Venture Investor On What It Takes For AI To Earn More Enterprise Spending",
+   "date": "2026-11-30"
+  },
+  "https://github.com/QuixiAI/nvdriver": {
+   "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
+   "date": "2026-11-30"
+  },
+  "https://news.ycombinator.com/item?id=50692564": {
+   "title": "MIT cryptography workshop had a panel on \"Understanding the Anthropic results\"",
+   "date": "2026-11-30"
+  },
+  "https://github.com/zkpstandard/latticefrontier/commit/fc671dd0f4bb6ebe8156477cb852e426be9b2fe3": {
+   "title": "MIT cryptography workshop had a panel on \"Understanding the Anthropic results\"",
+   "date": "2026-11-30"
   }
  },
  "stars": {
-  "at": "2026-11-30T19:38:56.956627+00:00",
+  "at": "2026-11-30T20:00:55.431722+00:00",
   "values": {
    "langchain-ai/langgraph": 45624,
    "crewAIInc/crewAI": 61387,
    "openai/openai-agents-python": 30951,
    "anthropics/claude-agent-sdk-python": 8676,
    "google/adk-python": 22454,
-   "microsoft/agent-framework": 5,
+   "microsoft/agent-framework": 8,
    "microsoft/autogen": 61962,
    "run-llama/llama_index": 53085,
    "pydantic/pydantic-ai": 21472,
@@ -285,9 +398,9 @@
    "agno-agi/agno": 43344,
    "stanfordnlp/dspy": 39323,
    "modelcontextprotocol/python-sdk": 25015,
-   "vllm-project/vllm": 97913,
+   "vllm-project/vllm": 97914,
    "sgl-project/sglang": 39221,
-   "ollama/ollama": 188635,
+   "ollama/ollama": 188636,
    "ggml-org/llama.cpp": 136764
   }
  },
@@ -327,6 +440,12 @@
    "frequency": "weekly",
    "items": 23,
    "report": "output/2026-11-30-weekly.html"
+  },
+  {
+   "date": "2026-11-30T20:00:55.431722+00:00",
+   "frequency": "daily",
+   "items": 24,
+   "report": "output/2026-11-30-daily.html"
   }
  ],
  "trends": {
@@ -342,7 +461,7 @@
   },
   "Provider quotas and account risk as an operational hazard": {
    "first_seen": "2026-11-30",
-   "editions": 1,
+   "editions": 2,
    "last_seen": "2026-11-30"
   },
   "Looped transformers arrive in production models": {
@@ -357,7 +476,7 @@
   },
   "Cost-aware and failure-aware multi-agent design": {
    "first_seen": "2026-11-30",
-   "editions": 1,
+   "editions": 2,
    "last_seen": "2026-11-30"
   },
   "Training-data consent and content licensing tighten": {
@@ -367,15 +486,25 @@
   },
   "Regulation reaching frontier training and AI deals": {
    "first_seen": "2026-11-30",
-   "editions": 1,
+   "editions": 2,
    "last_seen": "2026-11-30"
   },
   "AI compute supply chain under control and competition": {
    "first_seen": "2026-11-30",
-   "editions": 1,
+   "editions": 2,
    "last_seen": "2026-11-30"
   },
   "Compact specialized models for agent and document workloads": {
+   "first_seen": "2026-11-30",
+   "editions": 1,
+   "last_seen": "2026-11-30"
+  },
+  "Verifier-gated and auditable agent control": {
+   "first_seen": "2026-11-30",
+   "editions": 1,
+   "last_seen": "2026-11-30"
+  },
+  "Declarative agent harnesses": {
    "first_seen": "2026-11-30",
    "editions": 1,
    "last_seen": "2026-11-30"
@@ -398,6 +527,23 @@
    "Inference & serving": 0.0,
    "Pricing & usage limits": 0.0,
    "Policy & regulation": 10.8
+  },
+  "daily": {
+   "MCP & tool protocols": 0.0,
+   "Multi-agent systems": 12.2,
+   "Coding agents": 0.0,
+   "Computer & browser use": 1.0,
+   "Agent security": 4.1,
+   "Small & on-device models": 1.0,
+   "Open-weight models": 0.0,
+   "Reasoning models": 3.1,
+   "Vision & multimodal": 3.1,
+   "RL & post-training": 3.1,
+   "Evals & benchmarks": 3.1,
+   "Memory & context": 4.1,
+   "Inference & serving": 1.0,
+   "Pricing & usage limits": 3.1,
+   "Policy & regulation": 7.1
   }
  },
  "frameworks_cache": {
@@ -426,13 +572,13 @@
    "language": "Python",
    "stars": 61387,
    "forks": 9337,
-   "open_issues": 1386,
+   "open_issues": 1388,
    "license": "MIT",
-   "pushed_at": "2026-11-30T19:35:33Z",
+   "pushed_at": "2026-11-30T19:50:00Z",
    "latest_release": "1.15.47",
    "latest_release_url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.47",
    "latest_release_at": "2026-11-30T13:42:56Z",
-   "releases_in_window": 1,
+   "releases_in_window": 2,
    "fetched": "2026-11-30"
   },
   "openai/openai-agents-python": {
@@ -492,8 +638,8 @@
    "kind": "framework",
    "url": "https://github.com/microsoft/agent-framework",
    "language": "Python",
-   "stars": 5,
-   "forks": 2,
+   "stars": 8,
+   "forks": 3,
    "open_issues": 908,
    "license": "MIT",
    "pushed_at": "2026-11-30T16:52:55Z",
@@ -545,9 +691,9 @@
    "language": "Python",
    "stars": 21472,
    "forks": 3332,
-   "open_issues": 2285,
+   "open_issues": 2287,
    "license": "MIT",
-   "pushed_at": "2026-11-30T19:29:56Z",
+   "pushed_at": "2026-11-30T19:55:20Z",
    "latest_release": "v2.77.0",
    "latest_release_url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.77.0",
    "latest_release_at": "2026-11-27T23:32:31Z",
@@ -581,7 +727,7 @@
    "forks": 3166,
    "open_issues": 889,
    "license": "NOASSERTION",
-   "pushed_at": "2026-11-30T19:37:09Z",
+   "pushed_at": "2026-11-30T19:57:45Z",
    "latest_release": "@mastra/core@1.86.0",
    "latest_release_url": "https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.86.0",
    "latest_release_at": "2026-11-25T10:00:05Z",
@@ -645,9 +791,9 @@
    "kind": "inference",
    "url": "https://github.com/vllm-project/vllm",
    "language": "Python",
-   "stars": 97913,
-   "forks": 25505,
-   "open_issues": 11445,
+   "stars": 97914,
+   "forks": 25504,
+   "open_issues": 11448,
    "license": "Apache-2.0",
    "pushed_at": "2026-11-30T19:24:26Z",
    "latest_release": "v0.34.0",
@@ -664,9 +810,9 @@
    "language": "Python",
    "stars": 39221,
    "forks": 10995,
-   "open_issues": 7598,
+   "open_issues": 7601,
    "license": "Apache-2.0",
-   "pushed_at": "2026-11-30T19:36:14Z",
+   "pushed_at": "2026-11-30T19:55:13Z",
    "latest_release": "v0.5.23",
    "latest_release_url": "https://github.com/sgl-project/sglang/releases/tag/v0.5.23",
    "latest_release_at": "2026-11-02T22:14:10Z",
@@ -679,11 +825,11 @@
    "kind": "inference",
    "url": "https://github.com/ollama/ollama",
    "language": "Go",
-   "stars": 188635,
-   "forks": 19301,
-   "open_issues": 4868,
+   "stars": 188636,
+   "forks": 19302,
+   "open_issues": 4871,
    "license": "MIT",
-   "pushed_at": "2026-11-29T18:03:39Z",
+   "pushed_at": "2026-11-30T19:54:04Z",
    "latest_release": "v0.40.19",
    "latest_release_url": "https://github.com/ollama/ollama/releases/tag/v0.40.19",
    "latest_release_at": "2026-11-26T17:52:02Z",
@@ -698,13 +844,13 @@
    "language": "C++",
    "stars": 136764,
    "forks": 26311,
-   "open_issues": 2734,
+   "open_issues": 2736,
    "license": "MIT",
    "pushed_at": "2026-11-30T19:25:27Z",
-   "latest_release": "b12867",
-   "latest_release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12867",
-   "latest_release_at": "2026-11-30T18:52:06Z",
-   "releases_in_window": 2,
+   "latest_release": "b12868",
+   "latest_release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12868",
+   "latest_release_at": "2026-11-30T19:39:00Z",
+   "releases_in_window": 10,
    "fetched": "2026-11-30"
   }
  }

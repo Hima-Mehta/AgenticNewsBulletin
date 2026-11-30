@@ -1,0 +1,101 @@
+# {{ title }} — {{ frequency|capitalize }} · {{ date }}
+
+_Covers {{ window_start }} → {{ window_end }} UTC{% if previous_run %} · continues from {{ previous_run }}{% endif %} · {{ items|length }} stories from {{ stats.candidates }} candidates · curated by {{ mode }}_
+
+{% if tldr %}
+## TL;DR
+{% for p in tldr %}
+- {{ p.text }} {% for iid in p.item_ids %}[{{ rank_of[iid] }}]{% endfor %}
+
+{% endfor %}
+{% endif %}
+{% if trends_list %}
+## Trends every AI engineer should know
+{% for t in trends_list %}
+- **{{ t.name }}** _({{ t.maturity }}{% if t.since %}, continuing since {{ t.since }}{% else %}, new{% endif %})_: {{ t.explanation }}
+  **What to do:** {{ t.why }} Evidence: {% for e in t.evidence %}[{{ e.source }}]({{ e.url }}){{ ', ' if not loop.last }}{% endfor %}
+
+{% endfor %}
+{% endif %}
+## 1 · Language models & agentic platforms
+{% for n in landscape_notes %}
+- {{ n }}
+{% endfor %}
+
+### API models — newest per provider ([OpenRouter](https://openrouter.ai/models))
+
+| Model | Released | Context | $ in /1M | $ out /1M | Caps |
+|---|---|---:|---:|---:|---|
+{% for m in openrouter %}
+| [{{ m.name }}]({{ m.url }}){% if m.is_new %} 🆕{% endif %} | {{ m.created }} | {{ m.context|fctx }} | {{ m.input_per_m|fprice }} | {{ m.output_per_m|fprice }} | {{ ['tools' if m.tools, 'vision' if m.vision, 'reasoning' if m.reasoning]|select|join(', ') }} |
+{% endfor %}
+
+{% if aa %}
+### Performance ([Artificial Analysis](https://artificialanalysis.ai/leaderboards/models))
+
+| Model | Intelligence | Coding | tok/s | $ blended /1M |
+|---|---:|---:|---:|---:|
+{% for m in aa %}
+| [{{ m.name }}]({{ m.url }}) | {{ m.intelligence }} | {{ m.coding or '—' }} | {{ m.tokens_per_s|round(0) if m.tokens_per_s else '—' }} | {{ m.price_blended|fprice }} |
+{% endfor %}
+{% endif %}
+
+{% if hf %}
+### Trending open-weight models ([Hugging Face](https://huggingface.co/models?sort=trending))
+{% for key, label in [('slm', 'SLMs'), ('llm', 'LLMs'), ('vlm', 'VLMs')] %}
+- **{{ label }}:** {% for m in hf[key][:5] %}[{{ m.id.split('/')[-1] }}]({{ m.url }}) ({{ m.params_b }}B){{ ', ' if not loop.last }}{% endfor %}
+
+{% endfor %}
+{% endif %}
+
+### Agentic frameworks & inference stacks
+
+| Project | Stars | Δ | Latest release | Released |
+|---|---:|---:|---|---|
+{% for f in frameworks_sorted %}
+| [{{ f.name }}]({{ f.url }}) | {{ f.stars|fint }} | {% if f.stars_delta is not none %}{{ '%+d'|format(f.stars_delta) }}{% else %}—{% endif %} | {% if f.latest_release %}[{{ f.latest_release }}]({{ f.latest_release_url }}){% else %}—{% endif %} | {{ f.latest_release_at|ago }} |
+{% endfor %}
+
+## 2 · Top {{ items|length }} stories
+{% for it in items %}
+
+### {{ loop.index }}. [{{ it.headline or it.title }}]({{ it.url }})
+**{{ {'high': '▲ High impact', 'medium': '● Medium impact', 'low': '○ Low impact'}[it.impact] }}** · `{{ it.category }}` · next step: _{{ it.action }}_{% if it.follow_up_of %} · _follow-up, first covered {{ it.follow_up_of }}_{% endif %} · {{ it.published.strftime('%d %b') if it.published else '' }}
+
+{{ it.summary or it.text[:320] }}
+{% if it.why_it_matters %}
+
+**Why it matters to you:** {{ it.why_it_matters }}
+{% endif %}
+{% if it.quick_example %}
+
+```
+{{ it.quick_example }}
+```
+{% endif %}
+
+Sources: {% for r in it.refs %}[{{ r.source }}]({{ r.url }}){{ ' · ' if not loop.last }}{% endfor %}
+
+{% endfor %}
+{% if buzz %}
+## Startup buzz
+{% for b in buzz %}
+- **{{ {'confirmed': '✔ Confirmed', 'reported': '● Reported', 'rumor': '? Rumor'}[b.status] }}** · {{ b.kind }}{% if b.company %} · {{ b.company }}{% endif %}: {{ b.blurb }} ([{{ b.source }}]({{ b.url }}))
+{% endfor %}
+{% endif %}
+
+{% if quiz %}
+## Weekly quiz
+{% for q in quiz %}
+{{ loop.index }}. {{ q.q }}
+{% for o in q.options %}   - {{ 'ABCD'[loop.index0] }}) {{ o }}
+{% endfor %}
+{% endfor %}
+
+<details><summary>Answers</summary>
+
+{% for q in quiz %}
+{{ loop.index }}. **{{ 'ABCD'[q.answer] }}**: {{ q.explain }}
+{% endfor %}
+</details>
+{% endif %}

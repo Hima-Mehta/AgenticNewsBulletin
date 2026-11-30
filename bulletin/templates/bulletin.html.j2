@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} — {{ date }}</title>
+<meta name="description" content="{{ frequency|capitalize }} briefing for developers building with AI agents: model and framework comparison, trends and the top {{ items|length }} stories.">
+<style>
+:root {
+  color-scheme: light;
+  --surface-0: #f4f3f0; --surface-1: #fcfcfb; --surface-2: #f0efeb; --border: #e2e0da;
+  --text-primary: #0b0b0b; --text-secondary: #52514e; --text-muted: #7a7973;
+  --series-1: #2a78d6; --accent: #1f6bc4; --chip: #ecebe6; --code-bg: #f1f0ec;
+  --good: #008300; --warn: #a86400; --serious: #c4471c; --focus: #2a78d6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --surface-0: #121211; --surface-1: #1a1a19; --surface-2: #222220; --border: #2f2f2d;
+    --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #8f8e86;
+    --series-1: #3987e5; --accent: #6aa7ee; --chip: #2a2a28; --code-bg: #232321;
+    --good: #0ca30c; --warn: #d9932b; --serious: #e8774f; --focus: #6aa7ee;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-0: #121211; --surface-1: #1a1a19; --surface-2: #222220; --border: #2f2f2d;
+  --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #8f8e86;
+  --series-1: #3987e5; --accent: #6aa7ee; --chip: #2a2a28; --code-bg: #232321;
+  --good: #0ca30c; --warn: #d9932b; --serious: #e8774f; --focus: #6aa7ee;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+  font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1080px; margin: 0 auto; padding: 20px 16px 64px; }
+a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+h1 { font-size: 28px; margin: 8px 0 4px; letter-spacing: -0.01em; }
+h2 { font-size: 21px; margin: 44px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+h3 { font-size: 16px; margin: 26px 0 8px; }
+.meta { color: var(--text-secondary); font-size: 13px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+.muted { color: var(--text-muted); } .small { font-size: 13px; }
+.chip { display: inline-block; background: var(--chip); color: var(--text-secondary); border-radius: 999px;
+  padding: 1px 9px; font-size: 12px; margin: 0 4px 2px 0; white-space: nowrap; border: 1px solid transparent; }
+.chip.new { color: var(--good); font-weight: 600; } .chip.follow { color: var(--warn); font-weight: 600; }
+.impact-high { color: var(--serious); font-weight: 700; } .impact-medium { color: var(--text-secondary); font-weight: 600; }
+.impact-low { color: var(--text-muted); }
+button, select, input { font: inherit; color: inherit; }
+button.chip { cursor: pointer; } button.chip[aria-pressed="true"] { background: var(--series-1); color: #fff; }
+.btn { background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; cursor: pointer; font-size: 13px; }
+.btn:hover { background: var(--surface-2); }
+input[type=search], input[type=number], select { background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; padding: 5px 9px; font-size: 13px; }
+/* sticky nav */
+nav.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--surface-0) 92%, transparent);
+  backdrop-filter: blur(6px); border-bottom: 1px solid var(--border); }
+nav.top .inner { max-width: 1080px; margin: 0 auto; padding: 8px 16px; display: flex; gap: 14px; align-items: center; overflow-x: auto; white-space: nowrap; font-size: 13.5px; }
+nav.top .brand { font-weight: 700; color: var(--text-primary); }
+nav.top .spacer { flex: 1; }
+/* stat tiles */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 16px 0; }
+.tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.tile .n { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.tile .l { font-size: 12.5px; color: var(--text-secondary); }
+/* tables */
+.tablewrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--surface-1); }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+th { color: var(--text-secondary); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; position: sticky; top: 0; background: var(--surface-1); }
+th[data-sort] { cursor: pointer; user-select: none; } th[data-sort]:hover { color: var(--text-primary); }
+th[aria-sort="ascending"]::after { content: " ▲"; } th[aria-sort="descending"]::after { content: " ▼"; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr:hover { background: var(--surface-2); }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 10px; font-size: 13px; }
+.toolbar label { display: inline-flex; gap: 5px; align-items: center; color: var(--text-secondary); }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+/* bar charts: single series, thin bars, rounded data end, labels in text ink */
+.chart { display: grid; grid-template-columns: minmax(110px, 34%) 1fr; gap: 6px 10px; align-items: center; font-size: 13px; }
+.chart .lbl { color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chart .track { position: relative; height: 16px; cursor: default; }
+.chart .bar { height: 100%; background: var(--series-1); border-radius: 0 4px 4px 0; min-width: 2px; transition: width .25s; }
+.chart .track:hover .bar, .chart .track:focus .bar { filter: brightness(1.18); }
+.chart .val { position: absolute; top: -1px; font-size: 12px; color: var(--text-primary); padding-left: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.chart-title { font-size: 13px; color: var(--text-secondary); margin: 0 0 10px; }
+.delta-up { color: var(--good); } .delta-down { color: var(--serious); }
+#tip { position: fixed; z-index: 50; pointer-events: none; max-width: 320px; background: var(--text-primary); color: var(--surface-1);
+  font-size: 12.5px; line-height: 1.45; padding: 7px 10px; border-radius: 8px; opacity: 0; transition: opacity .08s; white-space: pre-line; }
+/* trends */
+.trend h4 { margin: 2px 0 6px; font-size: 15.5px; }
+.trend .why { margin: 8px 0; }
+.trend ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
+/* stories */
+.why { border-left: 3px solid var(--series-1); padding: 6px 10px; background: var(--surface-2); border-radius: 0 8px 8px 0; margin: 10px 0; }
+.why strong { color: var(--text-primary); }
+.story h3 { margin: 6px 0 6px; font-size: 17px; }
+.story .rank { color: var(--text-muted); font-variant-numeric: tabular-nums; margin-right: 6px; }
+.story.read { opacity: .62; }
+.story.kbd { box-shadow: 0 0 0 2px var(--focus); }
+.story .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; }
+.story .tools { display: flex; gap: 6px; align-items: center; }
+pre { position: relative; background: var(--code-bg); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font-size: 12.5px; margin: 6px 0; }
+pre .copy { position: absolute; top: 6px; right: 6px; }
+.refs { font-size: 13px; margin: 8px 0 0; padding-left: 18px; color: var(--text-secondary); }
+ul.tldr li { margin: 5px 0; }
+details > summary { cursor: pointer; color: var(--text-secondary); font-size: 13px; }
+.calc-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.calc-inputs label { display: grid; gap: 4px; font-size: 12.5px; color: var(--text-secondary); }
+.calc-inputs input[type=range] { width: 100%; accent-color: var(--series-1); }
+.hidden { display: none !important; }
+.kbdhint { font-size: 12px; color: var(--text-muted); }
+kbd { border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; font-size: 11px; }
+/* startup buzz */
+.buzz { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.buzz .card { margin: 0; }
+.status-confirmed { color: var(--good); font-weight: 600; } .status-reported { color: var(--text-secondary); font-weight: 600; }
+.status-rumor { color: var(--warn); font-weight: 600; }
+/* games */
+.game { min-height: 240px; }
+.game .q { font-size: 16.5px; font-weight: 600; margin: 8px 0 12px; }
+.opts { display: grid; gap: 8px; }
+.opt { text-align: left; background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; cursor: pointer; font-size: 14px; }
+.opt:hover:not(:disabled) { border-color: var(--series-1); }
+.opt:disabled { cursor: default; }
+.opt.correct { border-color: var(--good); box-shadow: inset 3px 0 0 var(--good); }
+.opt.wrong { border-color: var(--serious); box-shadow: inset 3px 0 0 var(--serious); }
+.feedback { margin-top: 10px; font-size: 13.5px; }
+.score { font-variant-numeric: tabular-nums; color: var(--text-secondary); font-size: 13px; }
+.vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: stretch; }
+.vs .pick { display: grid; gap: 4px; align-content: center; text-align: center; padding: 18px 12px; min-height: 120px; }
+.vs .pick .name { font-weight: 700; font-size: 15px; } .vs .pick .val { font-size: 13px; color: var(--text-secondary); min-height: 1.2em; }
+.vs .or { align-self: center; color: var(--text-muted); font-weight: 700; }
+@media (max-width: 600px) { h1 { font-size: 22px; } .chart { grid-template-columns: 42% 1fr; } }
+@media print { nav.top, .toolbar, .tools, #tip { display: none !important; } }
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Sections"><div class="inner">
+  <span class="brand">{{ title }}</span>
+  {% if trends_list or heat %}<a href="#trends">Trends</a>{% endif %}
+  <a href="#models">Models</a>
+  {% if openrouter %}<a href="#calculator">Cost calculator</a>{% endif %}
+  {% if hf %}<a href="#open-models">Open models</a>{% endif %}
+  <a href="#frameworks">Frameworks</a>
+  <a href="#stories">Top {{ items|length }}</a>
+  {% if buzz %}<a href="#buzz">Startup buzz</a>{% endif %}
+  <a href="#games">Games</a>
+  <span class="spacer"></span>
+  <button class="btn" id="theme" type="button" aria-label="Toggle light/dark theme">◐ Theme</button>
+</div></nav>
+<div id="tip" role="tooltip"></div>
+<main>
+<header>
+  <h1>{{ title }}</h1>
+  <div class="meta">
+    {{ frequency|capitalize }} edition · {{ date }} · covers {{ window_start }} → {{ window_end }} UTC
+    {% if previous_run %} · continues from the edition of {{ previous_run }}{% else %} · first edition{% endif %}
+    · curated by {{ mode }}
+  </div>
+  {% set high = items|selectattr('impact', 'equalto', 'high')|list %}
+  {% set new_models = openrouter|selectattr('is_new')|list %}
+  {% set rel = frameworks|map(attribute='releases_in_window')|select('number')|sum %}
+  <div class="tiles">
+    <div class="tile"><div class="n">{{ items|length }}</div><div class="l">stories, from {{ stats.raw }} items fetched</div></div>
+    <div class="tile"><div class="n">{{ high|length }}</div><div class="l">▲ high-impact for developers</div></div>
+    <div class="tile"><div class="n">{{ trends_list|length }}</div><div class="l">trends to know</div></div>
+    <div class="tile"><div class="n">{{ rel }}</div><div class="l">framework releases this period</div></div>
+    <div class="tile"><div class="n">{{ new_models|length if previous_run else openrouter|length }}</div><div class="l">{{ 'new API models' if previous_run else 'API models compared' }}</div></div>
+  </div>
+</header>
+
+{% if tldr %}
+<section class="card" aria-label="TL;DR">
+  <strong>TL;DR</strong>
+  <ul class="tldr">
+  {% for p in tldr %}
+    <li>{{ p.text }} {% for iid in p.item_ids %}<a href="#n-{{ iid }}">[{{ rank_of[iid] }}]</a>{% endfor %}</li>
+  {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<!-- ============================================================ TRENDS -->
+{% if trends_list or heat %}
+<h2 id="trends">Trends every AI engineer should know</h2>
+{% if trends_list %}
+<div class="grid2">
+{% for t in trends_list %}
+  <article class="card trend" style="margin:0">
+    <div class="small">
+      <span class="chip">{{ t.maturity }}</span>
+      {% if t.since %}<span class="chip follow">continuing since {{ t.since }}</span>{% else %}<span class="chip new">new this edition</span>{% endif %}
+    </div>
+    <h4>{{ t.name }}</h4>
+    <div class="small">{{ t.explanation }}</div>
+    <div class="why small"><strong>What to do about it:</strong> {{ t.why }}</div>
+    <ul>
+      {% for e in t.evidence %}<li>{% if e.rank %}<a href="#n-{{ e.id }}" data-tip="Jump to story {{ e.rank }}">[{{ e.rank }}]</a> {% endif %}<a href="{{ e.url }}">{{ e.title }}</a> <span class="muted">· {{ e.source }}</span></li>{% endfor %}
+    </ul>
+  </article>
+{% endfor %}
+</div>
+{% endif %}
+{% if heat %}
+<div class="card">
+  <p class="chart-title">Topic heat: share of this period's stories mentioning each topic{% if previous_run %} (change vs previous edition in percentage points){% endif %}. Hover for example stories.</p>
+  {% set hb = heat.items()|sort(attribute='1.share', reverse=True) %}
+  {% set top = (hb|first)[1].share or 1 %}
+  <div class="chart">
+  {% for name, h in hb if h.count > 0 %}
+    <div class="lbl">{{ name }}</div>
+    <div class="track" tabindex="0" data-tip="{{ name }}: {{ h.count }} stories ({{ h.share }}%){% if h.delta is not none %}, {{ '%+.1f'|format(h.delta) }} pts vs last edition{% endif %}{% for ex in h.examples %}
+• {{ ex.title[:90] }}{% endfor %}"><div class="bar" style="width:{{ '%.1f'|format(80 * h.share / top) }}%"></div><span class="val" style="left:{{ '%.1f'|format(80 * h.share / top) }}%">{{ h.share }}%{% if h.delta is not none and h.delta != 0 %} <span class="{{ 'delta-up' if h.delta > 0 else 'delta-down' }}">{{ '▲' if h.delta > 0 else '▼' }}{{ '%.1f'|format(h.delta|abs) }}</span>{% endif %}</span></div>
+  {% endfor %}
+  </div>
+</div>
+{% endif %}
+{% endif %}
+
+<!-- ============================================================ COMPARISON -->
+<h2 id="models">Language models &amp; agentic platforms</h2>
+{% if landscape_notes %}
+<div class="card"><strong>What changed</strong>
+  <ul>{% for n in landscape_notes %}<li>{{ n }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+
+<h3>API models: newest per provider</h3>
+<p class="small muted">Pricing and context from the <a href="https://openrouter.ai/models">OpenRouter models API</a> (fetched {{ fetched_at[:16] }} UTC). Click a column to sort. <span class="chip new">NEW</span> = not in earlier editions.</p>
+<div class="toolbar" data-for="models-table">
+  <input type="search" placeholder="Filter models…" data-filter="text" aria-label="Filter models">
+  <select data-filter="provider" aria-label="Provider"><option value="">All providers</option>
+    {% for p in openrouter|map(attribute='provider')|unique|sort %}<option>{{ p }}</option>{% endfor %}</select>
+  <label><input type="checkbox" data-filter="tools"> tools</label>
+  <label><input type="checkbox" data-filter="vision"> vision</label>
+  <label><input type="checkbox" data-filter="reasoning"> reasoning</label>
+  <span class="muted" data-count></span>
+</div>
+<div class="tablewrap"><table id="models-table">
+  <thead><tr><th data-sort="text">Model</th><th data-sort="text">Released</th><th class="num" data-sort="num">Context</th><th class="num" data-sort="num">$ in /1M</th><th class="num" data-sort="num">$ out /1M</th><th class="num" data-sort="num">Blended</th><th>Capabilities</th></tr></thead>
+  <tbody>
+  {% for m in openrouter %}
+  <tr data-provider="{{ m.provider }}" data-tools="{{ m.tools|int }}" data-vision="{{ m.vision|int }}" data-reasoning="{{ m.reasoning|int }}">
+    <td><a href="{{ m.url }}">{{ m.name }}</a> {% if m.is_new %}<span class="chip new">NEW</span>{% endif %}</td>
+    <td>{{ m.created }}</td><td class="num" data-v="{{ m.context or 0 }}">{{ m.context|fctx }}</td>
+    <td class="num" data-v="{{ m.input_per_m }}">{{ m.input_per_m|fprice }}</td><td class="num" data-v="{{ m.output_per_m }}">{{ m.output_per_m|fprice }}</td>
+    <td class="num" data-v="{{ m.blended_per_m }}">{{ m.blended_per_m|fprice }}</td>
+    <td>{% if m.tools %}<span class="chip">tools</span>{% endif %}{% if m.vision %}<span class="chip">vision</span>{% endif %}{% if m.reasoning %}<span class="chip">reasoning</span>{% endif %}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+
+{% if openrouter %}
+<h3 id="calculator">Cost calculator: what would your agent cost per month?</h3>
+<div class="card">
+  <div class="calc-inputs">
+    <label>Agent runs per day <input type="number" id="c-runs" min="1" value="1000"></label>
+    <label>Input tokens per run (prompt + tool results) <input type="range" id="c-in" min="500" max="200000" step="500" value="20000"><span id="c-in-v"></span></label>
+    <label>Output tokens per run <input type="range" id="c-out" min="100" max="20000" step="100" value="1500"><span id="c-out-v"></span></label>
+    <label>Show <select id="c-filter"><option value="tools">models with tool calling</option><option value="">all listed models</option></select></label>
+  </div>
+  <p class="chart-title">Estimated monthly cost (30 days, list prices, no caching or batch discounts). Hover a bar for the breakdown.</p>
+  <div class="chart" id="calc-chart"></div>
+</div>
+{% endif %}
+
+<h3>Performance</h3>
+{% if aa %}
+<div class="card">
+  <p class="chart-title">Artificial Analysis Intelligence Index (higher is better). Source: <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis</a></p>
+  <div class="chart">
+  {% for b in charts.aa %}
+    <div class="lbl">{{ b.label }}</div>
+    <div class="track" tabindex="0" data-tip="{{ b.label }} ({{ b.row.creator }})
+Intelligence {{ b.value }} · Coding {{ b.row.coding or '—' }}
+{{ b.row.tokens_per_s|round(0) if b.row.tokens_per_s else '—' }} tok/s · {{ b.row.price_blended|fprice }} per 1M"><div class="bar" style="width:{{ '%.1f'|format(b.pct * 0.85) }}%"></div><span class="val" style="left:{{ '%.1f'|format(b.pct * 0.85) }}%">{{ b.value }}</span></div>
+  {% endfor %}
+  </div>
+</div>
+{% else %}
+<div class="card small">Benchmark scores aren't in this edition (set <code>ARTIFICIAL_ANALYSIS_API_KEY</code> to add intelligence and speed indices). Live leaderboards:
+  <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis</a> ·
+  <a href="https://lmarena.ai/leaderboard">LMArena</a> ·
+  <a href="https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard">Open LLM Leaderboard</a> ·
+  <a href="https://gorilla.cs.berkeley.edu/leaderboard.html">BFCL (tool calling)</a></div>
+{% endif %}
+
+{% if hf %}
+<h3 id="open-models">Open-weight models trending on Hugging Face</h3>
+<p class="small muted">From the <a href="https://huggingface.co/models?sort=trending">Hugging Face Hub API</a>, by trending score. Parameter counts from safetensors metadata.</p>
+<div class="grid3">
+{% for key, label in [('slm', 'SLMs (≤ ' ~ hf.slm_max_params_b ~ 'B params)'), ('llm', 'LLMs (> ' ~ hf.slm_max_params_b ~ 'B)'), ('vlm', 'VLMs (vision-language)')] %}
+  <div class="card" style="margin:0"><strong>{{ label }}</strong>
+    <div class="tablewrap" style="margin-top:8px"><table class="sortable">
+      <thead><tr><th data-sort="text">Model</th><th class="num" data-sort="num">Params</th><th class="num" data-sort="num">Downloads</th></tr></thead>
+      <tbody>
+      {% for m in hf[key] %}<tr><td><a href="{{ m.url }}" data-tip="{{ m.id }}
+created {{ m.created }} · {{ m.likes }} likes">{{ m.id.split('/')[-1][:28] }}</a></td><td class="num" data-v="{{ m.params_b }}">{{ m.params_b }}B</td><td class="num" data-v="{{ m.downloads }}">{{ m.downloads|fint }}</td></tr>
+      {% else %}<tr><td colspan="3" class="muted">none this period</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+  </div>
+{% endfor %}
+</div>
+{% endif %}
+
+<h3 id="frameworks">Agentic frameworks, protocols &amp; inference stacks</h3>
+<p class="small muted">GitHub data fetched {{ fetched_at[:16] }} UTC{% if frameworks_missing %}; {{ frameworks_missing }} project(s) unavailable this run{% endif %}. Δ stars = change since the previous edition{% if not previous_run %} (from the next edition){% endif %}. Click a column to sort.</p>
+<div class="toolbar" data-for="fw-table">
+  <input type="search" placeholder="Filter projects…" data-filter="text" aria-label="Filter projects">
+  <select data-filter="kind" aria-label="Kind"><option value="">All kinds</option>
+    {% for kd in frameworks_sorted|map(attribute='kind')|unique|sort %}<option>{{ kd }}</option>{% endfor %}</select>
+  <span class="muted" data-count></span>
+</div>
+<div class="tablewrap"><table id="fw-table">
+  <thead><tr><th data-sort="text">Project</th><th data-sort="text">Kind</th><th class="num" data-sort="num">Stars</th><th class="num" data-sort="num">Δ stars</th><th data-sort="text">Latest release</th><th data-sort="num">Released</th><th class="num" data-sort="num">Releases this period</th><th data-sort="num">Last push</th><th>License</th></tr></thead>
+  <tbody>
+  {% for f in frameworks_sorted %}
+  <tr data-kind="{{ f.kind }}">
+    <td><a href="{{ f.url }}">{{ f.name }}</a> <span class="muted small">{{ f.language or '' }}</span>{% if f.stale %} <span class="chip follow" data-tip="GitHub was unavailable this run; numbers from {{ f.stale }}">cached</span>{% endif %}</td>
+    <td><span class="chip">{{ f.kind }}</span></td>
+    <td class="num" data-v="{{ f.stars }}">{{ f.stars|fint }}</td>
+    <td class="num" data-v="{{ f.stars_delta if f.stars_delta is not none else -999999 }}">{% if f.stars_delta is not none %}{{ '%+d'|format(f.stars_delta) }}{% else %}—{% endif %}</td>
+    <td>{% if f.latest_release %}<a href="{{ f.latest_release_url }}">{{ f.latest_release[:24] }}</a>{% else %}—{% endif %}</td>
+    <td data-v="{{ f.latest_release_at or '' }}">{{ f.latest_release_at|ago }}</td><td class="num" data-v="{{ f.releases_in_window }}">{{ f.releases_in_window }}</td>
+    <td data-v="{{ f.pushed_at or '' }}">{{ f.pushed_at|ago }}</td><td>{{ f.license or '—' }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% if charts.stars %}
+<div class="card">
+  <p class="chart-title">GitHub stars{% if previous_run %} (with change since the previous edition){% endif %}</p>
+  <div class="chart">
+  {% for b in charts.stars %}
+    <div class="lbl">{{ b.label }}</div>
+    <div class="track" tabindex="0" data-tip="{{ b.label }}: {{ '{:,}'.format(b.value) }} stars{% if b.row.stars_delta is not none %} ({{ '%+d'|format(b.row.stars_delta) }} since last edition){% endif %}
+Latest: {{ b.row.latest_release or '—' }} ({{ b.row.latest_release_at|ago }})"><div class="bar" style="width:{{ '%.1f'|format(b.pct * 0.82) }}%"></div><span class="val" style="left:{{ '%.1f'|format(b.pct * 0.82) }}%">{{ b.value|fint }}{% if b.row.stars_delta %} ({{ '%+d'|format(b.row.stars_delta) }}){% endif %}</span></div>
+  {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<!-- ============================================================ STORIES -->
+<h2 id="stories">Top {{ items|length }} stories, and why they matter to you</h2>
+<div class="toolbar" id="story-filters">
+  <input type="search" id="s-text" placeholder="Search stories…" aria-label="Search stories">
+  <select id="s-impact" aria-label="Impact"><option value="">Any impact</option><option value="high">▲ High impact</option><option value="medium">Medium+</option></select>
+  <select id="s-action" aria-label="Next step"><option value="">Any next step</option>
+    {% for a in items|map(attribute='action')|unique|sort %}<option>{{ a }}</option>{% endfor %}</select>
+  <label><input type="checkbox" id="s-code"> has code</label>
+  <label><input type="checkbox" id="s-unread"> unread only</label>
+  <span class="muted" id="s-count"></span>
+</div>
+<div class="toolbar" id="s-cats" aria-label="Categories">
+  {% for c in items|map(attribute='category')|unique|sort %}<button type="button" class="chip" aria-pressed="false" data-cat="{{ c }}">{{ c }}</button>{% endfor %}
+  <span class="kbdhint">Keys: <kbd>j</kbd>/<kbd>k</kbd> next/previous · <kbd>x</kbd> mark read · <kbd>/</kbd> search</span>
+</div>
+
+<section id="story-list">
+{% for it in items %}
+  <article class="card story" id="n-{{ it.id }}" data-id="{{ it.id }}" data-cat="{{ it.category }}" data-impact="{{ it.impact }}" data-action="{{ it.action }}" data-code="{{ 1 if it.quick_example else 0 }}">
+    <div class="row small">
+      <div>
+        <span class="impact-{{ it.impact }}">{{ {'high': '▲ High impact', 'medium': '● Medium impact', 'low': '○ Low impact'}[it.impact] }}</span>
+        · <span class="chip">{{ it.category }}</span><span class="chip" data-tip="Suggested next step">→ {{ it.action }}</span>
+        {% if it.follow_up_of %}<span class="chip follow">follow-up · first covered {{ it.follow_up_of }}</span>{% endif %}
+      </div>
+      <div class="tools">
+        <span class="muted">{{ it.published.strftime('%d %b') if it.published else '' }}</span>
+        <button type="button" class="btn" data-read aria-pressed="false">Mark read</button>
+        <a class="btn" href="#n-{{ it.id }}" data-tip="Link to this story">#</a>
+      </div>
+    </div>
+    <h3><span class="rank">{{ loop.index }}.</span><a href="{{ it.url }}">{{ it.headline or it.title }}</a></h3>
+    {% if it.summary %}<p>{{ it.summary }}</p>{% elif it.text %}<p>{{ it.text[:320] }}</p>{% endif %}
+    <div class="why"><strong>Why it matters to you:</strong> {{ it.why_it_matters }}</div>
+    {% if it.affects %}<div class="small muted">Affects: {% for a in it.affects %}<span class="chip">{{ a }}</span>{% endfor %}</div>{% endif %}
+    {% if it.quick_example %}<details open><summary>Quick example</summary><pre><button type="button" class="btn copy">Copy</button><code>{{ it.quick_example }}</code></pre></details>{% endif %}
+    <details{% if it.refs|length <= 2 %} open{% endif %}><summary>Sources ({{ it.refs|length }})</summary>
+    <ol class="refs">
+      {% for r in it.refs %}<li><a href="{{ r.url }}">{{ r.source }}</a>{% if r.published %} <span class="muted">· {{ r.published[:10] }}</span>{% endif %}</li>{% endfor %}
+    </ol></details>
+  </article>
+{% endfor %}
+</section>
+<p class="muted small hidden" id="s-empty">No stories match these filters.</p>
+
+{% if buzz %}
+<!-- ============================================================ STARTUP BUZZ -->
+<h2 id="buzz">Startup buzz</h2>
+<p class="small muted">Funding, acquisitions, launches and people moves in the AI startup world. Each entry is labelled
+  <span class="status-confirmed">✔ confirmed</span> (announced by the company), <span class="status-reported">● reported</span> (media reporting) or
+  <span class="status-rumor">? rumor</span> (unverified). Always check the source.</p>
+<div class="buzz">
+{% for b in buzz %}
+  <article class="card small">
+    <div><span class="status-{{ b.status }}">{{ {'confirmed': '✔ Confirmed', 'reported': '● Reported', 'rumor': '? Rumor'}[b.status] }}</span>
+      · <span class="chip">{{ b.kind }}</span>{% if b.company %}<strong>{{ b.company }}</strong>{% endif %}</div>
+    <p style="margin:8px 0">{{ b.blurb }}</p>
+    <a href="{{ b.url }}">{{ b.source }}</a>{% if b.published %} <span class="muted">· {{ b.published }}</span>{% endif %}
+  </article>
+{% endfor %}
+</div>
+{% endif %}
+
+<!-- ============================================================ GAMES -->
+<h2 id="games">Games: test what you learned</h2>
+<div class="grid2">
+  <section class="card game" id="quiz" aria-live="polite">
+    <div class="row" style="display:flex;justify-content:space-between;gap:8px"><strong>🧠 Weekly quiz</strong><span class="score" id="quiz-score"></span></div>
+    <p class="small muted" style="margin:4px 0 0">{{ 'Questions from this edition\'s stories.' if quiz and quiz[0].id else 'Questions from this edition\'s model and framework data.' }} Keys <kbd>1</kbd>–<kbd>4</kbd> answer, <kbd>n</kbd> next.</p>
+    <div id="quiz-body"></div>
+  </section>
+  <section class="card game" id="duel" aria-live="polite">
+    <div class="row" style="display:flex;justify-content:space-between;gap:8px"><strong>⚖️ Which is bigger?</strong><span class="score" id="duel-score"></span></div>
+    <p class="small muted" style="margin:4px 0 0">Built from real prices, context windows, stars and model sizes in this edition. Keep your streak going.</p>
+    <div id="duel-body"></div>
+  </section>
+</div>
+
+<h2 id="about">About this bulletin</h2>
+<div class="card small">
+  <p>Every story links only to pages fetched for this edition{% if verify_links %}, and each link was checked before publishing ({{ stats.broken_links }} broken link(s) removed){% endif %}. Summaries are limited to what the linked sources say. Any summary or "why it matters" line with figures not found in its source is replaced automatically. Stories covered in earlier editions are skipped, and new developments on them are marked as follow-ups. Trends must cite at least two fetched stories.</p>
+  {% if errors %}<p><strong>Sources unavailable this run:</strong></p><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+  {% if usage %}<p class="muted">Curation: {{ usage.model }} · {{ usage.input_tokens }} input / {{ usage.output_tokens }} output tokens.</p>{% endif %}
+</div>
+</main>
+
+<script type="application/json" id="models-data">{{ openrouter|tojson }}</script>
+<script type="application/json" id="fw-data">{{ frameworks_sorted|tojson }}</script>
+<script type="application/json" id="hf-data">{{ ((hf.slm if hf else []) + (hf.llm if hf else []) + (hf.vlm if hf else []))|tojson }}</script>
+<script type="application/json" id="quiz-data">{{ quiz|tojson }}</script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+                  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+
+  /* external links open in a new tab so readers keep their place in the bulletin */
+  $$('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; });
+
+  /* theme toggle (remembered per viewer) */
+  const root = document.documentElement, saved = store.get('bulletin-theme', null);
+  if (saved) root.dataset.theme = saved;
+  $('#theme').addEventListener('click', () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark'; store.set('bulletin-theme', root.dataset.theme);
+  });
+
+  /* tooltips for anything with data-tip (mouse + keyboard focus) */
+  const tip = $('#tip');
+  const show = (el, x, y) => { tip.textContent = el.dataset.tip; tip.style.opacity = 1;
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(x + 14, innerWidth - w - 8) + 'px'; tip.style.top = Math.max(8, y - h - 12) + 'px'; };
+  document.addEventListener('mousemove', e => { const el = e.target.closest('[data-tip]'); el ? show(el, e.clientX, e.clientY) : (tip.style.opacity = 0); });
+  document.addEventListener('focusin', e => { const el = e.target.closest('[data-tip]'); if (el) { const r = el.getBoundingClientRect(); show(el, r.left, r.top); } });
+  document.addEventListener('focusout', () => tip.style.opacity = 0);
+
+  /* sortable tables */
+  $$('table').forEach(t => $$('th[data-sort]', t).forEach((th, col) => {
+    th.tabIndex = 0;
+    const sort = () => {
+      const asc = th.getAttribute('aria-sort') !== 'ascending', num = th.dataset.sort === 'num', idx = [...th.parentNode.children].indexOf(th);
+      $$('th', t).forEach(h => h.removeAttribute('aria-sort')); th.setAttribute('aria-sort', asc ? 'ascending' : 'descending');
+      const body = t.tBodies[0], rows = [...body.rows];
+      const val = r => { const c = r.cells[idx]; if (!c) return ''; const v = c.dataset.v ?? c.textContent.trim(); return num ? parseFloat(v) || 0 : v.toLowerCase(); };
+      rows.sort((a, b) => (val(a) > val(b) ? 1 : val(a) < val(b) ? -1 : 0) * (asc ? 1 : -1)).forEach(r => body.appendChild(r));
+    };
+    th.addEventListener('click', sort); th.addEventListener('keydown', e => e.key === 'Enter' && sort());
+  }));
+
+  /* table filters (models, frameworks) */
+  $$('.toolbar[data-for]').forEach(bar => {
+    const table = document.getElementById(bar.dataset.for); if (!table) return;
+    const apply = () => {
+      let n = 0;
+      [...table.tBodies[0].rows].forEach(r => {
+        let ok = true;
+        $$('[data-filter]', bar).forEach(f => {
+          const k = f.dataset.filter;
+          if (k === 'text') ok = ok && r.textContent.toLowerCase().includes(f.value.toLowerCase());
+          else if (f.type === 'checkbox') ok = ok && (!f.checked || r.dataset[k] === '1');
+          else ok = ok && (!f.value || r.dataset[k] === f.value);
+        });
+        r.classList.toggle('hidden', !ok); n += ok;
+      });
+      const c = $('[data-count]', bar); if (c) c.textContent = `${n} shown`;
+    };
+    bar.addEventListener('input', apply); apply();
+  });
+
+  /* cost calculator */
+  const models = JSON.parse($('#models-data').textContent || '[]');
+  const chart = $('#calc-chart');
+  const fmt = v => v >= 1000 ? '$' + Math.round(v).toLocaleString() : '$' + v.toFixed(v < 10 ? 2 : 0);
+  const fmtTok = v => v >= 1000 ? (v / 1000).toLocaleString() + 'K' : v;
+  function calc() {
+    if (!chart) return;
+    const runs = Math.max(1, +$('#c-runs').value || 1), tin = +$('#c-in').value, tout = +$('#c-out').value, only = $('#c-filter').value;
+    $('#c-in-v').textContent = fmtTok(tin) + ' tokens'; $('#c-out-v').textContent = fmtTok(tout) + ' tokens';
+    const rows = models.filter(m => !only || m[only]).map(m => {
+      const inC = runs * 30 * tin * m.input_per_m / 1e6, outC = runs * 30 * tout * m.output_per_m / 1e6;
+      return { name: m.name, total: inC + outC, inC, outC, ctx: m.context, fits: !m.context || tin <= m.context };
+    }).sort((a, b) => a.total - b.total).slice(0, 20);
+    const top = Math.max(...rows.map(r => r.total), 1e-9);
+    chart.innerHTML = '';
+    rows.forEach(r => {
+      const lbl = document.createElement('div'); lbl.className = 'lbl'; lbl.textContent = r.name + (r.fits ? '' : ' ⚠');
+      const tr = document.createElement('div'); tr.className = 'track'; tr.tabIndex = 0;
+      tr.dataset.tip = `${r.name}\n${fmt(r.total)}/month = ${fmt(r.inC)} input + ${fmt(r.outC)} output` + (r.fits ? '' : `\n⚠ ${fmtTok(tin)} input exceeds its context window`);
+      const pct = Math.max(1.5, 78 * r.total / top);
+      tr.innerHTML = `<div class="bar" style="width:${pct}%"></div><span class="val" style="left:${pct}%">${fmt(r.total)}</span>`;
+      chart.append(lbl, tr);
+    });
+  }
+  ['#c-runs', '#c-in', '#c-out', '#c-filter'].forEach(s => $(s) && $(s).addEventListener('input', calc)); calc();
+
+  /* stories: filters, read tracking, keyboard navigation, copy */
+  const stories = $$('.story'), read = new Set(store.get('bulletin-read', []));
+  const cats = new Set();
+  const paint = s => { const r = read.has(s.dataset.id); s.classList.toggle('read', r);
+    const b = $('[data-read]', s); b.textContent = r ? '✓ Read' : 'Mark read'; b.setAttribute('aria-pressed', r); };
+  function filter() {
+    const q = $('#s-text').value.toLowerCase(), imp = $('#s-impact').value, act = $('#s-action').value,
+          code = $('#s-code').checked, unread = $('#s-unread').checked;
+    let n = 0;
+    stories.forEach(s => {
+      const ok = (!q || s.textContent.toLowerCase().includes(q)) &&
+        (!imp || (imp === 'high' ? s.dataset.impact === 'high' : s.dataset.impact !== 'low')) &&
+        (!act || s.dataset.action === act) && (!code || s.dataset.code === '1') &&
+        (!unread || !read.has(s.dataset.id)) && (!cats.size || cats.has(s.dataset.cat));
+      s.classList.toggle('hidden', !ok); n += ok;
+    });
+    $('#s-count').textContent = `${n} of ${stories.length} shown`; $('#s-empty').classList.toggle('hidden', n > 0);
+  }
+  $('#story-filters').addEventListener('input', filter);
+  $$('#s-cats [data-cat]').forEach(b => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on);
+    on ? cats.add(b.dataset.cat) : cats.delete(b.dataset.cat); filter();
+  }));
+  const toggleRead = s => { read.has(s.dataset.id) ? read.delete(s.dataset.id) : read.add(s.dataset.id);
+    store.set('bulletin-read', [...read]); paint(s); };
+  stories.forEach(s => { paint(s); $('[data-read]', s).addEventListener('click', () => { toggleRead(s); filter(); }); });
+  $$('pre .copy').forEach(b => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('code', b.parentNode).textContent); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Copy failed'; }
+    setTimeout(() => b.textContent = 'Copy', 1500);
+  }));
+  let cur = -1;
+  document.addEventListener('keydown', e => {
+    if (e.target.matches('input, select, textarea')) { if (e.key === 'Escape') e.target.blur(); return; }
+    if (e.key === '/') { e.preventDefault(); $('#s-text').focus(); return; }
+    const vis = stories.filter(s => !s.classList.contains('hidden'));
+    if (!vis.length) return;
+    if (e.key === 'j' || e.key === 'k') {
+      cur = Math.max(0, Math.min(vis.length - 1, cur + (e.key === 'j' ? 1 : -1)));
+      stories.forEach(s => s.classList.remove('kbd')); vis[cur].classList.add('kbd');
+      vis[cur].scrollIntoView({ block: 'center' });
+    } else if (e.key === 'x' && vis[cur]) toggleRead(vis[cur]);
+  });
+  filter();
+
+  /* ---------- game 1: weekly quiz ---------- */
+  const quiz = JSON.parse($('#quiz-data').textContent || '[]'), qb = $('#quiz-body');
+  let qi = 0, qscore = 0, answered = false;
+  const best = store.get('bulletin-quiz-best', 0);
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function qrender() {
+    $('#quiz-score').textContent = quiz.length ? `Score ${qscore}/${quiz.length}` + (best ? ` · best ${best}` : '') : '';
+    if (!quiz.length) { qb.innerHTML = '<p class="muted">No quiz this edition.</p>'; return; }
+    if (qi >= quiz.length) {
+      store.set('bulletin-quiz-best', Math.max(best, qscore));
+      const msg = qscore === quiz.length ? 'Perfect score! You are on top of this week.' : qscore >= quiz.length / 2 ? 'Solid. Skim the stories you missed.' : 'Worth a re-read of the top stories.';
+      qb.innerHTML = `<p class="q">${qscore} / ${quiz.length}: ${msg}</p><button class="btn" id="q-again" type="button">Play again</button>`;
+      $('#q-again').onclick = () => { qi = 0; qscore = 0; qrender(); }; return;
+    }
+    const q = quiz[qi]; answered = false;
+    qb.innerHTML = `<p class="small muted" style="margin:10px 0 0">Question ${qi + 1} of ${quiz.length}</p><p class="q">${esc(q.q)}</p>
+      <div class="opts">${q.options.map((o, i) => `<button type="button" class="opt" data-i="${i}">${i + 1}. ${esc(o)}</button>`).join('')}</div>
+      <div class="feedback" id="q-fb"></div>`;
+    $$('.opt', qb).forEach(b => b.onclick = () => qanswer(+b.dataset.i));
+  }
+  function qanswer(i) {
+    if (answered) return; answered = true;
+    const q = quiz[qi], ok = i === q.answer; if (ok) qscore++;
+    $$('.opt', qb).forEach((b, j) => { b.disabled = true; if (j === q.answer) b.classList.add('correct'); else if (j === i) b.classList.add('wrong'); });
+    const link = q.id ? `<a href="#n-${q.id}">Read the story</a>` : (q.url ? `<a href="${esc(q.url)}">Source</a>` : '');
+    $('#q-fb').innerHTML = `<strong>${ok ? '✔ Correct.' : '✘ Not quite.'}</strong> ${esc(q.explain)} ${link}
+      <div style="margin-top:8px"><button class="btn" type="button" id="q-next">${qi + 1 < quiz.length ? 'Next question →' : 'See score'}</button></div>`;
+    $('#q-next').onclick = () => { qi++; qrender(); }; $('#quiz-score').textContent = `Score ${qscore}/${quiz.length}`;
+  }
+  qrender();
+
+  /* ---------- game 2: which is bigger? ---------- */
+  const fws = JSON.parse($('#fw-data').textContent || '[]').filter(f => f.stars != null);
+  const hfm = JSON.parse($('#hf-data').textContent || '[]').filter(m => m.params_b);
+  const nf = n => n.toLocaleString();
+  const decks = [
+    { q: 'Which has the bigger context window?', items: models.filter(m => m.context).map(m => ({ name: m.name, v: m.context, show: nf(m.context) + ' tokens' })) },
+    { q: 'Which costs more per 1M output tokens?', items: models.map(m => ({ name: m.name, v: m.output_per_m, show: '$' + m.output_per_m + ' / 1M out' })) },
+    { q: 'Which costs more per 1M input tokens?', items: models.map(m => ({ name: m.name, v: m.input_per_m, show: '$' + m.input_per_m + ' / 1M in' })) },
+    { q: 'Which project has more GitHub stars?', items: fws.map(f => ({ name: f.name, v: f.stars, show: nf(f.stars) + ' stars' })) },
+    { q: 'Which open model has more parameters?', items: hfm.map(m => ({ name: m.id.split('/').pop(), v: m.params_b, show: m.params_b + 'B params' })) },
+  ].filter(d => d.items.length >= 2);
+  const db = $('#duel-body'); let streak = 0, dbest = store.get('bulletin-duel-best', 0), pair = null;
+  function dscore() { $('#duel-score').textContent = `Streak ${streak} · best ${dbest}`; }
+  function dnew() {
+    if (!decks.length) { db.innerHTML = '<p class="muted">Not enough data this edition.</p>'; return; }
+    const d = decks[Math.floor(Math.random() * decks.length)];
+    let a, b, guard = 0;
+    do { a = d.items[Math.floor(Math.random() * d.items.length)]; b = d.items[Math.floor(Math.random() * d.items.length)]; }
+    // fair rounds only: the two values must differ by at least 15%
+    const close = (x, y) => Math.max(x.v, y.v) / Math.max(1e-9, Math.min(x.v, y.v)) < 1.15;
+    while ((a === b || close(a, b)) && ++guard < 80);
+    if (a === b || close(a, b)) return guard < 80 ? dnew() : (db.innerHTML = '<p class="muted">Not enough data this edition.</p>');
+    pair = { d, a, b };
+    db.innerHTML = `<p class="q">${esc(d.q)}</p><div class="vs">
+      <button type="button" class="opt pick" data-s="a"><span class="name">${esc(a.name)}</span><span class="val"></span></button>
+      <span class="or">or</span>
+      <button type="button" class="opt pick" data-s="b"><span class="name">${esc(b.name)}</span><span class="val"></span></button></div>
+      <div class="feedback" id="d-fb"></div>`;
+    $$('.pick', db).forEach(btn => btn.onclick = () => dpick(btn.dataset.s));
+    dscore();
+  }
+  function dpick(side) {
+    const { a, b } = pair, win = a.v > b.v ? 'a' : 'b', ok = side === win;
+    $$('.pick', db).forEach(btn => { btn.disabled = true; const it = btn.dataset.s === 'a' ? a : b;
+      $('.val', btn).textContent = it.show; btn.classList.add(btn.dataset.s === win ? 'correct' : (btn.dataset.s === side ? 'wrong' : 'x')); });
+    streak = ok ? streak + 1 : 0; if (streak > dbest) { dbest = streak; store.set('bulletin-duel-best', dbest); }
+    const ratio = Math.max(a.v, b.v) / Math.max(1e-9, Math.min(a.v, b.v));
+    $('#d-fb').innerHTML = `<strong>${ok ? '✔ Right!' : '✘ Nope.'}</strong> ${ratio >= 1.05 ? `About ${ratio >= 10 ? Math.round(ratio) : ratio.toFixed(1)}× ${win === 'a' ? esc(a.name) : esc(b.name)} wins.` : 'Very close call.'}
+      <div style="margin-top:8px"><button class="btn" type="button" id="d-next">Next round →</button></div>`;
+    $('#d-next').onclick = dnew; dscore();
+  }
+  dnew();
+
+  document.addEventListener('keydown', e => {
+    if (e.target.matches('input, select, textarea')) return;
+    const r = $('#quiz').getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) return;
+    if (/^[1-4]$/.test(e.key)) { const b = $$('.opt', qb)[+e.key - 1]; if (b && !b.disabled) b.click(); }
+    if (e.key === 'n') { const n = $('#q-next') || $('#d-next'); if (n) n.click(); }
+  });
+})();
+</script>
+</body>
+</html>

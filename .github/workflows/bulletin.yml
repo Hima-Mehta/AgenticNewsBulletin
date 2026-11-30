@@ -1,0 +1,118 @@
+name: Agentic Dev Bulletin
+
+# How often it publishes and how many stories it has are configurable without editing code:
+#   • Default: repository Variables BULLETIN_FREQUENCY (daily|weekly) and BULLETIN_TOP_K (1-50)
+#     (Settings → Secrets and variables → Actions → Variables). Falls back to config.yaml.
+#   • One-off: Actions → "Agentic Dev Bulletin" → Run workflow, and pick frequency / top_k / force.
+# The schedule fires daily; the app itself skips the run until the configured period has passed.
+
+on:
+  schedule:
+    - cron: "17 6 * * *"          # 06:17 UTC daily (off the hour: GitHub's top-of-hour queue is busiest)
+  workflow_dispatch:
+    inputs:
+      frequency:
+        description: "Frequency for this run (blank = repository variable / config.yaml)"
+        type: choice
+        options: ["", daily, weekly]
+        default: ""
+      top_k:
+        description: "Number of stories, 1-50 (blank = repository variable / config.yaml)"
+        type: string
+        default: ""
+      force:
+        description: "Build even if the period hasn't passed yet"
+        type: boolean
+        default: false
+
+# Least privilege by default; each job asks only for what it needs.
+permissions:
+  contents: read
+
+# Never run two editions at once (they would fight over state/state.json).
+concurrency:
+  group: bulletin
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write            # commit output/ and state/ so the next run stays in sync
+    outputs:
+      built: ${{ steps.commit.outputs.built }}
+    steps:
+      # Actions pinned to full commit SHAs (a moved tag can't swap in different code). Dependabot keeps them current.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Build bulletin
+        env:
+          # User-controlled values go through env vars, never pasted into the script (prevents script injection).
+          IN_FREQUENCY: ${{ inputs.frequency || vars.BULLETIN_FREQUENCY }}
+          IN_TOP_K: ${{ inputs.top_k || vars.BULLETIN_TOP_K }}
+          IN_FORCE: ${{ inputs.force }}
+          # Secrets are exposed to this one step only.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_WORKSPACE_ID: ${{ secrets.ANTHROPIC_WORKSPACE_ID }}
+          ARTIFICIAL_ANALYSIS_API_KEY: ${{ secrets.ARTIFICIAL_ANALYSIS_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          args=()
+          case "$IN_FREQUENCY" in
+            "") ;;
+            daily|weekly) args+=(--frequency "$IN_FREQUENCY") ;;
+            *) echo "::error::frequency must be daily or weekly, got '$IN_FREQUENCY'"; exit 1 ;;
+          esac
+          if [ -n "$IN_TOP_K" ]; then
+            if [[ "$IN_TOP_K" =~ ^[0-9]{1,2}$ ]] && [ "$IN_TOP_K" -ge 1 ] && [ "$IN_TOP_K" -le 50 ]; then
+              args+=(--top-k "$IN_TOP_K")
+            else
+              echo "::error::top_k must be a whole number from 1 to 50, got '$IN_TOP_K'"; exit 1
+            fi
+          fi
+          [ "$IN_FORCE" = "true" ] && args+=(--force)
+          python -m bulletin run "${args[@]}"
+
+      - name: Commit new edition
+        id: commit
+        run: |
+          set -euo pipefail
+          git config user.name "bulletin-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output state
+          if git diff --cached --quiet; then
+            echo "Nothing new (not due yet)."; echo "built=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Bulletin $(date -u +%F)"
+            git push
+            echo "built=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  # Publishes output/ to GitHub Pages (enable once: Settings → Pages → Source: GitHub Actions).
+  deploy:
+    needs: build
+    if: needs.build.outputs.built == 'true' && vars.PUBLISH_PAGES == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }}      # includes the edition just committed by the build job
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: output
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

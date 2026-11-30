@@ -1,0 +1,113 @@
+# Agentic Dev Bulletin — configuration
+# Every knob here can also be overridden from the CLI, e.g.:
+#   python -m bulletin run --frequency daily --top-k 15
+
+bulletin:
+  title: "Agentic Dev Bulletin"
+  frequency: weekly          # daily | weekly
+  top_k: 25                  # number of news items (1..50)
+  output_dir: output
+  state_file: state/state.json
+  verify_links: true         # HTTP-check every reference before publishing; broken links are dropped
+  overlap_hours: 6           # look back a little before the last run so late-indexed items aren't missed
+
+llm:
+  enabled: auto              # auto = use Claude when credentials exist, else heuristic mode
+  model: claude-opus-5-5
+  effort: medium             # low | medium | high | xhigh | max
+  max_candidates: 150        # how many pre-ranked candidates Claude reads before picking top_k
+  quick_examples: true       # let Claude add short code snippets where they help (SDK releases etc.)
+  startup_buzz: 8            # max items in the "Startup buzz" section (0 = off)
+  quiz_questions: 6          # questions in the weekly quiz game (0 = off)
+
+models_comparison:
+  openrouter:
+    enabled: true
+    # Providers (OpenRouter slug prefixes) shown in the LLM comparison table
+    providers: [anthropic, openai, google, x-ai, meta-llama, mistralai, deepseek, qwen, moonshotai, z-ai, amazon, microsoft, nvidia, cohere]
+    per_provider: 2          # newest N models per provider
+    max_age_days: 365        # ignore models older than this
+  huggingface:
+    enabled: true
+    slm_max_params_b: 10     # <= this many billion params counts as an SLM
+    trending_limit: 40
+    show_top: 8
+  artificial_analysis:
+    enabled: true            # needs ARTIFICIAL_ANALYSIS_API_KEY (free key) — adds intelligence index / speed
+    show_top: 15
+
+# Agentic frameworks + inference stacks to compare (GitHub owner/repo).
+# release_news: include their GitHub releases as news candidates.
+frameworks:
+  - {name: LangGraph,                repo: langchain-ai/langgraph,              kind: framework}
+  - {name: CrewAI,                   repo: crewAIInc/crewAI,                    kind: framework}
+  - {name: OpenAI Agents SDK,        repo: openai/openai-agents-python,         kind: framework}
+  - {name: Claude Agent SDK,         repo: anthropics/claude-agent-sdk-python,  kind: framework}
+  - {name: Google ADK,               repo: google/adk-python,                   kind: framework}
+  - {name: Microsoft Agent Framework, repo: microsoft/agent-framework,          kind: framework}
+  - {name: AutoGen,                  repo: microsoft/autogen,                   kind: framework}
+  - {name: LlamaIndex,               repo: run-llama/llama_index,               kind: framework}
+  - {name: Pydantic AI,              repo: pydantic/pydantic-ai,                kind: framework}
+  - {name: smolagents,               repo: huggingface/smolagents,              kind: framework}
+  - {name: Mastra,                   repo: mastra-ai/mastra,                    kind: framework}
+  - {name: Agno,                     repo: agno-agi/agno,                       kind: framework}
+  - {name: DSPy,                     repo: stanfordnlp/dspy,                    kind: framework}
+  - {name: MCP Python SDK,           repo: modelcontextprotocol/python-sdk,     kind: protocol}
+  - {name: vLLM,                     repo: vllm-project/vllm,                   kind: inference}
+  - {name: SGLang,                   repo: sgl-project/sglang,                  kind: inference}
+  - {name: Ollama,                   repo: ollama/ollama,                       kind: inference}
+  - {name: llama.cpp,                repo: ggml-org/llama.cpp,                  kind: inference, release_news: false}
+
+sources:
+  feeds:
+    # weight: how much to trust/prioritise the source (0.5..2). category is a hint; Claude may re-categorise.
+    - {name: OpenAI News,          url: "https://openai.com/news/rss.xml",                         weight: 1.6, category: models}
+    - {name: Google DeepMind,      url: "https://deepmind.google/blog/rss.xml",                    weight: 1.5, category: models}
+    - {name: Google AI Blog,       url: "https://blog.google/technology/ai/rss/",                  weight: 1.2, category: models}
+    - {name: Hugging Face Blog,    url: "https://huggingface.co/blog/feed.xml",                    weight: 1.4, category: open-models}
+    - {name: LangChain Blog,       url: "https://blog.langchain.com/rss/",                         weight: 1.3, category: frameworks}
+    - {name: NVIDIA Developer,     url: "https://developer.nvidia.com/blog/feed",                  weight: 1.0, category: infra}
+    - {name: AWS Machine Learning, url: "https://aws.amazon.com/blogs/machine-learning/feed/",     weight: 0.9, category: platforms}
+    - {name: Simon Willison,       url: "https://simonwillison.net/atom/everything/",              weight: 1.4, category: practice}
+    - {name: The Decoder,          url: "https://the-decoder.com/feed/",                           weight: 1.1, category: industry}
+    - {name: MarkTechPost,         url: "https://www.marktechpost.com/feed/",                      weight: 0.8, category: research}
+    - {name: arXiv cs.MA (multi-agent), url: "https://rss.arxiv.org/rss/cs.MA",                     weight: 0.6, category: research, max_items: 40}
+    # Startup world: funding, acquisitions, launches, people moves (feeds the "Startup buzz" section)
+    - {name: TechCrunch AI,        url: "https://techcrunch.com/category/artificial-intelligence/feed/", weight: 1.1, category: startups}
+    - {name: TechCrunch Startups,  url: "https://techcrunch.com/category/startups/feed/",       weight: 0.9, category: startups}
+    - {name: Crunchbase News,      url: "https://news.crunchbase.com/feed/",                   weight: 0.9, category: startups, max_items: 30}
+    - {name: Sifted,               url: "https://sifted.eu/feed",                               weight: 0.8, category: startups}
+    - {name: "Google News: AI startup funding", url: "https://news.google.com/rss/search?q=AI+startup+raises+when:7d&hl=en-US&gl=US&ceid=US:en", weight: 0.8, category: startups, max_items: 15}
+    - {name: "Google News: AI acquisitions",    url: "https://news.google.com/rss/search?q=AI+startup+acquires+OR+acquisition+when:7d&hl=en-US&gl=US&ceid=US:en", weight: 0.8, category: startups, max_items: 15}
+    # Google News search feeds cover labs without RSS (e.g. Anthropic). Links go via news.google.com redirects.
+    - {name: "Google News: Anthropic",  url: "https://news.google.com/rss/search?q=Anthropic+Claude+when:7d&hl=en-US&gl=US&ceid=US:en", weight: 1.0, category: models, max_items: 15}
+    - {name: "Google News: AI agents",  url: "https://news.google.com/rss/search?q=%22AI+agents%22+framework+when:7d&hl=en-US&gl=US&ceid=US:en", weight: 0.8, category: industry, max_items: 15}
+  hackernews:
+    enabled: true
+    queries: ["Launch HN", "Show HN AI", LLM, agent, agentic, Claude, GPT, Gemini, Llama, Qwen, DeepSeek, MCP, vLLM, "open weights"]
+    min_points: 40
+
+# Terms that make an item more relevant to developers building with agents.
+relevance_keywords:
+  strong: [agent, agentic, multi-agent, tool use, function calling, mcp, model context protocol, sdk, framework, langgraph, crewai, autogen, rag, eval, evals, evaluation, benchmark*, open-weight, open weights, release, api]
+  models: [gpt, claude, gemini, llama, qwen, deepseek, mistral, phi, gemma, grok, kimi, glm, slm, small language model, vision language, vlm, multimodal, reasoning model]
+  infra: [vllm, sglang, ollama, llama.cpp, inference, quantization, gguf, fine-tun*, lora, context window, latency, throughput]
+
+# Topic heat map: share of this period's stories mentioning each topic vs. the previous edition.
+# Keywords match whole words; a trailing * matches word stems (orchestrat* → orchestration).
+trend_topics:
+  MCP & tool protocols: [mcp, model context protocol, a2a, tool calling, function calling, acp]
+  Multi-agent systems: [multi-agent, multiagent, swarm, orchestrat*, subagent]
+  Coding agents: [coding agent, claude code, codex, copilot, cursor, pull request, code review]
+  Computer & browser use: [computer use, computer-use, browser agent, browser use, gui agent]
+  Agent security: [prompt injection, jailbreak, security, exploit*, vulnerab*, 0-day, malware, sandbox]
+  Small & on-device models: [small language model, slm, on-device, edge, nano, mini, 1b, 3b, 7b, 8b]
+  Open-weight models: [open-weight, open weights, open-source model, open source model, hugging face, gguf, mit license, apache 2.0]
+  Reasoning models: [reasoning, thinking, chain-of-thought, test-time compute]
+  Vision & multimodal: [vision, multimodal, vlm, image, video, ocr, document]
+  RL & post-training: [reinforcement learning, rl, post-train*, fine-tun*, lora, distill*]
+  Evals & benchmarks: [eval, evals, evaluation, benchmark*, leaderboard, swe-bench, arena]
+  Memory & context: [memory, context window, long context, rag, retrieval, knowledge]
+  Inference & serving: [inference, serving, vllm, sglang, ollama, llama.cpp, latency, throughput, quantiz*]
+  Pricing & usage limits: [pricing, price, quota, rate limit, usage limit, cost]
+  Policy & regulation: [regulat*, law, policy, safety, government, compliance]

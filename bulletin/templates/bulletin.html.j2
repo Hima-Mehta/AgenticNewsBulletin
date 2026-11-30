@@ -610,13 +610,14 @@ Latest: {{ b.row.latest_release or '—' }} ({{ b.row.latest_release_at|ago }})"
   function dscore() { $('#duel-score').textContent = `Streak ${streak} · best ${dbest}`; }
   function dnew() {
     if (!decks.length) { db.innerHTML = '<p class="muted">Not enough data this edition.</p>'; return; }
-    const d = decks[Math.floor(Math.random() * decks.length)];
-    let a, b, guard = 0;
-    do { a = d.items[Math.floor(Math.random() * d.items.length)]; b = d.items[Math.floor(Math.random() * d.items.length)]; }
-    // fair rounds only: the two values must differ by at least 15%
-    const close = (x, y) => Math.max(x.v, y.v) / Math.max(1e-9, Math.min(x.v, y.v)) < 1.15;
-    while ((a === b || close(a, b)) && ++guard < 80);
-    if (a === b || close(a, b)) return guard < 80 ? dnew() : (db.innerHTML = '<p class="muted">Not enough data this edition.</p>');
+    // fair rounds only: the two values must differ by at least 15%. Try random decks and pairs until one fits.
+    const pickOne = arr => arr[Math.floor(Math.random() * arr.length)];
+    const fair = (x, y) => x !== y && Math.max(x.v, y.v) / Math.max(1e-9, Math.min(x.v, y.v)) >= 1.15;
+    let d, a, b, found = false;
+    for (let tries = 0; tries < 300 && !found; tries++) {
+      d = pickOne(decks); a = pickOne(d.items); b = pickOne(d.items); found = fair(a, b);
+    }
+    if (!found) { db.innerHTML = '<p class="muted">Not enough data this edition.</p>'; return; }
     pair = { d, a, b };
     db.innerHTML = `<p class="q">${esc(d.q)}</p><div class="vs">
       <button type="button" class="opt pick" data-s="a"><span class="name">${esc(a.name)}</span><span class="val"></span></button>

@@ -50,6 +50,8 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Run tests (incl. page JavaScript syntax check) before spending on a build
+        run: python -m pytest -q tests
 
       - name: Build bulletin
         env:

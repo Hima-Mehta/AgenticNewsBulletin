@@ -126,3 +126,35 @@ def test_page_escapes_hostile_text():
         assert "<script>alert" not in body and "<img src=x" not in body
         assert "<script>x</script>" not in html                       # JSON for the quiz is escaped too
         assert (Path(d) / "index.html").exists()
+
+
+def _render_minimal(tmp: Path) -> str:
+    from bulletin.curate import fill_defaults
+    from bulletin.render import render
+    it = mk("Story", "https://ok.dev/x", text="text")
+    fill_defaults([it])
+    ctx = dict(title="T", frequency="weekly", date="2026-12-01", window_start="a", window_end="b", previous_run=None,
+               items=[it], rank_of={it.id: 1}, trends_list=[], heat={}, frameworks=[], openrouter=[], hf=None, aa=None,
+               errors=[], fetched_at="2026-12-01T00:00", mode="test", verify_links=False,
+               stats={"raw": 1, "candidates": 1, "already_published": 0, "broken_links": 0},
+               tldr=[], landscape_notes=[], buzz=[], quiz=[], usage=None)
+    return render(ctx, tmp, "2026-12-01-weekly")["html"].read_text()
+
+
+def test_page_javascript_is_valid(tmp_path: Path):
+    """A single JS syntax error silently kills every interactive feature (games, filters, calculator)."""
+    import re
+    import shutil
+    import subprocess
+    import pytest
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node not installed (it is on GitHub's runners, where this always runs)")
+    html = _render_minimal(tmp_path)
+    scripts = [s for s in re.findall(r"<script>(.*?)</script>", html, re.S) if s.strip()]
+    assert scripts, "no inline script found"
+    for i, js in enumerate(scripts):
+        f = tmp_path / f"s{i}.js"
+        f.write_text(js)
+        r = subprocess.run([node, "--check", str(f)], capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr

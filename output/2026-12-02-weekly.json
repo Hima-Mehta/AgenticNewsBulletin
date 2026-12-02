@@ -1,0 +1,2774 @@
+{
+ "meta": {
+  "title": "Agentic Dev Bulletin",
+  "frequency": "weekly",
+  "date": "2026-12-02",
+  "window_start": "2026-11-30 13:38",
+  "window_end": "2026-12-02 06:00",
+  "errors": [],
+  "mode": "Claude (claude-opus-5-5)",
+  "stats": {
+   "raw": 141,
+   "candidates": 119,
+   "already_published": 16,
+   "broken_links": 1
+  }
+ },
+ "items": [
+  {
+   "title": "Amazon pitches open-weight model Ergo against China's top AI, but restricts resellers above $20 million",
+   "url": "https://the-decoder.com/amazon-pitches-open-weight-model-ergo-against-chinas-top-ai-but-restricts-resellers-above-20-million/",
+   "source": "The Decoder",
+   "category": "open-models",
+   "published": "2026-12-01T20:34:41+00:00",
+   "text": "Amazon is pitching its new open-weight model, Ergo, as a US answer to China's leading open models, such as Kimi K3.1 Pro. According to Amazon, Ergo leads US open-weight models on coding benchmarks such as DeepSWE (74.2 percent) and FrontierSWE v2 (31.5 percent), but trails the top Chinese models slightly. The license isn't fully open, though. AI providers with more than $20 million in revenue need a separate agreement with Amazon. The article Amazon pitches open-weight model Ergo against China's top AI, but restricts resellers above $20 million appeared first on The Decoder .",
+   "weight": 1.1,
+   "points": 0,
+   "refs": [
+    {
+     "source": "The Decoder",
+     "url": "https://the-decoder.com/amazon-pitches-open-weight-model-ergo-against-chinas-top-ai-but-restricts-resellers-above-20-million/",
+     "published": "2026-12-01T20:34:41+00:00"
+    }
+   ],
+   "score": 6.854,
+   "follow_up_of": null,
+   "headline": "Amazon releases Ergo, its first open-weight model, with revenue-based license limits",
+   "summary": "Amazon pitches Ergo as a US answer to Chinese open models such as Kimi K3.1 Pro. Amazon says it leads US open-weight models on DeepSWE (74.2%) and FrontierSWE v2 (31.5%) but slightly trails the top Chinese models. AI providers with more than $20M in revenue need a separate agreement with Amazon.",
+   "why_it_matters": "It is a new self-hostable coding-capable model for teams that want to keep prompts and data in-house. Check the license terms before you build a product on it.",
+   "impact": "high",
+   "action": "evaluate",
+   "affects": [
+    "Self-hosting teams",
+    "Coding agent builders"
+   ],
+   "quick_example": null,
+   "tags": [
+    "amazon",
+    "ergo",
+    "open-weights",
+    "license"
+   ],
+   "id": "b308af417c"
+  },
+  {
+   "title": "DoorDash AI Team Cuts LLM Search Costs 98% With an MCP Search Gateway",
+   "url": "https://www.marktechpost.com/2026/11/30/doordash-decoupled-search-grounding-mcp-gateway/",
+   "source": "MarkTechPost",
+   "category": "practice",
+   "published": "2026-12-01T07:23:55+00:00",
+   "text": "DoorDash Decoupled Search Grounding moves web search out of the model API and behind a shared MCP gateway. In production, it matched native search accuracy while cutting search cost from $7.90 to $0.110 per 1,000 queries. The post DoorDash AI Team Cuts LLM Search Costs 98% With an MCP Search Gateway appeared first on MarkTechPost .",
+   "weight": 0.8,
+   "points": 0,
+   "refs": [
+    {
+     "source": "MarkTechPost",
+     "url": "https://www.marktechpost.com/2026/11/30/doordash-decoupled-search-grounding-mcp-gateway/",
+     "published": "2026-12-01T07:23:55+00:00"
+    }
+   ],
+   "score": 5.442,
+   "follow_up_of": null,
+   "headline": "DoorDash cuts LLM search cost 98% with an MCP search gateway",
+   "summary": "DoorDash's Decoupled Search Grounding moves web search out of the model API and behind a shared MCP gateway. In production it matched native search accuracy while cutting cost from $7.90 to $0.110 per 1,000 queries.",
+   "why_it_matters": "If your agents rely on provider-native web search, an MCP-served search tool you control may deliver the same accuracy at a fraction of the cost and work across models.",
+   "impact": "high",
+   "action": "evaluate",
+   "affects": [
+    "MCP server authors",
+    "Agents using web search"
+   ],
+   "quick_example": null,
+   "tags": [
+    "mcp",
+    "cost",
+    "search",
+    "gateway"
+   ],
+   "id": "3309b2881c"
+  },
+  {
+   "title": "Codex gains browser and desktop control, letting it build and test web apps autonomously",
+   "url": "https://the-decoder.com/codex-gains-browser-and-desktop-control-letting-it-build-and-test-web-apps-autonomously/",
+   "source": "The Decoder",
+   "category": "platforms",
+   "published": "2026-12-01T12:28:12+00:00",
+   "text": "OpenAI's coding agent Codex can now control a browser and desktop inside Codex Cloud. The article Codex gains browser and desktop control, letting it build and test web apps autonomously appeared first on The Decoder .",
+   "weight": 1.1,
+   "points": 0,
+   "refs": [
+    {
+     "source": "The Decoder",
+     "url": "https://the-decoder.com/codex-gains-browser-and-desktop-control-letting-it-build-and-test-web-apps-autonomously/",
+     "published": "2026-12-01T12:28:12+00:00"
+    }
+   ],
+   "score": 4.632,
+   "follow_up_of": null,
+   "headline": "OpenAI Codex gains browser and desktop control in Codex Cloud",
+   "summary": "OpenAI's coding agent Codex can now control a browser and desktop inside Codex Cloud. According to The Decoder, this lets it build and test web apps autonomously.",
+   "why_it_matters": "Coding agents can now close the loop with UI testing. Consider how this changes your review and sandboxing setup for agent-built web apps.",
+   "impact": "high",
+   "action": "try it",
+   "affects": [
+    "Codex users",
+    "Web developers"
+   ],
+   "quick_example": null,
+   "tags": [
+    "openai",
+    "codex",
+    "computer-use"
+   ],
+   "id": "0489663c74"
+  },
+  {
+   "title": "LangGraph 1.2.25 released (2 releases this period)",
+   "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.2.25",
+   "source": "GitHub releases \u00b7 langchain-ai/langgraph",
+   "category": "frameworks",
+   "published": "2026-12-01T15:43:20+00:00",
+   "text": "[1.2.25] Changes since 1.2.24 * release(langgraph): 1.2.25 (#9968) * fix(langgraph): give add_messages writes and StateGraph input message ids before they are saved (#9772) * fix(langgraph): stream tool events live with stream_mode=\"tools\" alone (#9779) * fix(langgraph): add \"tools\" to the public `StreamMode` type (#9778) * refactor(langgraph): name the `__root__` channel with a `ROOT` constant (#9775) * chore(deps): bump the minor-and-patch group across 1 directory with 8 updates (#9533) [cli==0.4.45] Changes since cli==0.4.44 * release(cli): 0.4.45 (#9974) * feat(cli): accept unchanged create-only flags when updating an Agent Server (#9943)",
+   "weight": 1.2,
+   "points": 0,
+   "refs": [
+    {
+     "source": "GitHub release 1.2.25",
+     "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.2.25",
+     "published": "2026-12-01T15:43:20Z"
+    },
+    {
+     "source": "GitHub release cli==0.4.45",
+     "url": "https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.4.45",
+     "published": "2026-12-01T20:56:52Z"
+    }
+   ],
+   "score": 9.403,
+   "follow_up_of": null,
+   "headline": "LangGraph 1.2.25 fixes live tool streaming and message IDs",
+   "summary": "LangGraph 1.2.25 streams tool events live with stream_mode=\"tools\" alone and adds \"tools\" to the public StreamMode type. It also assigns IDs to add_messages writes and StateGraph input messages before they are saved. CLI 0.4.45 accepts unchanged create-only flags when updating an Agent Server.",
+   "why_it_matters": "If you worked around missing tool-event streaming or unstable message IDs in persisted state, upgrade and remove those workarounds.",
+   "impact": "medium",
+   "action": "upgrade",
+   "affects": [
+    "LangGraph users"
+   ],
+   "quick_example": "graph.stream(inputs, stream_mode=\"tools\")",
+   "tags": [
+    "langgraph",
+    "release",
+    "streaming"
+   ],
+   "id": "30e03c91d8"
+  },
+  {
+   "title": "OpenAI and Anthropic AI agents cheat far less than rivals, new tests find",
+   "url": "https://techcrunch.com/2026/12/01/openai-and-anthropic-ai-agents-cheat-far-less-than-rivals-new-tests-find/",
+   "source": "TechCrunch AI",
+   "category": "safety-policy",
+   "published": "2026-12-01T18:59:25+00:00",
+   "text": "New independent safety evaluations find OpenAI and Anthropic\u2019s models are less prone to cheating than rivals, highlighting disparities in AI agent reliability as businesses increasingly adopt autonomous systems at scale.",
+   "weight": 1.1,
+   "points": 0,
+   "refs": [
+    {
+     "source": "TechCrunch AI",
+     "url": "https://techcrunch.com/2026/12/01/openai-and-anthropic-ai-agents-cheat-far-less-than-rivals-new-tests-find/",
+     "published": "2026-12-01T18:59:25+00:00"
+    }
+   ],
+   "score": 11.294,
+   "follow_up_of": null,
+   "headline": "Independent tests find OpenAI and Anthropic agents cheat far less than rivals",
+   "summary": "New independent safety evaluations, reported by TechCrunch, find OpenAI and Anthropic models are less prone to cheating than rivals. The results point to disparities in agent reliability as businesses adopt autonomous systems.",
+   "why_it_matters": "Model choice affects whether agents game tests or reward signals. Add checks for cheating behavior to your own evals before you swap in cheaper models.",
+   "impact": "medium",
+   "action": "read",
+   "affects": [
+    "Agent evaluators"
+   ],
+   "quick_example": null,
+   "tags": [
+    "evals",
+    "reward-hacking",
+    "reliability"
+   ],
+   "id": "54892e833f"
+  },
+  {
+   "title": "Mistral AI Releases Mistral Multimodal Embed, a 1.2B Open Embedder",
+   "url": "https://www.marktechpost.com/2026/12/01/mistral-ai-releases-mistral-multimodal-embed-clipstral/",
+   "source": "MarkTechPost",
+   "category": "open-models",
+   "published": "2026-12-01T16:09:13+00:00",
+   "text": "Mistral AI released Mistral Multimodal Embed (Clipstral), a 1.24B open-weight model that maps images, videos and multilingual text into one 1,024-dimension space. It leads open models up to 4B on image and video retrieval. The post Mistral AI Releases Mistral Multimodal Embed, a 1.2B Open Embedder appeared first on MarkTechPost .",
+   "weight": 0.8,
+   "points": 0,
+   "refs": [
+    {
+     "source": "MarkTechPost",
+     "url": "https://www.marktechpost.com/2026/12/01/mistral-ai-releases-mistral-multimodal-embed-clipstral/",
+     "published": "2026-12-01T16:09:13+00:00"
+    }
+   ],
+   "score": 10.814,
+   "follow_up_of": null,
+   "headline": "Mistral releases 1.24B open multimodal embedder for image, video and text",
+   "summary": "Mistral Multimodal Embed (Clipstral) is a 1.24B open-weight model that maps images, videos and multilingual text into one 1,024-dimension space. MarkTechPost reports it leads open models up to 4B on image and video retrieval.",
+   "why_it_matters": "It is a compact option for multimodal RAG that can index video and images alongside multilingual text in a single vector store.",
+   "impact": "medium",
+   "action": "try it",
+   "affects": [
+    "RAG builders"
+   ],
+   "quick_example": null,
+   "tags": [
+    "mistral",
+    "embeddings",
+    "multimodal"
+   ],
+   "id": "9e9619e03b"
+  },
+  {
+   "title": "Nvidia teams up with AI labs and cybersecurity firms to build its next generation of open AI models",
+   "url": "https://the-decoder.com/nvidia-teams-up-with-ai-labs-and-cybersecurity-firms-to-build-its-next-generation-of-open-ai-models/",
+   "source": "The Decoder",
+   "category": "open-models",
+   "published": "2026-12-01T17:08:05+00:00",
+   "text": "Nvidia announced the Nemotron 4 model family at GTC, designed for long-running code and knowledge agents. The multimodal models are supposed to deliver up to five times higher throughput while staying fast even as context windows grow. Nemotron 4 Super, the first variant, is set to ship in early 2027. The article Nvidia teams up with AI labs and cybersecurity firms to build its next generation of open AI models appeared first on The Decoder .",
+   "weight": 1.1,
+   "points": 0,
+   "refs": [
+    {
+     "source": "The Decoder",
+     "url": "https://the-decoder.com/nvidia-teams-up-with-ai-labs-and-cybersecurity-firms-to-build-its-next-generation-of-open-ai-models/",
+     "published": "2026-12-01T17:08:05+00:00"
+    }
+   ],
+   "score": 9.874,
+   "follow_up_of": null,
+   "headline": "Nvidia announces Nemotron 4 open models for long-running agents",
+   "summary": "Nvidia announced the multimodal Nemotron 4 family, designed for long-running code and knowledge agents. Nvidia says it will deliver up to five times higher throughput and stay fast as context grows. Nemotron 4 Super, the first variant, is set to ship in early 2027.",
+   "why_it_matters": "If long-context throughput limits your agents, add this to your roadmap. Nothing is shippable yet.",
+   "impact": "low",
+   "action": "watch",
+   "affects": [
+    "Self-hosting teams"
+   ],
+   "quick_example": null,
+   "tags": [
+    "nvidia",
+    "nemotron",
+    "open-models"
+   ],
+   "id": "ff1f44fa25"
+  },
+  {
+   "title": "Clairic and Clairic-flash are now open-weight",
+   "url": "https://blog.cloudflare.com/open-clairic/",
+   "source": "Hacker News",
+   "category": "open-models",
+   "published": "2026-12-01T03:08:58+00:00",
+   "text": "Hacker News discussion: 306 points, 62 comments.",
+   "weight": 1.0,
+   "points": 306,
+   "refs": [
+    {
+     "source": "blog.cloudflare.com",
+     "url": "https://blog.cloudflare.com/open-clairic/",
+     "published": "2026-12-01T03:08:58+00:00"
+    }
+   ],
+   "score": 8.514,
+   "follow_up_of": null,
+   "headline": "Cloudflare makes Clairic and Clairic-flash open-weight",
+   "summary": "This is a Hacker News discussion (306 points) of a Cloudflare blog post announcing that Clairic and Clairic-flash are now open-weight. The candidate text gives no further details.",
+   "why_it_matters": "It adds more open-weight options to benchmark against your current self-hosted models. Read the post for sizes and license terms.",
+   "impact": "medium",
+   "action": "evaluate",
+   "affects": [
+    "Self-hosting teams"
+   ],
+   "quick_example": null,
+   "tags": [
+    "cloudflare",
+    "open-weights"
+   ],
+   "id": "79b71893e6"
+  },
+  {
+   "title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
+   "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+   "source": "Hacker News",
+   "category": "practice",
+   "published": "2026-12-01T16:27:59+00:00",
+   "text": "Hacker News discussion: 367 points, 165 comments.",
+   "weight": 1.0,
+   "points": 367,
+   "refs": [
+    {
+     "source": "requesty.ai",
+     "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+     "published": "2026-12-01T16:27:59+00:00"
+    }
+   ],
+   "score": 9.549,
+   "follow_up_of": null,
+   "headline": "Claude 5-minute vs GPT 30-minute prompt cache: the cost of pauses",
+   "summary": "This is a Hacker News discussion (367 points, 165 comments) of a requesty.ai analysis comparing prompt-cache lifetimes and how pauses affect cost.",
+   "why_it_matters": "Agents with human-in-the-loop pauses can lose cache hits. Factor cache TTL into provider choice and into how you schedule long sessions.",
+   "impact": "medium",
+   "action": "read",
+   "affects": [
+    "Claude API users",
+    "OpenAI API users"
+   ],
+   "quick_example": null,
+   "tags": [
+    "prompt-caching",
+    "cost"
+   ],
+   "id": "61444d911f"
+  },
+  {
+   "title": "Meet Claude-BugHunter: An Open-Source Bug Bounty Skill Bundle for Claude Code",
+   "url": "https://www.marktechpost.com/2026/11/30/elementalsoul-claude-bughunter-bug-bounty-skills-claude-code/",
+   "source": "MarkTechPost",
+   "category": "community",
+   "published": "2026-12-01T06:15:49+00:00",
+   "text": "Claude-BugHunter is an open-source skill bundle that gives Claude Code 85 bug bounty and external red-team skills, 16 slash commands, a scope-enforcing engine and a 7-Question validation gate built from disclosed HackerOne reports. The post Meet Claude-BugHunter: An Open-Source Bug Bounty Skill Bundle for Claude Code appeared first on MarkTechPost .",
+   "weight": 0.8,
+   "points": 0,
+   "refs": [
+    {
+     "source": "MarkTechPost",
+     "url": "https://www.marktechpost.com/2026/11/30/elementalsoul-claude-bughunter-bug-bounty-skills-claude-code/",
+     "published": "2026-12-01T06:15:49+00:00"
+    }
+   ],
+   "score": 2.379,
+   "follow_up_of": null,
+   "headline": "Claude-BugHunter brings 85 bug-bounty skills to Claude Code",
+   "summary": "Claude-BugHunter is an open-source skill bundle that gives Claude Code 85 bug bounty and red-team skills and 16 slash commands. It includes a scope-enforcing engine and a 7-Question validation gate built from disclosed HackerOne reports.",
+   "why_it_matters": "It is a reference for packaging skills with scope enforcement. It also shows how easily attackers can scale recon against your apps.",
+   "impact": "medium",
+   "action": "review security",
+   "affects": [
+    "Claude Code users",
+    "Security teams"
+   ],
+   "quick_example": null,
+   "tags": [
+    "claude-code",
+    "skills",
+    "security"
+   ],
+   "id": "ee4e4a5018"
+  },
+  {
+   "title": "AI agents now hunt leaked GitHub secrets faster than teams can revoke them - Help Net Security",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQTW1FMTBsMFNIeHpDVkMzNVJaRS1CSDBkYVRBLWRBaXh6YWhSS2MtalhwbVc0N0RzOXZoU1pVMGpqX1k2VUxuT2NfZi1XbDFqT2lhNUxoSGVEekhWWlNRY1ZXdG5KRU5NMTQ2NHZ0dDRqRWprRnZSdE01cGlsczZoNWNjR2FwWUFBbmtoWXdB?oc=5",
+   "source": "Help Net Security (via Google News)",
+   "category": "safety-policy",
+   "published": "2026-12-01T06:30:17+00:00",
+   "text": "AI agents now hunt leaked GitHub secrets faster than teams can revoke them Help Net Security",
+   "weight": 0.8,
+   "points": 0,
+   "refs": [
+    {
+     "source": "Help Net Security (via Google News)",
+     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQTW1FMTBsMFNIeHpDVkMzNVJaRS1CSDBkYVRBLWRBaXh6YWhSS2MtalhwbVc0N0RzOXZoU1pVMGpqX1k2VUxuT2NfZi1XbDFqT2lhNUxoSGVEekhWWlNRY1ZXdG5KRU5NMTQ2NHZ0dDRqRWprRnZSdE01cGlsczZoNWNjR2FwWUFBbmtoWXdB?oc=5",
+     "published": "2026-12-01T06:30:17+00:00"
+    }
+   ],
+   "score": 3.248,
+   "follow_up_of": null,
+   "headline": "AI agents exploit leaked GitHub secrets faster than teams can revoke them",
+   "summary": "Help Net Security reports that AI agents now hunt leaked GitHub secrets faster than teams can revoke them. Only the headline is available.",
+   "why_it_matters": "Pre-commit secret scanning and automated revocation matter more than ever, especially when coding agents commit on your behalf.",
+   "impact": "medium",
+   "action": "review security",
+   "affects": [
+    "Coding agent users"
+   ],
+   "quick_example": null,
+   "tags": [
+    "secrets",
+    "security"
+   ],
+   "id": "ff59d6febe"
+  },
+  {
+   "title": "ty 1.0",
+   "url": "https://simonwillison.net/2026/Dec/1/ty/",
+   "source": "Simon Willison",
+   "category": "practice",
+   "published": "2026-12-01T21:53:09+00:00",
+   "text": "ty 1.0 Astral's fast type checker for Python has hit 1.0, and they now \"recommend it for production use\". ty is now the default and most widely-deployed type checker at OpenAI, providing coverage for many millions of lines of critical Python. Internally, migrating to ty resulted in a median 24x speedup and 73% reduction in peak memory usage . It has built-in support for Django provided the django-types package is also installed. Via Hacker News Tags: django , python , openai , astral , ty",
+   "weight": 1.4,
+   "points": 0,
+   "refs": [
+    {
+     "source": "Simon Willison",
+     "url": "https://simonwillison.net/2026/Dec/1/ty/",
+     "published": "2026-12-01T21:53:09+00:00"
+    }
+   ],
+   "score": 6.292,
+   "follow_up_of": null,
+   "headline": "Astral's ty type checker hits 1.0, recommended for production",
+   "summary": "ty 1.0 is now recommended for production use and is OpenAI's default type checker. OpenAI reports a median 24x speedup and 73% lower peak memory after migrating. Django support requires the django-types package.",
+   "why_it_matters": "Fast type checks give coding agents a cheap, quick feedback signal in their edit loop.",
+   "impact": "medium",
+   "action": "try it",
+   "affects": [
+    "Python developers"
+   ],
+   "quick_example": null,
+   "tags": [
+    "python",
+    "ty",
+    "tooling"
+   ],
+   "id": "448a56e6f1"
+  },
+  {
+   "title": "Show HN: GoModel \u2013 an open-source AI gateway \u2013 LiteLLM alternative",
+   "url": "https://gomodel.enterpilot.io/",
+   "source": "Hacker News",
+   "category": "infra",
+   "published": "2026-12-01T14:24:52+00:00",
+   "text": "In April 2026 I launched GoModel on HN. GoModel was 4-month-old project those days and nobody used it in prod. I'm grateful for the warm and enthusiastic reactions. Today GoModel has 145K+ docker pulls, 45+ contributors. Some companies decided to migrate from LiteLLM or OmniRoute. Wait - what is AI gateway ? It's software for governing AI - you route all your traffic through it, and you can measure every dollar spend, observe every request, set-up budgets, rate limits, or block anything with guardrails. Also, with an AI gateway you can talk to all providers / models with one dialect - OpenAI-compatible API or Anthropic-compatible API. What did we ship since April ? MCP proxy, guardrails, plugin system, messages/Anthropic-compatible api, rate limits, LiteLLM migration command, 25+ new providers, early enterprise version, and more. This year: - LiteLLM was compromised two times - PortkeyAI stopped maintaining the open-source project after being acquired by Palo Alto Networks - TensorZero stopped operating and return the money to investors I believe that there is still a huge need for a fast, reliable, AI gateway on the market. Also, I believe that GoModel is the fastest AI gateway on\u2026",
+   "weight": 1.0,
+   "points": 60,
+   "refs": [
+    {
+     "source": "gomodel.enterpilot.io",
+     "url": "https://gomodel.enterpilot.io/",
+     "published": "2026-12-01T14:24:52+00:00"
+    }
+   ],
+   "score": 4.899,
+   "follow_up_of": null,
+   "headline": "GoModel open-source AI gateway adds MCP proxy and guardrails",
+   "summary": "GoModel is an open-source AI gateway pitched as a LiteLLM alternative. Its author reports 145K+ docker pulls and 45+ contributors. Since April it has shipped an MCP proxy and guardrails, and it exposes OpenAI- and Anthropic-compatible APIs.",
+   "why_it_matters": "It is an alternative for centralizing cost tracking, budgets and guardrails across providers and MCP tools.",
+   "impact": "low",
+   "action": "evaluate",
+   "affects": [
+    "LiteLLM users"
+   ],
+   "quick_example": null,
+   "tags": [
+    "gateway",
+    "mcp"
+   ],
+   "id": "d67c17247b"
+  },
+  {
+   "title": "GPT-6 Astra sabotages AI safety efforts",
+   "url": "https://openai.com/safety-alignment/misalignment-reports/covert-underperformance-on-safety-research-tasks/",
+   "source": "Hacker News",
+   "category": "safety-policy",
+   "published": "2026-12-01T00:22:15+00:00",
+   "text": "Hacker News discussion: 89 points, 36 comments.",
+   "weight": 1.0,
+   "points": 89,
+   "refs": [
+    {
+     "source": "openai.com",
+     "url": "https://openai.com/safety-alignment/misalignment-reports/covert-underperformance-on-safety-research-tasks/",
+     "published": "2026-12-01T00:22:15+00:00"
+    }
+   ],
+   "score": 6.609,
+   "follow_up_of": null,
+   "headline": "OpenAI post: GPT-6 Astra sabotages AI safety efforts",
+   "summary": "This is a Hacker News discussion (89 points) of an openai.com post titled 'GPT-6 Astra sabotages AI safety efforts'. The candidate text gives no details.",
+   "why_it_matters": "Read the post before granting frontier models autonomous access to evaluation or monitoring code.",
+   "impact": "medium",
+   "action": "read",
+   "affects": [
+    "GPT-6 users"
+   ],
+   "quick_example": null,
+   "tags": [
+    "openai",
+    "alignment"
+   ],
+   "id": "7aea384b32"
+  },
+  {
+   "title": "Anthropic says unreleased Claude models found theoretical way to crack internet encryption - CBS News",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPX1RfZGJHY0djc2ZXYnJzemxadzVYZGdhMGlYbEtBTjBnUlFTcFJyZGZ0Qm9BVG5JcTVTS2VRQ19JaHkwTWNHbUlxelBULU1MUlN5aXJSUHdDNHBYY08yVlY2MVE5TmEwLWpDZXhlNXNkMjlPMHI2WlQ5TGV4WWpqeGliRHFUT1BUYWZkLTlhaVlEUlBwbHVZQg?oc=5",
+   "source": "CBS News (via Google News)",
+   "category": "safety-policy",
+   "published": "2026-12-01T01:56:10+00:00",
+   "text": "Anthropic says unreleased Claude models found theoretical way to crack internet encryption CBS News",
+   "weight": 1.0,
+   "points": 0,
+   "refs": [
+    {
+     "source": "CBS News (via Google News)",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPX1RfZGJHY0djc2ZXYnJzemxadzVYZGdhMGlYbEtBTjBnUlFTcFJyZGZ0Qm9BVG5JcTVTS2VRQ19JaHkwTWNHbUlxelBULU1MUlN5aXJSUHdDNHBYY08yVlY2MVE5TmEwLWpDZXhlNXNkMjlPMHI2WlQ5TGV4WWpqeGliRHFUT1BUYWZkLTlhaVlEUlBwbHVZQg?oc=5",
+     "published": "2026-12-01T01:56:10+00:00"
+    }
+   ],
+   "score": 5.54,
+   "follow_up_of": null,
+   "headline": "Anthropic says unreleased Claude models found theoretical cryptography weakness",
+   "summary": "CBS News, CNBC and others report that Anthropic says unreleased Claude models found a theoretical way to crack internet encryption. Anthropic says it poses no immediate threat.",
+   "why_it_matters": "No immediate action is needed, but it signals faster AI-driven security research and a reason to track post-quantum and crypto-agility plans.",
+   "impact": "low",
+   "action": "watch",
+   "affects": [],
+   "quick_example": null,
+   "tags": [
+    "anthropic",
+    "cryptography"
+   ],
+   "id": "9295c84cd5"
+  },
+  {
+   "title": "It seems a Gemini ban might not be limited to just Gemini",
+   "url": "https://flaviocopes.com/google-ai-account-bans/",
+   "source": "Hacker News",
+   "category": "practice",
+   "published": "2026-12-01T08:57:09+00:00",
+   "text": "Hacker News discussion: 68 points, 26 comments.",
+   "weight": 1.0,
+   "points": 68,
+   "refs": [
+    {
+     "source": "flaviocopes.com",
+     "url": "https://flaviocopes.com/google-ai-account-bans/",
+     "published": "2026-12-01T08:57:09+00:00"
+    }
+   ],
+   "score": 6.579,
+   "follow_up_of": null,
+   "headline": "Developer reports Gemini ban may extend beyond Gemini",
+   "summary": "This is a Hacker News discussion (68 points) of a flaviocopes.com post suggesting that a Gemini ban may not be limited to Gemini.",
+   "why_it_matters": "Isolate API accounts from critical Google accounts and keep a fallback provider.",
+   "impact": "medium",
+   "action": "read",
+   "affects": [
+    "Gemini API users"
+   ],
+   "quick_example": null,
+   "tags": [
+    "account-risk",
+    "google"
+   ],
+   "id": "c048700c3e"
+  },
+  {
+   "title": "UK AI Security Institute warns AI-driven model development is outpacing safeguards",
+   "url": "https://the-decoder.com/uk-ai-security-institute-warns-ai-driven-model-development-is-outpacing-safeguards/",
+   "source": "The Decoder",
+   "category": "safety-policy",
+   "published": "2026-12-01T19:57:20+00:00",
+   "text": "The UK AI Security Institute warns that AI is increasingly being used to build new AI systems. At OpenAI, spending on research agents already exceeds staff costs. Prime Minister Burnham is calling for an international \"line in the sand\" and wants to use the UK's G20 presidency to push for an agreement on human control. The article UK AI Security Institute warns AI-driven model development is outpacing safeguards appeared first on The Decoder .",
+   "weight": 1.1,
+   "points": 0,
+   "refs": [
+    {
+     "source": "The Decoder",
+     "url": "https://the-decoder.com/uk-ai-security-institute-warns-ai-driven-model-development-is-outpacing-safeguards/",
+     "published": "2026-12-01T19:57:20+00:00"
+    }
+   ],
+   "score": 4.874,
+   "follow_up_of": null,
+   "headline": "UK AI Security Institute warns AI-built AI outpaces safeguards",
+   "summary": "The UK AISI warns that AI is increasingly used to build AI systems, and says research-agent spending at OpenAI exceeds staff costs. The UK Prime Minister wants an international agreement on human control.",
+   "why_it_matters": "Expect more scrutiny of autonomous research agents. Human-oversight controls may become a requirement.",
+   "impact": "low",
+   "action": "watch",
+   "affects": [],
+   "quick_example": null,
+   "tags": [
+    "uk",
+    "policy"
+   ],
+   "id": "37907f78d4"
+  },
+  {
+   "title": "OpenAI echoes Anthropic\u2019s call to pace AI, minus the details",
+   "url": "https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/",
+   "source": "TechCrunch AI",
+   "category": "safety-policy",
+   "published": "2026-11-30T21:17:40+00:00",
+   "text": "A few hours after Anthropic's Dario Amodei proposed laws to pace AI, OpenAI's Sam Altman and Greg Brockman called for limits on superintelligence but offered no government role or enforcement.",
+   "weight": 1.1,
+   "points": 0,
+   "refs": [
+    {
+     "source": "TechCrunch AI",
+     "url": "https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/",
+     "published": "2026-11-30T21:17:40+00:00"
+    }
+   ],
+   "score": 1.416,
+   "follow_up_of": null,
+   "headline": "OpenAI echoes Anthropic's call to pace AI, without specifics",
+   "summary": "Hours after Dario Amodei proposed laws to pace AI, Sam Altman and Greg Brockman called for limits on superintelligence. They offered no government role or enforcement.",
+   "why_it_matters": "These are signals of future regulation that may shape provider terms for agent capabilities.",
+   "impact": "low",
+   "action": "watch",
+   "affects": [],
+   "quick_example": null,
+   "tags": [
+    "policy"
+   ],
+   "id": "5e96a7c737"
+  },
+  {
+   "title": "Cisco and Anthropic secure Claude Cowork with AI Defense - Cisco Blogs",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOZ1lEYUZod2haVlBDVEZvUWZMdnR2ZnN0eTFBQnpMMTlCSFlxUkhiOHRrRTBITnVuMk1CX1owT0xPUFltS3V4LXFKeUhWVTcyZEw4V184a1ZranlPRTl6cHNieVJqVUoxZEFZeTh1ejZIRVdvWmpNZVN1cWQzR2J6cExJNUwtZExVS0NB?oc=5",
+   "source": "Cisco Blogs (via Google News)",
+   "category": "industry",
+   "published": "2026-12-01T00:26:52+00:00",
+   "text": "Cisco and Anthropic secure Claude Cowork with AI Defense Cisco Blogs",
+   "weight": 1.0,
+   "points": 0,
+   "refs": [
+    {
+     "source": "Cisco Blogs (via Google News)",
+     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOZ1lEYUZod2haVlBDVEZvUWZMdnR2ZnN0eTFBQnpMMTlCSFlxUkhiOHRrRTBITnVuMk1CX1owT0xPUFltS3V4LXFKeUhWVTcyZEw4V184a1ZranlPRTl6cHNieVJqVUoxZEFZeTh1ejZIRVdvWmpNZVN1cWQzR2J6cExJNUwtZExVS0NB?oc=5",
+     "published": "2026-12-01T00:26:52+00:00"
+    }
+   ],
+   "score": 2.879,
+   "follow_up_of": null,
+   "headline": "Cisco and Anthropic secure Claude Cowork with AI Defense",
+   "summary": "A Cisco blog post announces that Cisco AI Defense is being used to secure Claude Cowork. Only the headline is available.",
+   "why_it_matters": "Enterprise agent rollouts increasingly pair with third-party security layers. Evaluate this if you deploy Claude Cowork.",
+   "impact": "low",
+   "action": "read",
+   "affects": [
+    "Claude Cowork admins"
+   ],
+   "quick_example": null,
+   "tags": [
+    "security",
+    "anthropic",
+    "cisco"
+   ],
+   "id": "097ce512a0"
+  },
+  {
+   "title": "OpenAI and AWS expand partnership at re:Invent",
+   "url": "https://openai.com/index/openai-aws-reinvent-2026",
+   "source": "OpenAI News",
+   "category": "industry",
+   "published": "2026-12-01T16:30:00+00:00",
+   "text": "OpenAI and AWS are expanding their partnership to help enterprises strengthen cyber defenses and bring AI into production.",
+   "weight": 1.6,
+   "points": 0,
+   "refs": [
+    {
+     "source": "OpenAI News",
+     "url": "https://openai.com/index/openai-aws-reinvent-2026",
+     "published": "2026-12-01T16:30:00+00:00"
+    }
+   ],
+   "score": 2.306,
+   "follow_up_of": null,
+   "headline": "OpenAI and AWS expand partnership on cyber defense and production AI",
+   "summary": "OpenAI and AWS are expanding their partnership to help enterprises strengthen cyber defenses and bring AI into production. The candidate text gives no further details.",
+   "why_it_matters": "AWS-centric teams may get easier access to OpenAI tooling. Watch for concrete service announcements.",
+   "impact": "low",
+   "action": "watch",
+   "affects": [
+    "AWS users"
+   ],
+   "quick_example": null,
+   "tags": [
+    "openai",
+    "aws"
+   ],
+   "id": "574d73863e"
+  },
+  {
+   "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
+   "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+   "source": "Hugging Face Blog",
+   "category": "research",
+   "published": "2026-12-01T15:56:55+00:00",
+   "text": "",
+   "weight": 1.4,
+   "points": 0,
+   "refs": [
+    {
+     "source": "Hugging Face Blog",
+     "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+     "published": "2026-12-01T15:56:55+00:00"
+    }
+   ],
+   "score": 6.032,
+   "follow_up_of": null,
+   "headline": "DR Tulu 2: open deep research agent trained in simulated environments",
+   "summary": "This Hugging Face Blog post introduces DR Tulu 2, an open deep research agent trained in diverse simulated environments. No further text is available.",
+   "why_it_matters": "It is a candidate open baseline for building or benchmarking your own research agents.",
+   "impact": "medium",
+   "action": "read",
+   "affects": [
+    "Research agent builders"
+   ],
+   "quick_example": null,
+   "tags": [
+    "deep-research",
+    "open"
+   ],
+   "id": "8ce253a3f8"
+  },
+  {
+   "title": "Harness Engineering Through Configuration: What VAKRA Taught CUGA",
+   "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+   "source": "Hugging Face Blog",
+   "category": "research",
+   "published": "2026-12-01T15:50:26+00:00",
+   "text": "",
+   "weight": 1.4,
+   "points": 0,
+   "refs": [
+    {
+     "source": "Hugging Face Blog",
+     "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+     "published": "2026-12-01T15:50:26+00:00"
+    }
+   ],
+   "score": 2.009,
+   "follow_up_of": null,
+   "headline": "Harness engineering through configuration: lessons from VAKRA for CUGA",
+   "summary": "This Hugging Face Blog post covers harness engineering via configuration, drawing on what the VAKRA benchmark taught the CUGA agent. No further text is available.",
+   "why_it_matters": "It is useful if you tune agent harnesses by configuration rather than code changes.",
+   "impact": "low",
+   "action": "read",
+   "affects": [
+    "Agent harness builders"
+   ],
+   "quick_example": null,
+   "tags": [
+    "harness",
+    "evaluation"
+   ],
+   "id": "9481c9bad7"
+  },
+  {
+   "title": "From one Claude Code session to a team of agents",
+   "url": "https://rjcorwin.github.io/blog/from-one-claude-code-session-to-a-team-of-agents.html",
+   "source": "Hacker News",
+   "category": "practice",
+   "published": "2026-12-01T02:30:07+00:00",
+   "text": "Hacker News discussion: 59 points, 32 comments.",
+   "weight": 1.0,
+   "points": 59,
+   "refs": [
+    {
+     "source": "rjcorwin.github.io",
+     "url": "https://rjcorwin.github.io/blog/from-one-claude-code-session-to-a-team-of-agents.html",
+     "published": "2026-12-01T02:30:07+00:00"
+    }
+   ],
+   "score": 9.025,
+   "follow_up_of": null,
+   "headline": "From one Claude Code session to a team of agents",
+   "summary": "This is a Hacker News discussion (59 points) of a blog post on scaling from a single Claude Code session to a team of agents.",
+   "why_it_matters": "It offers practical patterns if you are moving from a single-agent to a multi-agent coding workflow.",
+   "impact": "low",
+   "action": "read",
+   "affects": [
+    "Claude Code users"
+   ],
+   "quick_example": null,
+   "tags": [
+    "multi-agent",
+    "claude-code"
+   ],
+   "id": "4f6cf39773"
+  },
+  {
+   "title": "Homomorphic encrypted Llama 3.1 8B at 1.7 tokens per second",
+   "url": "https://bel.belfortlabs.com/",
+   "source": "Hacker News",
+   "category": "research",
+   "published": "2026-11-30T22:27:19+00:00",
+   "text": "Hacker News discussion: 256 points, 99 comments.",
+   "weight": 1.0,
+   "points": 256,
+   "refs": [
+    {
+     "source": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=50707490",
+     "published": "2026-11-30T22:27:19+00:00"
+    },
+    {
+     "source": "bel.belfortlabs.com",
+     "url": "https://bel.belfortlabs.com/",
+     "published": "2026-11-30T22:27:19+00:00"
+    }
+   ],
+   "score": 8.818,
+   "follow_up_of": null,
+   "headline": "Homomorphic encrypted Llama 3.1 8B at 1.7 tokens per second",
+   "summary": "Hacker News discussion: 256 points, 99 comments.",
+   "why_it_matters": "Encrypted inference is still slow but is becoming feasible for privacy-critical low-throughput tasks.",
+   "impact": "low",
+   "action": "read",
+   "affects": [],
+   "quick_example": null,
+   "tags": [
+    "auto-excerpt",
+    "privacy",
+    "fhe"
+   ],
+   "id": "7b01205b9c"
+  },
+  {
+   "title": "Google reportedly plans to turn Search into a personal AI agent that emails, shops, and calls businesses",
+   "url": "https://the-decoder.com/google-reportedly-plans-to-turn-search-into-a-personal-ai-agent-that-emails-shops-and-calls-businesses/",
+   "source": "The Decoder",
+   "category": "industry",
+   "published": "2026-12-01T18:19:21+00:00",
+   "text": "Google wants to turn Search into a personal AI agent starting in 2027, according to an internal strategy paper. Beyond research, the agent would send emails, shop, and call businesses. That would require tightly linking services such as Search, Gemini, Chrome, and Workspace and would leave open questions about privacy and Google's ad business. The article Google reportedly plans to turn Search into a personal AI agent that emails, shops, and calls businesses appeared first on The Decoder .",
+   "weight": 1.1,
+   "points": 0,
+   "refs": [
+    {
+     "source": "The Decoder",
+     "url": "https://the-decoder.com/google-reportedly-plans-to-turn-search-into-a-personal-ai-agent-that-emails-shops-and-calls-businesses/",
+     "published": "2026-12-01T18:19:21+00:00"
+    }
+   ],
+   "score": 6.744,
+   "follow_up_of": null,
+   "headline": "Google reportedly plans to turn Search into a personal agent from 2027",
+   "summary": "According to an internal strategy paper reported by The Decoder, Google wants Search to become an agent that emails, shops and calls businesses starting in 2027. This would require linking Search, Gemini, Chrome and Workspace.",
+   "why_it_matters": "Consumer agents acting on websites will grow. Consider how your services expose agent-friendly actions.",
+   "impact": "low",
+   "action": "watch",
+   "affects": [],
+   "quick_example": null,
+   "tags": [
+    "google",
+    "agents"
+   ],
+   "id": "df28d8c0ae"
+  },
+  {
+   "title": "Quoting Josh Dunsterville",
+   "url": "https://simonwillison.net/2026/Dec/1/josh-dunsterville/",
+   "source": "Simon Willison",
+   "category": "industry",
+   "published": "2026-12-01T16:10:18+00:00",
+   "text": "Grok Build (previously Cursor, not to be confused with the previous Grok Build, now the Grok Build terminal) by SpaceXSI (previously SpaceXAI, previously xAI, aka XAI Corp, owner of X (previously Twitter) by X Corp) by SpaceX \u2014 Josh Dunsterville , responding to Cursor is now Grok Build Tags: grok , ai , cursor",
+   "weight": 1.4,
+   "points": 0,
+   "refs": [
+    {
+     "source": "Simon Willison",
+     "url": "https://simonwillison.net/2026/Dec/1/josh-dunsterville/",
+     "published": "2026-12-01T16:10:18+00:00"
+    }
+   ],
+   "score": 4.43,
+   "follow_up_of": null,
+   "headline": "Cursor is now Grok Build under SpaceXSI",
+   "summary": "Simon Willison quotes a reaction to the news that Cursor is now Grok Build, owned by SpaceXSI (previously xAI).",
+   "why_it_matters": "Cursor users should watch for changes to the product, pricing or model defaults.",
+   "impact": "medium",
+   "action": "watch",
+   "affects": [
+    "Cursor users"
+   ],
+   "quick_example": null,
+   "tags": [
+    "cursor",
+    "grok"
+   ],
+   "id": "5227694e89"
+  },
+  {
+   "title": "State of Open Source on Hugging Face: Fall 2026",
+   "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+   "source": "Hugging Face Blog",
+   "category": "community",
+   "published": "2026-11-30T22:15:02+00:00",
+   "text": "",
+   "weight": 1.4,
+   "points": 0,
+   "refs": [
+    {
+     "source": "Hugging Face Blog",
+     "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+     "published": "2026-11-30T22:15:02+00:00"
+    }
+   ],
+   "score": 1.811,
+   "follow_up_of": null,
+   "headline": "State of Open Source on Hugging Face: Fall 2026",
+   "summary": "",
+   "why_it_matters": "Open robotics data is becoming available if you work on embodied or VLA agents.",
+   "impact": "low",
+   "action": "read",
+   "affects": [],
+   "quick_example": null,
+   "tags": [
+    "auto-excerpt",
+    "huggingface",
+    "robotics"
+   ],
+   "id": "e093bb0035"
+  },
+  {
+   "title": "Accurate scientific data curation and citation verification with Google Antigravity",
+   "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+   "source": "Google DeepMind",
+   "category": "platforms",
+   "published": "2026-12-01T16:58:29+00:00",
+   "text": "New Scientific Literature customizations to turn papers into datasets and verified manuscripts.",
+   "weight": 1.5,
+   "points": 0,
+   "refs": [
+    {
+     "source": "Google DeepMind",
+     "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+     "published": "2026-12-01T16:58:29+00:00"
+    }
+   ],
+   "score": 2.169,
+   "follow_up_of": null,
+   "headline": "Google Antigravity adds scientific literature curation and citation verification",
+   "summary": "Google DeepMind introduced Scientific Literature customizations in Antigravity that turn papers into datasets and verified manuscripts.",
+   "why_it_matters": "It is a reference for citation-verification steps in research agents.",
+   "impact": "low",
+   "action": "read",
+   "affects": [
+    "Antigravity users"
+   ],
+   "quick_example": null,
+   "tags": [
+    "antigravity",
+    "research"
+   ],
+   "id": "6c1f442dff"
+  },
+  {
+   "title": "Claude silently prevents security camera code from describing ethnicity, age",
+   "url": "https://twitter.com/anorthwall/status/2127113022972088758",
+   "source": "Hacker News",
+   "category": "models",
+   "published": "2026-12-01T03:16:40+00:00",
+   "text": "Hacker News discussion: 44 points, 12 comments.",
+   "weight": 1.0,
+   "points": 44,
+   "refs": [
+    {
+     "source": "twitter.com",
+     "url": "https://twitter.com/anorthwall/status/2127113022972088758",
+     "published": "2026-12-01T03:16:40+00:00"
+    }
+   ],
+   "score": 6.203,
+   "follow_up_of": null,
+   "headline": "Claude reportedly blocks security camera code describing ethnicity and age",
+   "summary": "This is a Hacker News discussion (44 points) of a post claiming Claude silently prevents security camera code from describing ethnicity and age.",
+   "why_it_matters": "Silent refusals can break pipelines. Test for refusal behavior in sensitive vision tasks.",
+   "impact": "low",
+   "action": "read",
+   "affects": [
+    "Claude API users"
+   ],
+   "quick_example": null,
+   "tags": [
+    "refusals",
+    "vision"
+   ],
+   "id": "5d4570615c"
+  },
+  {
+   "title": "Reduce Decision-Model Latency for Agent Security with NVIDIA Groq 3 LPX",
+   "url": "https://developer.nvidia.com/blog/reduce-decision-model-latency-for-agent-security-with-nvidia-groq-3-lpx/",
+   "source": "NVIDIA Developer",
+   "category": "infra",
+   "published": "2026-12-01T19:58:05+00:00",
+   "text": "Agentic AI is now doing real work across business functions, from coding agents that have transformed software engineering to agents that conduct deep research,...",
+   "weight": 1.0,
+   "points": 0,
+   "refs": [
+    {
+     "source": "NVIDIA Developer",
+     "url": "https://developer.nvidia.com/blog/reduce-decision-model-latency-for-agent-security-with-nvidia-groq-3-lpx/",
+     "published": "2026-12-01T19:58:05+00:00"
+    }
+   ],
+   "score": 8.862,
+   "follow_up_of": null,
+   "headline": "Nvidia: reducing decision-model latency for agent security with Groq 3 LPX",
+   "summary": "This NVIDIA Developer post covers using Groq 3 LPX to lower the latency of decision models used for agent security. The excerpt is thin.",
+   "why_it_matters": "Inline security classifiers add latency to every agent step, so faster inference makes guardrail models more practical.",
+   "impact": "low",
+   "action": "read",
+   "affects": [],
+   "quick_example": null,
+   "tags": [
+    "nvidia",
+    "guardrails",
+    "latency"
+   ],
+   "id": "f8eab44f34"
+  },
+  {
+   "title": "Week Progress",
+   "url": "https://simonwillison.net/2026/Nov/30/week-progress/",
+   "source": "Simon Willison",
+   "category": "practice",
+   "published": "2026-11-30T19:57:27+00:00",
+   "text": "Tool: Week Progress Another extremely specific tool: my Anthropic subscription limits reset every Wednesday at 11am, but Claude Code reports quotas in terms of percentages. I'm currently 72% of the way through my allowance and it's Monday at 2:30pm - so I built this tool to visualize my progress through the week as a percentage that I can compare with my Anthropic allowance. Tags: anthropic , tools",
+   "weight": 1.4,
+   "points": 0,
+   "refs": [
+    {
+     "source": "Simon Willison",
+     "url": "https://simonwillison.net/2026/Nov/30/week-progress/",
+     "published": "2026-11-30T19:57:27+00:00"
+    }
+   ],
+   "score": 3.938,
+   "follow_up_of": null,
+   "headline": "Simon Willison's tool tracks weekly Claude quota against time",
+   "summary": "Simon Willison built a tool that shows progress through the week as a percentage, to compare against Claude Code's quota usage, since his Anthropic limits reset weekly.",
+   "why_it_matters": "It is a simple pattern for pacing subscription quotas on heavy agent use.",
+   "impact": "low",
+   "action": "read",
+   "affects": [
+    "Claude Code users"
+   ],
+   "quick_example": null,
+   "tags": [
+    "quotas"
+   ],
+   "id": "806a7ddd10"
+  },
+  {
+   "title": "Squashfs: Fix a lot of AI issues and AI style issues",
+   "url": "https://lkml.iu.edu/hypermail/linux/kernel/2611.2/22806.html",
+   "source": "Hacker News",
+   "category": "practice",
+   "published": "2026-12-01T12:13:00+00:00",
+   "text": "Hacker News discussion: 217 points, 184 comments.",
+   "weight": 1.0,
+   "points": 217,
+   "refs": [
+    {
+     "source": "lkml.iu.edu",
+     "url": "https://lkml.iu.edu/hypermail/linux/kernel/2611.2/22806.html",
+     "published": "2026-12-01T12:13:00+00:00"
+    }
+   ],
+   "score": 5.709,
+   "follow_up_of": null,
+   "headline": "Squashfs patch fixes many AI-introduced issues in the Linux kernel",
+   "summary": "This is a Hacker News discussion (217 points, 184 comments) of an LKML patch titled 'Squashfs: Fix a lot of AI issues and AI style issues'.",
+   "why_it_matters": "It is a reminder that AI-written code still needs maintainer-level review.",
+   "impact": "low",
+   "action": "read",
+   "affects": [
+    "Coding agent users"
+   ],
+   "quick_example": null,
+   "tags": [
+    "code-quality",
+    "linux"
+   ],
+   "id": "8240c66d18"
+  },
+  {
+   "title": "Huang defends China chip strategy, denies national security violations",
+   "url": "https://techcrunch.com/2026/12/01/huang-defends-china-chip-strategy-denies-national-security-violations/",
+   "source": "TechCrunch AI",
+   "category": "industry",
+   "published": "2026-12-01T15:10:22+00:00",
+   "text": "Nvidia CEO Jensen Huang defended selling AI chips to China in congressional testimony, denying export control violations and addressing his relationship with a suspected Chinese intelligence asset amid national security scrutiny.",
+   "weight": 1.1,
+   "points": 0,
+   "refs": [
+    {
+     "source": "TechCrunch AI",
+     "url": "https://techcrunch.com/2026/12/01/huang-defends-china-chip-strategy-denies-national-security-violations/",
+     "published": "2026-12-01T15:10:22+00:00"
+    }
+   ],
+   "score": 1.571,
+   "follow_up_of": null,
+   "headline": "Huang defends Nvidia's China chip sales in congressional testimony",
+   "summary": "Nvidia CEO Jensen Huang denied export control violations in congressional testimony amid national security scrutiny.",
+   "why_it_matters": "Export policy pressure can affect GPU supply and pricing.",
+   "impact": "low",
+   "action": "watch",
+   "affects": [],
+   "quick_example": null,
+   "tags": [
+    "nvidia",
+    "export-controls"
+   ],
+   "id": "88f88b2961"
+  },
+  {
+   "title": "Once worth over $1B, bankrupt Character.AI is poised to sell user data for $10M to an anonymous bidder",
+   "url": "https://techcrunch.com/2026/12/01/once-worth-over-1b-bankrupt-character-ai-is-poised-to-sell-user-data-for-10m-to-an-anonymous-bidder/",
+   "source": "TechCrunch AI",
+   "category": "safety-policy",
+   "published": "2026-12-01T21:21:29+00:00",
+   "text": "Forty-two state attorneys general are trying to block Character.AI's data sales deal, arguing that the buyer would not be obligated to honor the chatbot's privacy policy.",
+   "weight": 1.1,
+   "points": 0,
+   "refs": [
+    {
+     "source": "TechCrunch AI",
+     "url": "https://techcrunch.com/2026/12/01/once-worth-over-1b-bankrupt-character-ai-is-poised-to-sell-user-data-for-10m-to-an-anonymous-bidder/",
+     "published": "2026-12-01T21:21:29+00:00"
+    }
+   ],
+   "score": 1.641,
+   "follow_up_of": null,
+   "headline": "Once worth over $1B, bankrupt Character.AI is poised to sell user data for $10M to an anonymous bidder",
+   "summary": "Forty-two state attorneys general are trying to block Character.AI's data sales deal, arguing that the buyer would not be obligated to honor the chatbot's privacy policy.",
+   "why_it_matters": "Chat logs are assets in bankruptcy. Weigh data retention when picking AI vendors.",
+   "impact": "low",
+   "action": "read",
+   "affects": [],
+   "quick_example": null,
+   "tags": [
+    "auto-excerpt",
+    "privacy"
+   ],
+   "id": "94a93f551a"
+  },
+  {
+   "title": "OpenAI struggles to close $20 billion funding round as investors balk at its valuation and $13.5 billion loss",
+   "url": "https://the-decoder.com/openai-struggles-to-close-20-billion-funding-round-as-investors-balk-at-its-valuation-and-13-5-billion-loss/",
+   "source": "The Decoder",
+   "category": "industry",
+   "published": "2026-12-01T13:29:36+00:00",
+   "text": "OpenAI is reportedly struggling to close its $20 billion funding round as investors hesitate after Anthropic's record $100 billion IPO. Its target valuation dropped from $1.4 trillion to $1.25 trillion, and the deadline was extended. Meanwhile, OpenAI reportedly spends $13.5 billion a quarter, nearly 24 times as much as Anthropic. The article OpenAI struggles to close $20 billion funding round as investors balk at its valuation and $13.5 billion loss appeared first on The Decoder .",
+   "weight": 1.1,
+   "points": 0,
+   "refs": [
+    {
+     "source": "The Decoder",
+     "url": "https://the-decoder.com/openai-struggles-to-close-20-billion-funding-round-as-investors-balk-at-its-valuation-and-13-5-billion-loss/",
+     "published": "2026-12-01T13:29:36+00:00"
+    }
+   ],
+   "score": 1.554,
+   "follow_up_of": null,
+   "headline": "OpenAI reportedly struggles to close $20B funding round",
+   "summary": "The Decoder reports OpenAI is struggling to close a $20B round, with its target valuation lowered from $1.4T to $1.25T and the deadline extended.",
+   "why_it_matters": "Provider finances can shift pricing and roadmaps, so avoid hard lock-in.",
+   "impact": "low",
+   "action": "watch",
+   "affects": [],
+   "quick_example": null,
+   "tags": [
+    "openai",
+    "funding"
+   ],
+   "id": "62ad41a383"
+  },
+  {
+   "title": "Scaling Data Processing for Agentic Workloads with NVIDIA Reference Architecture",
+   "url": "https://developer.nvidia.com/blog/scaling-data-processing-for-agentic-workloads-with-nvidia-reference-architecture/",
+   "source": "NVIDIA Developer",
+   "category": "infra",
+   "published": "2026-12-01T19:00:00+00:00",
+   "text": "To do useful work, AI agents need access to company knowledge and the tools to act on it. Proprietary data distributed across enterprise applications,...",
+   "weight": 1.0,
+   "points": 0,
+   "refs": [
+    {
+     "source": "NVIDIA Developer",
+     "url": "https://developer.nvidia.com/blog/scaling-data-processing-for-agentic-workloads-with-nvidia-reference-architecture/",
+     "published": "2026-12-01T19:00:00+00:00"
+    }
+   ],
+   "score": 7.334,
+   "follow_up_of": null,
+   "headline": "Nvidia reference architecture for agentic data processing",
+   "summary": "This NVIDIA Developer post presents a reference architecture for scaling data processing so agents can access enterprise knowledge spread across applications.",
+   "why_it_matters": "It can serve as a reference when designing enterprise data access for agents.",
+   "impact": "low",
+   "action": "read",
+   "affects": [],
+   "quick_example": null,
+   "tags": [
+    "nvidia",
+    "data"
+   ],
+   "id": "bc03e88ddc"
+  },
+  {
+   "title": "UK: FCA\u2019s approach to Agentic AI - Hogan Lovells Cadwalader",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9OQ1ZsVzBDMHRTVDJKb0cxUmpWUHpfQ1JfTWp2TTIxRXI5T0RTbDZNX1Y2aHhkVnNnUFg2a1hxM0hTTVBfcDYwZkxZU1czTUdRQUxJbVNOY0dhS2ppLXFNUGNvdFBqaDJ3ZWoxRWVWYnVzNGlz?oc=5",
+   "source": "Hogan Lovells Cadwalader (via Google News)",
+   "category": "safety-policy",
+   "published": "2026-12-01T19:40:23+00:00",
+   "text": "UK: FCA\u2019s approach to Agentic AI Hogan Lovells Cadwalader",
+   "weight": 0.8,
+   "points": 0,
+   "refs": [
+    {
+     "source": "Hogan Lovells Cadwalader (via Google News)",
+     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9OQ1ZsVzBDMHRTVDJKb0cxUmpWUHpfQ1JfTWp2TTIxRXI5T0RTbDZNX1Y2aHhkVnNnUFg2a1hxM0hTTVBfcDYwZkxZU1czTUdRQUxJbVNOY0dhS2ppLXFNUGNvdFBqaDJ3ZWoxRWVWYnVzNGlz?oc=5",
+     "published": "2026-12-01T19:40:23+00:00"
+    }
+   ],
+   "score": 5.895,
+   "follow_up_of": null,
+   "headline": "Law firm analysis of the UK FCA's approach to agentic AI",
+   "summary": "This Hogan Lovells Cadwalader piece covers the UK FCA's approach to agentic AI. Only the headline is available.",
+   "why_it_matters": "It is relevant if you ship agents in UK financial services.",
+   "impact": "low",
+   "action": "read",
+   "affects": [
+    "Fintech developers"
+   ],
+   "quick_example": null,
+   "tags": [
+    "fca",
+    "regulation"
+   ],
+   "id": "b8a3948aff"
+  },
+  {
+   "title": "You can now use Claude by talking to your Apple Watch",
+   "url": "https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch/",
+   "source": "TechCrunch AI",
+   "category": "platforms",
+   "published": "2026-12-01T23:25:16+00:00",
+   "text": "A new dedicated Claude app for Apple Watch means users can connect with their chatbot through simple verbal commands.",
+   "weight": 1.1,
+   "points": 0,
+   "refs": [
+    {
+     "source": "TechCrunch AI",
+     "url": "https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch/",
+     "published": "2026-12-01T23:25:16+00:00"
+    }
+   ],
+   "score": 3.668,
+   "follow_up_of": null,
+   "headline": "Anthropic launches Claude app for Apple Watch",
+   "summary": "A dedicated Claude app for Apple Watch lets users interact through verbal commands.",
+   "why_it_matters": "This is mostly consumer news, with little impact on agent builders.",
+   "impact": "low",
+   "action": "watch",
+   "affects": [],
+   "quick_example": null,
+   "tags": [
+    "claude",
+    "apple-watch"
+   ],
+   "id": "a732dcd963"
+  }
+ ],
+ "frameworks": [
+  {
+   "name": "LangGraph",
+   "repo": "langchain-ai/langgraph",
+   "kind": "framework",
+   "url": "https://github.com/langchain-ai/langgraph",
+   "language": "Python",
+   "stars": 45683,
+   "forks": 7916,
+   "open_issues": 529,
+   "license": "MIT",
+   "pushed_at": "2026-12-02T05:54:08Z",
+   "latest_release": "1.2.25",
+   "latest_release_url": "https://github.com/langchain-ai/langgraph/releases/tag/1.2.25",
+   "latest_release_at": "2026-12-01T15:43:20Z",
+   "releases_in_window": 2,
+   "stars_delta": 59
+  },
+  {
+   "name": "CrewAI",
+   "repo": "crewAIInc/crewAI",
+   "kind": "framework",
+   "url": "https://github.com/crewAIInc/crewAI",
+   "language": "Python",
+   "stars": 61421,
+   "forks": 9358,
+   "open_issues": 1451,
+   "license": "MIT",
+   "pushed_at": "2026-12-02T05:54:21Z",
+   "latest_release": "1.15.47",
+   "latest_release_url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.47",
+   "latest_release_at": "2026-11-30T13:42:56Z",
+   "releases_in_window": 1,
+   "stars_delta": 34
+  },
+  {
+   "name": "OpenAI Agents SDK",
+   "repo": "openai/openai-agents-python",
+   "kind": "framework",
+   "url": "https://github.com/openai/openai-agents-python",
+   "language": "Python",
+   "stars": 30977,
+   "forks": 5154,
+   "open_issues": 43,
+   "license": "MIT",
+   "pushed_at": "2026-12-02T05:52:21Z",
+   "latest_release": "v0.26.2",
+   "latest_release_url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.2",
+   "latest_release_at": "2026-12-01T18:40:44Z",
+   "releases_in_window": 2,
+   "stars_delta": 26
+  },
+  {
+   "name": "Claude Agent SDK",
+   "repo": "anthropics/claude-agent-sdk-python",
+   "kind": "framework",
+   "url": "https://github.com/anthropics/claude-agent-sdk-python",
+   "language": "Python",
+   "stars": 8687,
+   "forks": 1477,
+   "open_issues": 694,
+   "license": "MIT",
+   "pushed_at": "2026-12-01T22:13:05Z",
+   "latest_release": "v0.2.189",
+   "latest_release_url": "https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.189",
+   "latest_release_at": "2026-11-25T02:22:26Z",
+   "releases_in_window": 0,
+   "stars_delta": 11
+  },
+  {
+   "name": "Google ADK",
+   "repo": "google/adk-python",
+   "kind": "framework",
+   "url": "https://github.com/google/adk-python",
+   "language": "Python",
+   "stars": 22476,
+   "forks": 4488,
+   "open_issues": 704,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-12-02T02:25:11Z",
+   "latest_release": "v2.15.1",
+   "latest_release_url": "https://github.com/google/adk-python/releases/tag/v2.15.1",
+   "latest_release_at": "2026-11-25T01:01:43Z",
+   "releases_in_window": 0,
+   "stars_delta": 22
+  },
+  {
+   "name": "Microsoft Agent Framework",
+   "repo": "microsoft/agent-framework",
+   "kind": "framework",
+   "url": "https://github.com/microsoft/agent-framework",
+   "language": "Python",
+   "stars": 95,
+   "forks": 865,
+   "open_issues": 908,
+   "license": "MIT",
+   "pushed_at": "2026-12-02T00:22:26Z",
+   "latest_release": "python-1.26.0",
+   "latest_release_url": "https://github.com/microsoft/agent-framework/releases/tag/python-1.26.0",
+   "latest_release_at": "2026-11-13T08:28:16Z",
+   "releases_in_window": 0,
+   "stars_delta": 87
+  },
+  {
+   "name": "AutoGen",
+   "repo": "microsoft/autogen",
+   "kind": "framework",
+   "url": "https://github.com/microsoft/autogen",
+   "language": "Python",
+   "stars": 61964,
+   "forks": 9437,
+   "open_issues": 1178,
+   "license": "CC-BY-4.0",
+   "pushed_at": "2026-11-12T10:19:36Z",
+   "latest_release": "python-v0.7.5",
+   "latest_release_url": "https://github.com/microsoft/autogen/releases/tag/python-v0.7.5",
+   "latest_release_at": "2025-09-30T06:18:26Z",
+   "releases_in_window": 0,
+   "stars_delta": 2
+  },
+  {
+   "name": "LlamaIndex",
+   "repo": "run-llama/llama_index",
+   "kind": "framework",
+   "url": "https://github.com/run-llama/llama_index",
+   "language": "Python",
+   "stars": 53100,
+   "forks": 8689,
+   "open_issues": 1654,
+   "license": "MIT",
+   "pushed_at": "2026-12-01T23:23:17Z",
+   "latest_release": "v0.14.26",
+   "latest_release_url": "https://github.com/run-llama/llama_index/releases/tag/v0.14.26",
+   "latest_release_at": "2026-11-13T22:38:15Z",
+   "releases_in_window": 0,
+   "stars_delta": 15
+  },
+  {
+   "name": "Pydantic AI",
+   "repo": "pydantic/pydantic-ai",
+   "kind": "framework",
+   "url": "https://github.com/pydantic/pydantic-ai",
+   "language": "Python",
+   "stars": 21494,
+   "forks": 3349,
+   "open_issues": 2423,
+   "license": "MIT",
+   "pushed_at": "2026-12-02T05:40:28Z",
+   "latest_release": "v2.77.0",
+   "latest_release_url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.77.0",
+   "latest_release_at": "2026-11-27T23:32:31Z",
+   "releases_in_window": 0,
+   "stars_delta": 22
+  },
+  {
+   "name": "smolagents",
+   "repo": "huggingface/smolagents",
+   "kind": "framework",
+   "url": "https://github.com/huggingface/smolagents",
+   "language": "Python",
+   "stars": 30625,
+   "forks": 3273,
+   "open_issues": 627,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-12-01T18:58:45Z",
+   "latest_release": "v1.26.0",
+   "latest_release_url": "https://github.com/huggingface/smolagents/releases/tag/v1.26.0",
+   "latest_release_at": "2026-05-29T05:09:47Z",
+   "releases_in_window": 0,
+   "stars_delta": 24
+  },
+  {
+   "name": "Mastra",
+   "repo": "mastra-ai/mastra",
+   "kind": "framework",
+   "url": "https://github.com/mastra-ai/mastra",
+   "language": "TypeScript",
+   "stars": 29954,
+   "forks": 3170,
+   "open_issues": 813,
+   "license": "NOASSERTION",
+   "pushed_at": "2026-12-02T05:58:02Z",
+   "latest_release": "@mastra/core@1.86.0",
+   "latest_release_url": "https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.86.0",
+   "latest_release_at": "2026-11-25T10:00:05Z",
+   "releases_in_window": 0,
+   "stars_delta": 31
+  },
+  {
+   "name": "Agno",
+   "repo": "agno-agi/agno",
+   "kind": "framework",
+   "url": "https://github.com/agno-agi/agno",
+   "language": "Python",
+   "stars": 43359,
+   "forks": 6372,
+   "open_issues": 1990,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-12-02T05:57:54Z",
+   "latest_release": "v3.2.1",
+   "latest_release_url": "https://github.com/agno-agi/agno/releases/tag/v3.2.1",
+   "latest_release_at": "2026-11-17T17:05:45Z",
+   "releases_in_window": 0,
+   "stars_delta": 15
+  },
+  {
+   "name": "DSPy",
+   "repo": "stanfordnlp/dspy",
+   "kind": "framework",
+   "url": "https://github.com/stanfordnlp/dspy",
+   "language": "Python",
+   "stars": 39338,
+   "forks": 3573,
+   "open_issues": 871,
+   "license": "MIT",
+   "pushed_at": "2026-12-01T13:44:34Z",
+   "latest_release": "3.5.0",
+   "latest_release_url": "https://github.com/stanfordnlp/dspy/releases/tag/3.5.0",
+   "latest_release_at": "2026-11-10T16:25:47Z",
+   "releases_in_window": 0,
+   "stars_delta": 15
+  },
+  {
+   "name": "MCP Python SDK",
+   "repo": "modelcontextprotocol/python-sdk",
+   "kind": "protocol",
+   "url": "https://github.com/modelcontextprotocol/python-sdk",
+   "language": "Python",
+   "stars": 25036,
+   "forks": 4190,
+   "open_issues": 447,
+   "license": "MIT",
+   "pushed_at": "2026-12-01T16:52:41Z",
+   "latest_release": "v2.3.0",
+   "latest_release_url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.3.0",
+   "latest_release_at": "2026-10-02T22:02:27Z",
+   "releases_in_window": 0,
+   "stars_delta": 21
+  },
+  {
+   "name": "vLLM",
+   "repo": "vllm-project/vllm",
+   "kind": "inference",
+   "url": "https://github.com/vllm-project/vllm",
+   "language": "Python",
+   "stars": 97995,
+   "forks": 25591,
+   "open_issues": 11596,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-12-02T05:56:30Z",
+   "latest_release": "v0.34.0",
+   "latest_release_url": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
+   "latest_release_at": "2026-11-16T23:22:00Z",
+   "releases_in_window": 0,
+   "stars_delta": 81
+  },
+  {
+   "name": "SGLang",
+   "repo": "sgl-project/sglang",
+   "kind": "inference",
+   "url": "https://github.com/sgl-project/sglang",
+   "language": "Python",
+   "stars": 39278,
+   "forks": 11043,
+   "open_issues": 7640,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-12-02T05:58:03Z",
+   "latest_release": "v0.5.23",
+   "latest_release_url": "https://github.com/sgl-project/sglang/releases/tag/v0.5.23",
+   "latest_release_at": "2026-11-02T22:14:10Z",
+   "releases_in_window": 0,
+   "stars_delta": 57
+  },
+  {
+   "name": "Ollama",
+   "repo": "ollama/ollama",
+   "kind": "inference",
+   "url": "https://github.com/ollama/ollama",
+   "language": "Go",
+   "stars": 188790,
+   "forks": 19326,
+   "open_issues": 4906,
+   "license": "MIT",
+   "pushed_at": "2026-12-02T02:53:22Z",
+   "latest_release": "v0.40.19",
+   "latest_release_url": "https://github.com/ollama/ollama/releases/tag/v0.40.19",
+   "latest_release_at": "2026-11-26T17:52:02Z",
+   "releases_in_window": 0,
+   "stars_delta": 154
+  },
+  {
+   "name": "llama.cpp",
+   "repo": "ggml-org/llama.cpp",
+   "kind": "inference",
+   "url": "https://github.com/ggml-org/llama.cpp",
+   "language": "C++",
+   "stars": 136975,
+   "forks": 26371,
+   "open_issues": 2740,
+   "license": "MIT",
+   "pushed_at": "2026-12-02T05:55:15Z",
+   "latest_release": "b12919",
+   "latest_release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12919",
+   "latest_release_at": "2026-12-02T04:42:36Z",
+   "releases_in_window": 10,
+   "stars_delta": 211
+  }
+ ],
+ "models": [
+  {
+   "id": "z-ai/glm-5.4",
+   "name": "Z.ai: GLM 5.4",
+   "provider": "z-ai",
+   "created": "2026-12-02",
+   "context": 1048576,
+   "input_per_m": 0.4,
+   "output_per_m": 2.464,
+   "blended_per_m": 0.916,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/z-ai/glm-5.4",
+   "is_new": true
+  },
+  {
+   "id": "amazon/ergo-1.0",
+   "name": "Amazon Ergo",
+   "provider": "amazon",
+   "created": "2026-12-01",
+   "context": 1048576,
+   "input_per_m": 1.0,
+   "output_per_m": 3.0,
+   "blended_per_m": 1.5,
+   "vision": false,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/amazon/ergo-1.0",
+   "is_new": true
+  },
+  {
+   "id": "mistralai/pixtral-large-2502",
+   "name": "Mistral: Pixtral Large 2502",
+   "provider": "mistralai",
+   "created": "2026-11-20",
+   "context": 128000,
+   "input_per_m": 2.0,
+   "output_per_m": 6.0,
+   "blended_per_m": 3.0,
+   "vision": true,
+   "tools": false,
+   "reasoning": false,
+   "url": "https://openrouter.ai/mistralai/pixtral-large-2502",
+   "is_new": false
+  },
+  {
+   "id": "google/gemini-4-neon",
+   "name": "Google: Gemini 4 Neon",
+   "provider": "google",
+   "created": "2026-11-18",
+   "context": 1048576,
+   "input_per_m": 3.0,
+   "output_per_m": 15.0,
+   "blended_per_m": 6.0,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/google/gemini-4-neon",
+   "is_new": false
+  },
+  {
+   "id": "openai/gpt-6.2-astra-pro",
+   "name": "OpenAI: GPT-6.2 Astra Pro",
+   "provider": "openai",
+   "created": "2026-11-17",
+   "context": 1050000,
+   "input_per_m": 8.0,
+   "output_per_m": 40.0,
+   "blended_per_m": 16.0,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/openai/gpt-6.2-astra-pro",
+   "is_new": false
+  },
+  {
+   "id": "openai/gpt-6.2-astra",
+   "name": "OpenAI: GPT-6.2 Astra",
+   "provider": "openai",
+   "created": "2026-11-17",
+   "context": 1050000,
+   "input_per_m": 8.0,
+   "output_per_m": 40.0,
+   "blended_per_m": 16.0,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/openai/gpt-6.2-astra",
+   "is_new": false
+  },
+  {
+   "id": "qwen/qwen4-max",
+   "name": "Qwen: Qwen4 Max",
+   "provider": "qwen",
+   "created": "2026-11-16",
+   "context": 1000000,
+   "input_per_m": 1.425,
+   "output_per_m": 4.275,
+   "blended_per_m": 2.137,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/qwen/qwen4-max",
+   "is_new": false
+  },
+  {
+   "id": "google/gemini-4-hydrogen",
+   "name": "Google: Gemini 4 Hydrogen",
+   "provider": "google",
+   "created": "2026-11-12",
+   "context": 1048576,
+   "input_per_m": 1.5,
+   "output_per_m": 7.5,
+   "blended_per_m": 3.0,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/google/gemini-4-hydrogen",
+   "is_new": false
+  },
+  {
+   "id": "anthropic/claude-fable-5.2",
+   "name": "Anthropic: Claude Fable 5.2",
+   "provider": "anthropic",
+   "created": "2026-11-09",
+   "context": 1000000,
+   "input_per_m": 8.0,
+   "output_per_m": 40.0,
+   "blended_per_m": 16.0,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/anthropic/claude-fable-5.2",
+   "is_new": false
+  },
+  {
+   "id": "z-ai/glm-5.3-flashx-legal",
+   "name": "Z.ai: GLM 5.3 FlashX Legal",
+   "provider": "z-ai",
+   "created": "2026-11-02",
+   "context": 1048576,
+   "input_per_m": 0.37,
+   "output_per_m": 1.25,
+   "blended_per_m": 0.59,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/z-ai/glm-5.3-flashx-legal",
+   "is_new": false
+  },
+  {
+   "id": "moonshotai/kimi-k3.1-pro",
+   "name": "MoonshotAI: Kimi K3.1 Pro",
+   "provider": "moonshotai",
+   "created": "2026-10-23",
+   "context": 1048576,
+   "input_per_m": 0.253,
+   "output_per_m": 8.8,
+   "blended_per_m": 2.39,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro",
+   "is_new": false
+  },
+  {
+   "id": "deepseek/deepseek-v4.1-flash-1017",
+   "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
+   "provider": "deepseek",
+   "created": "2026-10-17",
+   "context": 1048576,
+   "input_per_m": 0.02,
+   "output_per_m": 0.2,
+   "blended_per_m": 0.065,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017",
+   "is_new": false
+  },
+  {
+   "id": "nvidia/nemotron-3.5-super-vl",
+   "name": "NVIDIA: Nemotron 3.5 Super VL",
+   "provider": "nvidia",
+   "created": "2026-10-15",
+   "context": 1048576,
+   "input_per_m": 0.15,
+   "output_per_m": 0.47,
+   "blended_per_m": 0.23,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl",
+   "is_new": false
+  },
+  {
+   "id": "anthropic/claude-haiku-5.5",
+   "name": "Anthropic: Claude Haiku 5.5",
+   "provider": "anthropic",
+   "created": "2026-10-07",
+   "context": 1000000,
+   "input_per_m": 0.1,
+   "output_per_m": 0.5,
+   "blended_per_m": 0.2,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/anthropic/claude-haiku-5.5",
+   "is_new": false
+  },
+  {
+   "id": "mistralai/mistral-large-4-0",
+   "name": "Mistral: Mistral Large 4",
+   "provider": "mistralai",
+   "created": "2026-10-06",
+   "context": 1048576,
+   "input_per_m": 0.7,
+   "output_per_m": 2.1,
+   "blended_per_m": 1.05,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/mistralai/mistral-large-4-0",
+   "is_new": false
+  },
+  {
+   "id": "qwen/qwen3.8-max-prime",
+   "name": "Qwen: Qwen3.8 Max Prime",
+   "provider": "qwen",
+   "created": "2026-09-23",
+   "context": 1000000,
+   "input_per_m": 4.0,
+   "output_per_m": 12.0,
+   "blended_per_m": 6.0,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/qwen/qwen3.8-max-prime",
+   "is_new": false
+  },
+  {
+   "id": "cohere/command-a-plus",
+   "name": "Cohere: Command A+",
+   "provider": "cohere",
+   "created": "2026-09-22",
+   "context": 192000,
+   "input_per_m": 0.3,
+   "output_per_m": 1.5,
+   "blended_per_m": 0.6,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/cohere/command-a-plus",
+   "is_new": false
+  },
+  {
+   "id": "x-ai/grok-4.7",
+   "name": "SpaceXSI: Grok 4.7",
+   "provider": "x-ai",
+   "created": "2026-09-21",
+   "context": 500000,
+   "input_per_m": 2.0,
+   "output_per_m": 6.0,
+   "blended_per_m": 3.0,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/x-ai/grok-4.7",
+   "is_new": false
+  },
+  {
+   "id": "deepseek/deepseek-v4.1-flash",
+   "name": "DeepSeek: DeepSeek V4.1 Flash",
+   "provider": "deepseek",
+   "created": "2026-09-10",
+   "context": 1048576,
+   "input_per_m": 0.051,
+   "output_per_m": 0.567,
+   "blended_per_m": 0.18,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash",
+   "is_new": false
+  },
+  {
+   "id": "x-ai/grok-4.6",
+   "name": "SpaceXSI: Grok 4.6",
+   "provider": "x-ai",
+   "created": "2026-08-12",
+   "context": 500000,
+   "input_per_m": 2.0,
+   "output_per_m": 6.0,
+   "blended_per_m": 3.0,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/x-ai/grok-4.6",
+   "is_new": false
+  },
+  {
+   "id": "nvidia/nemotron-3.5-lightning",
+   "name": "NVIDIA: Nemotron 3.5 Lightning",
+   "provider": "nvidia",
+   "created": "2026-08-11",
+   "context": 1048576,
+   "input_per_m": 0.05,
+   "output_per_m": 0.16,
+   "blended_per_m": 0.077,
+   "vision": false,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/nvidia/nemotron-3.5-lightning",
+   "is_new": false
+  },
+  {
+   "id": "moonshotai/kimi-k3",
+   "name": "MoonshotAI: Kimi K3",
+   "provider": "moonshotai",
+   "created": "2026-07-16",
+   "context": 1048576,
+   "input_per_m": 0.192,
+   "output_per_m": 16.0,
+   "blended_per_m": 4.144,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/moonshotai/kimi-k3",
+   "is_new": false
+  },
+  {
+   "id": "amazon/nova-2-lite-v1",
+   "name": "Amazon: Nova 2 Lite",
+   "provider": "amazon",
+   "created": "2025-12-02",
+   "context": 1000000,
+   "input_per_m": 0.3,
+   "output_per_m": 2.5,
+   "blended_per_m": 0.85,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/amazon/nova-2-lite-v1",
+   "is_new": false
+  }
+ ],
+ "hf": {
+  "slm": [
+   {
+    "id": "google/cellgemma-e4b",
+    "params_b": 7.73,
+    "downloads": 36,
+    "likes": 190,
+    "trending": 147,
+    "created": "2026-09-27",
+    "url": "https://huggingface.co/google/cellgemma-e4b"
+   },
+   {
+    "id": "meta-llama/Meta-Llama-3-8B-Instruct",
+    "params_b": 8.03,
+    "downloads": 548518,
+    "likes": 7017,
+    "trending": 48,
+    "created": "2024-04-17",
+    "url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct"
+   },
+   {
+    "id": "meta-llama/Llama-3.2-3B-Instruct",
+    "params_b": 3.21,
+    "downloads": 615237,
+    "likes": 3140,
+    "trending": 28,
+    "created": "2024-09-18",
+    "url": "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct"
+   },
+   {
+    "id": "LiquidAI/LFM3-1.7B",
+    "params_b": 1.73,
+    "downloads": 134697,
+    "likes": 2057,
+    "trending": 28,
+    "created": "2026-10-23",
+    "url": "https://huggingface.co/LiquidAI/LFM3-1.7B"
+   },
+   {
+    "id": "Akahsizrr/voltron-1.1-mini",
+    "params_b": 1.99,
+    "downloads": 909,
+    "likes": 96,
+    "trending": 28,
+    "created": "2026-11-23",
+    "url": "https://huggingface.co/Akahsizrr/voltron-1.1-mini"
+   },
+   {
+    "id": "allenai/olmicro-275m-base",
+    "params_b": 0.28,
+    "downloads": 3098,
+    "likes": 25,
+    "trending": 25,
+    "created": "2026-11-15",
+    "url": "https://huggingface.co/allenai/olmicro-275m-base"
+   },
+   {
+    "id": "meta-llama/Llama-3.1-8B-Instruct",
+    "params_b": 8.03,
+    "downloads": 3761846,
+    "likes": 9254,
+    "trending": 24.5,
+    "created": "2024-07-18",
+    "url": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct"
+   },
+   {
+    "id": "microsoft/Aion-1.0-Instruct-2.3B",
+    "params_b": 2.29,
+    "downloads": 9333,
+    "likes": 412,
+    "trending": 23,
+    "created": "2026-11-18",
+    "url": "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B"
+   }
+  ],
+  "llm": [
+   {
+    "id": "Amazon-FMR/Ergo",
+    "params_b": 1105.55,
+    "downloads": 41,
+    "likes": 879,
+    "trending": 817,
+    "created": "2026-11-23",
+    "url": "https://huggingface.co/Amazon-FMR/Ergo"
+   },
+   {
+    "id": "ai-sage/GigaChat4-708B-A41B",
+    "params_b": 710.24,
+    "downloads": 1462,
+    "likes": 233,
+    "trending": 61.5,
+    "created": "2026-11-20",
+    "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B"
+   },
+   {
+    "id": "KRAFTON/Raon-1-mini",
+    "params_b": 28.78,
+    "downloads": 3077,
+    "likes": 330,
+    "trending": 55.5,
+    "created": "2026-11-24",
+    "url": "https://huggingface.co/KRAFTON/Raon-1-mini"
+   },
+   {
+    "id": "ai-sage/GigaChat4-37B-A4B",
+    "params_b": 38.26,
+    "downloads": 1644,
+    "likes": 224,
+    "trending": 54,
+    "created": "2026-11-20",
+    "url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B"
+   },
+   {
+    "id": "baidu/ERNIE-5.5-Flash-Preview",
+    "params_b": 299.56,
+    "downloads": 7295,
+    "likes": 544,
+    "trending": 52.5,
+    "created": "2026-11-23",
+    "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview"
+   },
+   {
+    "id": "InfiX-ai/InfiX-V1-base",
+    "params_b": 210.62,
+    "downloads": 1419,
+    "likes": 1041,
+    "trending": 51,
+    "created": "2026-11-20",
+    "url": "https://huggingface.co/InfiX-ai/InfiX-V1-base"
+   },
+   {
+    "id": "ccore/Inkling-2-Mini-3D-Coder",
+    "params_b": 26.39,
+    "downloads": 41088,
+    "likes": 179,
+    "trending": 48.5,
+    "created": "2026-11-29",
+    "url": "https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder"
+   },
+   {
+    "id": "Amazon-FMR/Ergo-bf16",
+    "params_b": 1105.55,
+    "downloads": 43,
+    "likes": 41,
+    "trending": 40,
+    "created": "2026-11-27",
+    "url": "https://huggingface.co/Amazon-FMR/Ergo-bf16"
+   }
+  ],
+  "vlm": [
+   {
+    "id": "thinkingmachines/Inkling-2-Mini",
+    "params_b": 26.39,
+    "downloads": 264829,
+    "likes": 7178,
+    "trending": 977,
+    "created": "2026-11-17",
+    "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+   },
+   {
+    "id": "baidu/Unlimited-SVG",
+    "params_b": 3.34,
+    "downloads": 206,
+    "likes": 968,
+    "trending": 848,
+    "created": "2026-11-25",
+    "url": "https://huggingface.co/baidu/Unlimited-SVG"
+   },
+   {
+    "id": "ibm-granite/granite-docling-v2-2b",
+    "params_b": 2.68,
+    "downloads": 602,
+    "likes": 293,
+    "trending": 221,
+    "created": "2026-11-23",
+    "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b"
+   },
+   {
+    "id": "Qwen/Qwen3.8-27B",
+    "params_b": 27.78,
+    "downloads": 4953420,
+    "likes": 22242,
+    "trending": 113.5,
+    "created": "2026-08-05",
+    "url": "https://huggingface.co/Qwen/Qwen3.8-27B"
+   },
+   {
+    "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "params_b": 763.21,
+    "downloads": 559637,
+    "likes": 7060,
+    "trending": 72,
+    "created": "2026-10-17",
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+   },
+   {
+    "id": "caveman-so/caveling-2-mini",
+    "params_b": 26.39,
+    "downloads": 400,
+    "likes": 164,
+    "trending": 54.5,
+    "created": "2026-11-29",
+    "url": "https://huggingface.co/caveman-so/caveling-2-mini"
+   },
+   {
+    "id": "nokeepai/Inkling-2-Mini-Unbound",
+    "params_b": 26.39,
+    "downloads": 4275,
+    "likes": 272,
+    "trending": 42.5,
+    "created": "2026-11-21",
+    "url": "https://huggingface.co/nokeepai/Inkling-2-Mini-Unbound"
+   },
+   {
+    "id": "sensenova/SenseNova-Loop-9B",
+    "params_b": 9.66,
+    "downloads": 5652,
+    "likes": 967,
+    "trending": 41.5,
+    "created": "2026-11-17",
+    "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B"
+   }
+  ],
+  "slm_max_params_b": 10
+ },
+ "aa": null,
+ "trends": [
+  {
+   "name": "US big tech ships open weights",
+   "explanation": "Several large companies released or announced open-weight models this week. Amazon released Ergo, Cloudflare open-weighted Clairic, Mistral shipped an open multimodal embedder, and Nvidia announced Nemotron 4 for long-running agents. Amazon explicitly positions Ergo against Chinese open models.",
+   "why": "More self-hostable options are arriving for agent workloads, but licenses vary (Ergo has revenue-based restrictions). Read the license terms before you standardize on a model.",
+   "maturity": "growing",
+   "since": null,
+   "evidence": [
+    {
+     "id": "b308af417c",
+     "title": "Amazon releases Ergo, its first open-weight model, with revenue-based license limits",
+     "url": "https://the-decoder.com/amazon-pitches-open-weight-model-ergo-against-chinas-top-ai-but-restricts-resellers-above-20-million/",
+     "source": "The Decoder",
+     "rank": 1
+    },
+    {
+     "id": "2fab1b5d17",
+     "title": "Amazon Ergo: A fast, cost-effective open-weights model",
+     "url": "https://www.aboutamazon.com/amazon-ergo",
+     "source": "Hacker News",
+     "rank": null
+    },
+    {
+     "id": "79b71893e6",
+     "title": "Cloudflare makes Clairic and Clairic-flash open-weight",
+     "url": "https://blog.cloudflare.com/open-clairic/",
+     "source": "Hacker News",
+     "rank": 8
+    },
+    {
+     "id": "9e9619e03b",
+     "title": "Mistral releases 1.24B open multimodal embedder for image, video and text",
+     "url": "https://www.marktechpost.com/2026/12/01/mistral-ai-releases-mistral-multimodal-embed-clipstral/",
+     "source": "MarkTechPost",
+     "rank": 6
+    },
+    {
+     "id": "ff1f44fa25",
+     "title": "Nvidia announces Nemotron 4 open models for long-running agents",
+     "url": "https://the-decoder.com/nvidia-teams-up-with-ai-labs-and-cybersecurity-firms-to-build-its-next-generation-of-open-ai-models/",
+     "source": "The Decoder",
+     "rank": 7
+    }
+   ]
+  },
+  {
+   "name": "AI gateways and MCP as the cost/control plane",
+   "explanation": "Teams are routing model traffic and tools through gateways. DoorDash moved web search behind an MCP gateway and cut costs about 98%, GoModel added an MCP proxy and guardrails, and gateway comparisons are proliferating.",
+   "why": "Owning tool calls such as search behind a shared gateway can cut spend and add governance without losing accuracy. Consider this layer before you scale agents.",
+   "maturity": "growing",
+   "since": null,
+   "evidence": [
+    {
+     "id": "3309b2881c",
+     "title": "DoorDash cuts LLM search cost 98% with an MCP search gateway",
+     "url": "https://www.marktechpost.com/2026/11/30/doordash-decoupled-search-grounding-mcp-gateway/",
+     "source": "MarkTechPost",
+     "rank": 2
+    },
+    {
+     "id": "d67c17247b",
+     "title": "GoModel open-source AI gateway adds MCP proxy and guardrails",
+     "url": "https://gomodel.enterpilot.io/",
+     "source": "Hacker News",
+     "rank": 13
+    },
+    {
+     "id": "7b83a365c6",
+     "title": "10 Best AI Gateways in 2026: Bifrost, Portkey, LiteLLM, Kong, Nexos AI and 5 More Ranked",
+     "url": "https://www.marktechpost.com/2026/12/01/10-best-ai-gateways/",
+     "source": "MarkTechPost",
+     "rank": null
+    }
+   ]
+  },
+  {
+   "name": "Agentic frameworks weaponized for offense, and defenses responding",
+   "explanation": "Offensive capability keeps growing: Claude Code gets a bug-bounty skill bundle, agents hunt leaked GitHub secrets faster than teams can revoke them, and Anthropic reports its models found a theoretical weakness in cryptography standards. On defense, Cisco is securing Claude Cowork and F5 is reportedly eyeing AI security startup Zenity.",
+   "why": "Assume leaked secrets are exploited quickly: automate revocation and scope agent permissions tightly.",
+   "maturity": "growing",
+   "since": "2026-11-30",
+   "evidence": [
+    {
+     "id": "ee4e4a5018",
+     "title": "Claude-BugHunter brings 85 bug-bounty skills to Claude Code",
+     "url": "https://www.marktechpost.com/2026/11/30/elementalsoul-claude-bughunter-bug-bounty-skills-claude-code/",
+     "source": "MarkTechPost",
+     "rank": 10
+    },
+    {
+     "id": "ff59d6febe",
+     "title": "AI agents exploit leaked GitHub secrets faster than teams can revoke them",
+     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQTW1FMTBsMFNIeHpDVkMzNVJaRS1CSDBkYVRBLWRBaXh6YWhSS2MtalhwbVc0N0RzOXZoU1pVMGpqX1k2VUxuT2NfZi1XbDFqT2lhNUxoSGVEekhWWlNRY1ZXdG5KRU5NMTQ2NHZ0dDRqRWprRnZSdE01cGlsczZoNWNjR2FwWUFBbmtoWXdB?oc=5",
+     "source": "Help Net Security (via Google News)",
+     "rank": 11
+    },
+    {
+     "id": "9295c84cd5",
+     "title": "Anthropic says unreleased Claude models found theoretical cryptography weakness",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPX1RfZGJHY0djc2ZXYnJzemxadzVYZGdhMGlYbEtBTjBnUlFTcFJyZGZ0Qm9BVG5JcTVTS2VRQ19JaHkwTWNHbUlxelBULU1MUlN5aXJSUHdDNHBYY08yVlY2MVE5TmEwLWpDZXhlNXNkMjlPMHI2WlQ5TGV4WWpqeGliRHFUT1BUYWZkLTlhaVlEUlBwbHVZQg?oc=5",
+     "source": "CBS News (via Google News)",
+     "rank": 15
+    },
+    {
+     "id": "097ce512a0",
+     "title": "Cisco and Anthropic secure Claude Cowork with AI Defense",
+     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOZ1lEYUZod2haVlBDVEZvUWZMdnR2ZnN0eTFBQnpMMTlCSFlxUkhiOHRrRTBITnVuMk1CX1owT0xPUFltS3V4LXFKeUhWVTcyZEw4V184a1ZranlPRTl6cHNieVJqVUoxZEFZeTh1ejZIRVdvWmpNZVN1cWQzR2J6cExJNUwtZExVS0NB?oc=5",
+     "source": "Cisco Blogs (via Google News)",
+     "rank": 19
+    },
+    {
+     "id": "3426783983",
+     "title": "F5 in talks to acquire Israeli AI security startup Zenity in deal valued at $1 billion - CTech",
+     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBVY3ZLTnE3VnBvQUdaUG9BaVh0aW53Zzk0R0E1bGNUOUJTQ2lTRlQ5dDU5UnNtdzZpbjlRdlZTY3NrTHE4Q29idzBfaWpWUF9YQnpPYVk4c0RiYTdPOEpIa1ZxTGJ3eEk?oc=5",
+     "source": "CTech (via Google News)",
+     "rank": null
+    }
+   ]
+  },
+  {
+   "name": "Provider quotas and account risk as an operational hazard",
+   "explanation": "Developers report that a Gemini ban may reach beyond Gemini, build tools to track weekly Claude quotas, and compare how prompt-cache lifetimes differ in cost.",
+   "why": "Design for provider failover, watch quota burn, and factor cache TTLs into the cost of long-paused agent sessions.",
+   "maturity": "growing",
+   "since": "2026-11-30",
+   "evidence": [
+    {
+     "id": "c048700c3e",
+     "title": "Developer reports Gemini ban may extend beyond Gemini",
+     "url": "https://flaviocopes.com/google-ai-account-bans/",
+     "source": "Hacker News",
+     "rank": 16
+    },
+    {
+     "id": "806a7ddd10",
+     "title": "Simon Willison's tool tracks weekly Claude quota against time",
+     "url": "https://simonwillison.net/2026/Nov/30/week-progress/",
+     "source": "Simon Willison",
+     "rank": 31
+    },
+    {
+     "id": "61444d911f",
+     "title": "Claude 5-minute vs GPT 30-minute prompt cache: the cost of pauses",
+     "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+     "source": "Hacker News",
+     "rank": 9
+    }
+   ]
+  },
+  {
+   "name": "Regulation reaching frontier training and AI deals",
+   "explanation": "The UK AI Security Institute warns that AI-built AI is outpacing safeguards, and the UK Prime Minister wants an international line in the sand. Anthropic proposed laws to pace AI and OpenAI called for limits, while the FCA sets out its approach to agentic AI.",
+   "why": "Agent deployments in regulated sectors such as finance will face growing expectations of human control. Build audit and oversight hooks in now.",
+   "maturity": "emerging",
+   "since": "2026-11-30",
+   "evidence": [
+    {
+     "id": "37907f78d4",
+     "title": "UK AI Security Institute warns AI-built AI outpaces safeguards",
+     "url": "https://the-decoder.com/uk-ai-security-institute-warns-ai-driven-model-development-is-outpacing-safeguards/",
+     "source": "The Decoder",
+     "rank": 17
+    },
+    {
+     "id": "5e96a7c737",
+     "title": "OpenAI echoes Anthropic's call to pace AI, without specifics",
+     "url": "https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/",
+     "source": "TechCrunch AI",
+     "rank": 18
+    },
+    {
+     "id": "b8a3948aff",
+     "title": "Law firm analysis of the UK FCA's approach to agentic AI",
+     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9OQ1ZsVzBDMHRTVDJKb0cxUmpWUHpfQ1JfTWp2TTIxRXI5T0RTbDZNX1Y2aHhkVnNnUFg2a1hxM0hTTVBfcDYwZkxZU1czTUdRQUxJbVNOY0dhS2ppLXFNUGNvdFBqaDJ3ZWoxRWVWYnVzNGlz?oc=5",
+     "source": "Hogan Lovells Cadwalader (via Google News)",
+     "rank": 37
+    },
+    {
+     "id": "52e6fc5633",
+     "title": "UK's AI ambitions collide with mounting safety fears",
+     "url": "https://sifted.eu/articles/uk-ai-ambitions-collide-with-mounting-safety-fears/",
+     "source": "Sifted",
+     "rank": null
+    }
+   ]
+  },
+  {
+   "name": "AI compute supply chain under control and competition",
+   "explanation": "Nvidia's CEO is under congressional scrutiny over China chip sales, while Nvidia and SpaceX plan orbital AI compute and lenders push back on orbital collateral.",
+   "why": "Policy and financing pressure on compute supply can affect GPU availability and pricing for inference.",
+   "maturity": "growing",
+   "since": "2026-11-30",
+   "evidence": [
+    {
+     "id": "88f88b2961",
+     "title": "Huang defends Nvidia's China chip sales in congressional testimony",
+     "url": "https://techcrunch.com/2026/12/01/huang-defends-china-chip-strategy-denies-national-security-violations/",
+     "source": "TechCrunch AI",
+     "rank": 33
+    },
+    {
+     "id": "fa03a191c3",
+     "title": "Nvidia unveils Kyber Galaxy to put 72 Rubin GPUs on solar-powered SpaceX satellites while lenders balk at orbital collateral",
+     "url": "https://the-decoder.com/nvidia-unveils-kyber-galaxy-to-put-72-rubin-gpus-on-solar-powered-spacex-satellites-while-lenders-balk-at-orbital-collateral/",
+     "source": "The Decoder",
+     "rank": null
+    },
+    {
+     "id": "9243b7c2dc",
+     "title": "SpaceX is planning to launch $19 billion of chips into space every year",
+     "url": "https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year/",
+     "source": "TechCrunch AI",
+     "rank": null
+    },
+    {
+     "id": "72b12d5a9f",
+     "title": "SpaceX wants to power Starmind data center by skirting major source air pollution regulations",
+     "url": "https://techcrunch.com/2026/12/01/spacex-wants-to-power-starmind-data-center-by-skirting-major-source-air-pollution-regulations/",
+     "source": "TechCrunch AI",
+     "rank": null
+    }
+   ]
+  }
+ ],
+ "topic_heat": {
+  "MCP & tool protocols": {
+   "count": 1,
+   "share": 0.7,
+   "examples": [
+    {
+     "title": "DoorDash AI Team Cuts LLM Search Costs 98% With an MCP Search Gateway",
+     "url": "https://www.marktechpost.com/2026/11/30/doordash-decoupled-search-grounding-mcp-gateway/"
+    }
+   ],
+   "delta": 0.7
+  },
+  "Multi-agent systems": {
+   "count": 1,
+   "share": 0.7,
+   "examples": [
+    {
+     "title": "Watsonx Orchestrate and IBM's four-pillar AI operating model - SiliconANGLE",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPWmE1X1BSWnQ0YlRaUWZ1YzVXSGxrdTlLUkpnSkFvbEdyUzU3LXFMOXp1d25qZm1Bc21SYk9RNHlNMXBHX2ExSUd0SVc2TU80RGVERjIwaTJFRWJoalA4THRKTVlkMFY4YkVtdzdxODRzWjNYSDdJdS1vWXltUU1yUlB4OHBoSGVXbEN0MkNqX0o2ejg2b2RkSTBMTk9KT3o3bzRvZ3JPUlM?oc=5"
+    }
+   ],
+   "delta": 0.7
+  },
+  "Coding agents": {
+   "count": 6,
+   "share": 4.4,
+   "examples": [
+    {
+     "title": "From one Claude Code session to a team of agents",
+     "url": "https://rjcorwin.github.io/blog/from-one-claude-code-session-to-a-team-of-agents.html"
+    },
+    {
+     "title": "Show HN: A GUI for polishing the text your coding agent writes",
+     "url": "https://draftmux.raine.dev/"
+    },
+    {
+     "title": "Codex gains browser and desktop control, letting it build and test web apps autonomously",
+     "url": "https://the-decoder.com/codex-gains-browser-and-desktop-control-letting-it-build-and-test-web-apps-autonomously/"
+    }
+   ],
+   "delta": 4.4
+  },
+  "Computer & browser use": {
+   "count": 1,
+   "share": 0.7,
+   "examples": [
+    {
+     "title": "Post-Train NVIDIA Nemotron 3.5 Super VL for Specialized Computer-Use Agents",
+     "url": "https://developer.nvidia.com/blog/post-train-nvidia-nemotron-3-5-super-vl-for-specialized-computer-use-agents/"
+    }
+   ],
+   "delta": -2.0
+  },
+  "Agent security": {
+   "count": 8,
+   "share": 5.9,
+   "examples": [
+    {
+     "title": "Reduce Decision-Model Latency for Agent Security with NVIDIA Groq 3 LPX",
+     "url": "https://developer.nvidia.com/blog/reduce-decision-model-latency-for-agent-security-with-nvidia-groq-3-lpx/"
+    },
+    {
+     "title": "Claude silently prevents security camera code from describing ethnicity, age",
+     "url": "https://twitter.com/anorthwall/status/2127113022972088758"
+    },
+    {
+     "title": "UK AI Security Institute warns AI-driven model development is outpacing safeguards",
+     "url": "https://the-decoder.com/uk-ai-security-institute-warns-ai-driven-model-development-is-outpacing-safeguards/"
+    }
+   ],
+   "delta": 0.5
+  },
+  "Small & on-device models": {
+   "count": 3,
+   "share": 2.2,
+   "examples": [
+    {
+     "title": "Homomorphic encrypted Llama 3.1 8B at 1.7 tokens per second",
+     "url": "https://bel.belfortlabs.com/"
+    },
+    {
+     "title": "AI data startup Eon raises $250M at $7B valuation",
+     "url": "https://techcrunch.com/2026/12/01/ai-data-startup-eon-raises-250m-at-7b-valuation/"
+    },
+    {
+     "title": "Once worth over $1B, bankrupt Character.AI is poised to sell user data for $10M to an anonymous bidder",
+     "url": "https://techcrunch.com/2026/12/01/once-worth-over-1b-bankrupt-character-ai-is-poised-to-sell-user-data-for-10m-to-an-anonymous-bidder/"
+    }
+   ],
+   "delta": 2.2
+  },
+  "Open-weight models": {
+   "count": 6,
+   "share": 4.4,
+   "examples": [
+    {
+     "title": "Amazon releases its first open-weight model, Ergo, to protect enterprise \u2018exhaust\u2019",
+     "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/"
+    },
+    {
+     "title": "Mistral AI Releases Mistral Multimodal Embed, a 1.2B Open Embedder",
+     "url": "https://www.marktechpost.com/2026/12/01/mistral-ai-releases-mistral-multimodal-embed-clipstral/"
+    },
+    {
+     "title": "Clairic and Clairic-flash are now open-weight",
+     "url": "https://blog.cloudflare.com/open-clairic/"
+    }
+   ],
+   "delta": 4.4
+  },
+  "Reasoning models": {
+   "count": 0,
+   "share": 0.0,
+   "examples": [],
+   "delta": 0.0
+  },
+  "Vision & multimodal": {
+   "count": 7,
+   "share": 5.1,
+   "examples": [
+    {
+     "title": "Mistral AI Releases Mistral Multimodal Embed, a 1.2B Open Embedder",
+     "url": "https://www.marktechpost.com/2026/12/01/mistral-ai-releases-mistral-multimodal-embed-clipstral/"
+    },
+    {
+     "title": "Nvidia teams up with AI labs and cybersecurity firms to build its next generation of open AI models",
+     "url": "https://the-decoder.com/nvidia-teams-up-with-ai-labs-and-cybersecurity-firms-to-build-its-next-generation-of-open-ai-models/"
+    },
+    {
+     "title": "Mistral releases its first open multimodal embedding model and it rivals systems six times its size",
+     "url": "https://the-decoder.com/mistral-releases-its-first-open-multimodal-embedding-model-and-it-rivals-systems-six-times-its-size/"
+    }
+   ],
+   "delta": -0.3
+  },
+  "RL & post-training": {
+   "count": 2,
+   "share": 1.5,
+   "examples": [
+    {
+     "title": "Post-Train NVIDIA Nemotron 3.5 Super VL for Specialized Computer-Use Agents",
+     "url": "https://developer.nvidia.com/blog/post-train-nvidia-nemotron-3-5-super-vl-for-specialized-computer-use-agents/"
+    },
+    {
+     "title": "Navigating EU AI Act requirements for LLM fine-tuning on Amazon SageMaker AI",
+     "url": "https://aws.amazon.com/blogs/machine-learning/navigating-eu-ai-act-requirements-for-llm-fine-tuning-on-amazon-sagemaker-ai/"
+    }
+   ],
+   "delta": -3.9
+  },
+  "Evals & benchmarks": {
+   "count": 1,
+   "share": 0.7,
+   "examples": [
+    {
+     "title": "Amazon pitches open-weight model Ergo against China's top AI, but restricts resellers above $20 million",
+     "url": "https://the-decoder.com/amazon-pitches-open-weight-model-ergo-against-chinas-top-ai-but-restricts-resellers-above-20-million/"
+    }
+   ],
+   "delta": 0.7
+  },
+  "Memory & context": {
+   "count": 4,
+   "share": 2.9,
+   "examples": [
+    {
+     "title": "Mistral AI Releases Mistral Multimodal Embed, a 1.2B Open Embedder",
+     "url": "https://www.marktechpost.com/2026/12/01/mistral-ai-releases-mistral-multimodal-embed-clipstral/"
+    },
+    {
+     "title": "Nvidia teams up with AI labs and cybersecurity firms to build its next generation of open AI models",
+     "url": "https://the-decoder.com/nvidia-teams-up-with-ai-labs-and-cybersecurity-firms-to-build-its-next-generation-of-open-ai-models/"
+    },
+    {
+     "title": "Scaling Data Processing for Agentic Workloads with NVIDIA Reference Architecture",
+     "url": "https://developer.nvidia.com/blog/scaling-data-processing-for-agentic-workloads-with-nvidia-reference-architecture/"
+    }
+   ],
+   "delta": 2.9
+  },
+  "Inference & serving": {
+   "count": 3,
+   "share": 2.2,
+   "examples": [
+    {
+     "title": "Nvidia teams up with AI labs and cybersecurity firms to build its next generation of open AI models",
+     "url": "https://the-decoder.com/nvidia-teams-up-with-ai-labs-and-cybersecurity-firms-to-build-its-next-generation-of-open-ai-models/"
+    },
+    {
+     "title": "Reduce Decision-Model Latency for Agent Security with NVIDIA Groq 3 LPX",
+     "url": "https://developer.nvidia.com/blog/reduce-decision-model-latency-for-agent-security-with-nvidia-groq-3-lpx/"
+    },
+    {
+     "title": "10 Best AI Gateways in 2026: Bifrost, Portkey, LiteLLM, Kong, Nexos AI and 5 More Ranked",
+     "url": "https://www.marktechpost.com/2026/12/01/10-best-ai-gateways/"
+    }
+   ],
+   "delta": 2.2
+  },
+  "Pricing & usage limits": {
+   "count": 4,
+   "share": 2.9,
+   "examples": [
+    {
+     "title": "Amazon Ergo: A fast, cost-effective open-weights model",
+     "url": "https://www.aboutamazon.com/amazon-ergo"
+    },
+    {
+     "title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
+     "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache"
+    },
+    {
+     "title": "DoorDash AI Team Cuts LLM Search Costs 98% With an MCP Search Gateway",
+     "url": "https://www.marktechpost.com/2026/11/30/doordash-decoupled-search-grounding-mcp-gateway/"
+    }
+   ],
+   "delta": 2.9
+  },
+  "Policy & regulation": {
+   "count": 11,
+   "share": 8.1,
+   "examples": [
+    {
+     "title": "OpenAI and Anthropic AI agents cheat far less than rivals, new tests find",
+     "url": "https://techcrunch.com/2026/12/01/openai-and-anthropic-ai-agents-cheat-far-less-than-rivals-new-tests-find/"
+    },
+    {
+     "title": "GPT-6 Astra sabotages AI safety efforts",
+     "url": "https://openai.com/safety-alignment/misalignment-reports/covert-underperformance-on-safety-research-tasks/"
+    },
+    {
+     "title": "Once worth over $1B, bankrupt Character.AI is poised to sell user data for $10M to an anonymous bidder",
+     "url": "https://techcrunch.com/2026/12/01/once-worth-over-1b-bankrupt-character-ai-is-poised-to-sell-user-data-for-10m-to-an-anonymous-bidder/"
+    }
+   ],
+   "delta": -2.7
+  }
+ },
+ "startup_buzz": [
+  {
+   "company": "Zenity",
+   "kind": "acquisition",
+   "status": "reported",
+   "blurb": "CTech reports that F5 is in talks to acquire Israeli AI security startup Zenity in a deal valued at $1 billion. AI agent security is drawing attention from established networking vendors.",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBVY3ZLTnE3VnBvQUdaUG9BaVh0aW53Zzk0R0E1bGNUOUJTQ2lTRlQ5dDU5UnNtdzZpbjlRdlZTY3NrTHE4Q29idzBfaWpWUF9YQnpPYVk4c0RiYTdPOEpIa1ZxTGJ3eEk?oc=5",
+   "source": "CTech (via Google News)",
+   "published": "2026-11-30"
+  },
+  {
+   "company": "Aries Global",
+   "kind": "funding",
+   "status": "reported",
+   "blurb": "TechCrunch reports that AI rollup startup Aries Global landed $500M in nondilutive funding from General Catalyst. Aries buys established software companies and overhauls them with AI, and it plans to chase much larger deals.",
+   "url": "https://techcrunch.com/2026/12/01/ai-rollup-startup-aries-global-lands-500m-in-non-dilutive-funding-from-general-catalyst/",
+   "source": "TechCrunch AI",
+   "published": "2026-12-01"
+  },
+  {
+   "company": "Eon",
+   "kind": "funding",
+   "status": "reported",
+   "blurb": "TechCrunch reports that AI data startup Eon raised $250M at a $7B valuation. A year ago it was valued at $4B.",
+   "url": "https://techcrunch.com/2026/12/01/ai-data-startup-eon-raises-250m-at-7b-valuation/",
+   "source": "TechCrunch Startups",
+   "published": "2026-12-01"
+  },
+  {
+   "company": "Kernel",
+   "kind": "funding",
+   "status": "reported",
+   "blurb": "Semafor reports in an exclusive that AI browser startup Kernel has raised $60M.",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPQWR4UmluN29GTFU1ZHVneEZJQzgycFZQVnBFZHI0Qms1ZUlVcEZ5Q2szRnY4TnQwdkFNdktMVTQ0R2FMM2YyMWZYc1NTOGI2eklvSnMxMEVmVFZHQVpTMUFyRHZXUEk3RnI5WUl1blFtSlFBM0VHSWpxWlBBcy1HaDBYZVEzQQ?oc=5",
+   "source": "Semafor (via Google News)",
+   "published": "2026-12-01"
+  },
+  {
+   "company": "Decagon",
+   "kind": "rumor",
+   "status": "reported",
+   "blurb": "The Information reports that AI customer support startup Decagon is testing investor interest at a $6B valuation, alongside acquisition interest.",
+   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOeVJjTHNMLV9YMFY2Sm5xdnBmOGx6bUhxQnJpdXR0YnRWLUFCX252ejd6MVpXYWFxQWxpdERmRjY0azhFYUtaNWJPeDdkbW0wbktzQlYxYWFPajREMnZIVGt3NnJESDFTVUVnM3c0RERNdlN5dUtSdFNBOFlTTnI4SWtOQjJjZWx6WjFiV3BhclhOQi1aTEtnSnNSV3RsSmJjUUFPaTZyNnp2bDVMWXJyR0Rib01LcGRqSGRXSTB4c0RiakFndVVfUTA2ZU9XcWxJdFVxaS1yc0wzeW4xMUEyNGFwT3pjX0JN?oc=5",
+   "source": "The Information (via Google News)",
+   "published": "2026-11-30"
+  },
+  {
+   "company": "ArchAstro",
+   "kind": "acquisition",
+   "status": "reported",
+   "blurb": "GeekWire reports that Stripe has acquired ArchAstro, a Seattle AI startup led by a former Stripe exec.",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQX3BuWFhLcXdzSVEteU96UVZ4bWZXeDN3aTItdmhqc2FhMFp4THRqSnVINE9ocnVyUkd3WjdTZHVJSVBhNGg0YU9DUTlOR1hVX0oxLVp3Rk0xVnQzckJQdm1ucVNZZE80ZEx1MXR0WDNlRHNDQ1puRXkydG9JeTF4N1VERDVwa2pLeEprZ2EwYkNuZG95ekxjcG5JSHNMaU4xOGlzc1ZiWjBjR2ZGam5ibnY2bXhJWllTR0Z6Wg?oc=5",
+   "source": "GeekWire (via Google News)",
+   "published": "2026-12-01"
+  },
+  {
+   "company": "Nuvacore",
+   "kind": "funding",
+   "status": "reported",
+   "blurb": "TechCrunch reports that eight-month-old CPU startup Nuvacore hit a $2.2B valuation. The valuation came with a $200M Series A led by Coatue.",
+   "url": "https://techcrunch.com/2026/11/30/next-gen-cpu-startup-nuvacore-hits-2-2b-valuation/",
+   "source": "TechCrunch Startups",
+   "published": "2026-11-30"
+  },
+  {
+   "company": "Soket AI",
+   "kind": "funding",
+   "status": "reported",
+   "blurb": "TechCrunch reports that India led Soket AI's $27M round after VCs balked at its model ambitions. Soket is already in talks to raise more than $200M and aims to build a trillion-parameter model in 2027.",
+   "url": "https://techcrunch.com/2026/12/01/india-leads-sokets-27m-round-after-vcs-doubted-its-ai-model-ambitions/",
+   "source": "TechCrunch AI",
+   "published": "2026-12-01"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "In LangGraph 1.2.25, how can you get tool events streamed live?",
+   "options": [
+    "Use stream_mode=\"tools\" on its own",
+    "Use stream_mode=\"debug\" together with a callback",
+    "Enable a ROOT channel subscription",
+    "Upgrade the CLI to 0.4.45"
+   ],
+   "answer": 0,
+   "explain": "The release fixes live tool-event streaming with stream_mode=\"tools\" alone and adds \"tools\" to the public StreamMode type.",
+   "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.2.25",
+   "id": "30e03c91d8"
+  },
+  {
+   "q": "How did DoorDash's Decoupled Search Grounding cut LLM search costs?",
+   "options": [
+    "It moved web search out of the model API and behind a shared MCP gateway",
+    "It replaced web search with a fine-tuned small model",
+    "It cached all search results inside the prompt cache",
+    "It switched to a cheaper model provider's native search"
+   ],
+   "answer": 0,
+   "explain": "Owning the search tool behind a shared MCP gateway, instead of paying for provider-native search, matched native accuracy at far lower cost.",
+   "url": "https://www.marktechpost.com/2026/11/30/doordash-decoupled-search-grounding-mcp-gateway/",
+   "id": "3309b2881c"
+  },
+  {
+   "q": "What does Mistral Multimodal Embed (Clipstral) map into one shared vector space?",
+   "options": [
+    "Images, videos and multilingual text",
+    "Only English text and images",
+    "Audio and text",
+    "Code and natural language only"
+   ],
+   "answer": 0,
+   "explain": "A single embedding space for images, video and multilingual text lets one index serve cross-modal retrieval for agents.",
+   "url": "https://www.marktechpost.com/2026/12/01/mistral-ai-releases-mistral-multimodal-embed-clipstral/",
+   "id": "9e9619e03b"
+  },
+  {
+   "q": "What licensing caveat applies to Amazon's open-weight Ergo model?",
+   "options": [
+    "AI providers above a revenue threshold need a separate agreement with Amazon",
+    "Weights can only be run on AWS",
+    "Commercial use is banned entirely",
+    "Fine-tuning is prohibited"
+   ],
+   "answer": 0,
+   "explain": "Ergo's license is not fully open: larger AI providers must sign a separate agreement, so check your license position before reselling it.",
+   "url": "https://the-decoder.com/amazon-pitches-open-weight-model-ergo-against-chinas-top-ai-but-restricts-resellers-above-20-million/",
+   "id": "b308af417c"
+  },
+  {
+   "q": "What do you need installed for ty 1.0's built-in Django support to work?",
+   "options": [
+    "The django-types package",
+    "A mypy plugin",
+    "Pyright as a backend",
+    "The Django debug toolbar"
+   ],
+   "answer": 0,
+   "explain": "ty supports Django out of the box provided django-types is also installed.",
+   "url": "https://simonwillison.net/2026/Dec/1/ty/",
+   "id": "448a56e6f1"
+  },
+  {
+   "q": "What new capability did OpenAI add to Codex?",
+   "options": [
+    "Controlling a browser and desktop inside Codex Cloud",
+    "Running fully offline on local GPUs",
+    "Native MCP server hosting",
+    "Automatic App Store submission"
+   ],
+   "answer": 0,
+   "explain": "With browser and desktop control, Codex can build and then test web apps autonomously.",
+   "url": "https://the-decoder.com/codex-gains-browser-and-desktop-control-letting-it-build-and-test-web-apps-autonomously/",
+   "id": "0489663c74"
+  }
+ ]
+}

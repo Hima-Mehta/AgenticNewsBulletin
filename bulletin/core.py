@@ -24,7 +24,11 @@ def now() -> datetime:
 
 
 # ---------------------------------------------------------------- config
-def load_config(path: str | Path = ROOT / "config.yaml", **overrides: Any) -> dict:
+EFFORTS = ("low", "medium", "high", "xhigh", "max")
+
+
+def load_config(path: str | Path = ROOT / "config.yaml", llm_overrides: dict | None = None, **overrides: Any) -> dict:
+    llm_overrides = llm_overrides or {}
     cfg = yaml.safe_load(Path(path).read_text())
     b = cfg["bulletin"]
     for k, v in overrides.items():
@@ -35,6 +39,15 @@ def load_config(path: str | Path = ROOT / "config.yaml", **overrides: Any) -> di
     b["top_k"] = int(b["top_k"])
     if not 1 <= b["top_k"] <= 50:
         raise ValueError(f"top_k must be between 1 and 50, got {b['top_k']}")
+
+    # Model and effort: CLI flag > environment variable (e.g. a GitHub Actions variable) > config.yaml
+    llm = cfg["llm"]
+    llm["model"] = (llm_overrides.get("model") or os.environ.get("BULLETIN_MODEL") or llm["model"]).strip()
+    llm["effort"] = (llm_overrides.get("effort") or os.environ.get("BULLETIN_EFFORT") or llm.get("effort", "medium")).strip()
+    if not re.fullmatch(r"claude-[a-z0-9.\-]+", llm["model"]):
+        raise ValueError(f"model must be a Claude model id like claude-sonnet-5-5, got {llm['model']!r}")
+    if llm["effort"] not in EFFORTS:
+        raise ValueError(f"effort must be one of {EFFORTS}, got {llm['effort']!r}")
     return cfg
 
 

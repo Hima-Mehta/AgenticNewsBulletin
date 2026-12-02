@@ -59,6 +59,10 @@ jobs:
           IN_FREQUENCY: ${{ inputs.frequency || vars.BULLETIN_FREQUENCY }}
           IN_TOP_K: ${{ inputs.top_k || vars.BULLETIN_TOP_K }}
           IN_FORCE: ${{ inputs.force }}
+          # Which Claude model / effort to use (validated in code). A Variable is recommended (visible, not sensitive);
+          # a Secret of the same name also works if you prefer to hide it.
+          BULLETIN_MODEL: ${{ vars.BULLETIN_MODEL || secrets.BULLETIN_MODEL }}
+          BULLETIN_EFFORT: ${{ vars.BULLETIN_EFFORT || secrets.BULLETIN_EFFORT }}
           # Secrets are exposed to this one step only.
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ANTHROPIC_WORKSPACE_ID: ${{ secrets.ANTHROPIC_WORKSPACE_ID }}

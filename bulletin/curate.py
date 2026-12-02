@@ -111,6 +111,9 @@ figure appears in that item's text (questions with unsupported figures are disca
 - Items marked follow_up_of continue a story from an earlier bulletin: say what's new."""
 
 
+FALLBACK_MODELS = {"claude-sonnet-5-5", "claude-opus-5-5", "claude-opus-5", "claude-fable-5-1", "claude-fable-5-2"}
+
+
 def has_credentials() -> bool:
     return bool(os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN")
                 or os.environ.get("ANTHROPIC_PROFILE")
@@ -148,16 +151,18 @@ def curate(cfg: dict, candidates: list[Item], data: dict, star_deltas: dict,
     # Keys not scoped to a workspace must name one via the anthropic-workspace-id header
     ws = os.environ.get("ANTHROPIC_WORKSPACE_ID")
     client = anthropic.Anthropic(default_headers={"anthropic-workspace-id": ws} if ws else None)
+    # Server-side refusal fallbacks exist only on some models; send the option only where it's supported.
+    fallback = {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"} \
+        if llm["model"] in FALLBACK_MODELS else {}
     resp = client.beta.messages.parse(
         model=llm["model"],
         max_tokens=16000,
         system=SYSTEM.format(frequency=b["frequency"]),
         thinking={"type": "adaptive"},
         output_config={"effort": llm.get("effort", "medium")},
-        betas=["server-side-fallback-2026-07-01"],
-        fallbacks="default",
         output_format=Curation,
         messages=[{"role": "user", "content": user}],
+        **fallback,
     )
     if resp.stop_reason == "refusal":
         raise RuntimeError(f"Claude declined the request: {getattr(resp, 'stop_details', None)}")

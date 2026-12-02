@@ -17,7 +17,8 @@ log = logging.getLogger("bulletin")
 
 
 def run(args) -> int:
-    cfg = load_config(args.config, frequency=args.frequency, top_k=args.top_k)
+    cfg = load_config(args.config, llm_overrides={"model": args.model, "effort": args.effort},
+                      frequency=args.frequency, top_k=args.top_k)
     b = cfg["bulletin"]
     freq, k = b["frequency"], b["top_k"]
     state = State(ROOT / b["state_file"])
@@ -27,7 +28,8 @@ def run(args) -> int:
         return 0
 
     since, until = state.window_start(freq, b["overlap_hours"]), now()
-    log.info("Building %s bulletin, top_k=%d, window %s → %s", freq, k, since, until)
+    log.info("Building %s bulletin, top_k=%d, model=%s (effort %s), window %s → %s",
+             freq, k, cfg["llm"]["model"], cfg["llm"]["effort"], since, until)
 
     data = collect(cfg, since)
     raw = drop_unsafe_links(data["items"])
@@ -170,6 +172,8 @@ def main(argv=None) -> int:
     r.add_argument("--config", default=str(ROOT / "config.yaml"))
     r.add_argument("--frequency", choices=["daily", "weekly"])
     r.add_argument("--top-k", type=int, help="number of stories, 1..50")
+    r.add_argument("--model", help="Claude model id, e.g. claude-sonnet-5-5 (default: env BULLETIN_MODEL or config.yaml)")
+    r.add_argument("--effort", choices=["low", "medium", "high", "xhigh", "max"], help="Claude effort level")
     r.add_argument("--no-llm", action="store_true", help="skip Claude; heuristic ranking + source excerpts")
     r.add_argument("--force", action="store_true", help="run even if the period hasn't elapsed")
     r.add_argument("--dry-run", action="store_true", help="don't update state (next run sees the same window)")

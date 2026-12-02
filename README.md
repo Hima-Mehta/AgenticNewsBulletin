@@ -39,6 +39,7 @@ open output/latest.html
 | Env var | Effect |
 |---|---|
 | `ANTHROPIC_API_KEY` | Claude picks the top K, writes the summaries, TL;DR and "what changed" notes. Without it the bulletin falls back to heuristic ranking and uses each source's own text. |
+| `BULLETIN_MODEL` / `BULLETIN_EFFORT` | Which Claude model and effort level curate the bulletin (default `claude-sonnet-5-5`, `medium`). Set as GitHub Actions variables, in `.env`, or per run with `--model` / `--effort`. Precedence: CLI, then env/variable, then `config.yaml`. |
 | `ANTHROPIC_WORKSPACE_ID` | Only needed if your API key isn't scoped to a workspace (the API returns a 400 asking for `anthropic-workspace-id`). Find the ID under Console → Settings → Workspaces. |
 | `GITHUB_TOKEN` | Raises the GitHub limit from 60 to 5,000 requests an hour. Each run uses about 36 requests, so you need this if you run it more than once an hour. |
 | `ARTIFICIAL_ANALYSIS_API_KEY` | Adds the performance chart and table: intelligence index, coding index, tokens/s and time to first token. The key is free at artificialanalysis.ai. |

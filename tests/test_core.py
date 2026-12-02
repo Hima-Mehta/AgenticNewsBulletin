@@ -158,3 +158,16 @@ def test_page_javascript_is_valid(tmp_path: Path):
         f.write_text(js)
         r = subprocess.run([node, "--check", str(f)], capture_output=True, text=True)
         assert r.returncode == 0, r.stderr
+
+
+def test_model_override_precedence(monkeypatch):
+    import pytest
+    from bulletin.core import load_config
+    monkeypatch.delenv("BULLETIN_MODEL", raising=False)
+    assert load_config()["llm"]["model"] == "claude-sonnet-5-5"                       # config.yaml default
+    monkeypatch.setenv("BULLETIN_MODEL", "claude-haiku-5-5")
+    assert load_config()["llm"]["model"] == "claude-haiku-5-5"                        # GitHub variable / env
+    assert load_config(llm_overrides={"model": "claude-opus-5-5"})["llm"]["model"] == "claude-opus-5-5"  # CLI wins
+    monkeypatch.setenv("BULLETIN_MODEL", "gpt-4; rm -rf /")
+    with pytest.raises(ValueError):
+        load_config()

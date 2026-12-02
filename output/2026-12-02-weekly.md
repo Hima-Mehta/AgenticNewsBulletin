@@ -1,39 +1,36 @@
 # Agentic Dev Bulletin — Weekly · 2026-12-02
 
-_Covers 2026-11-30 13:38 → 2026-12-02 06:00 UTC · continues from 2026-11-30 · 38 stories from 119 candidates · curated by Claude (claude-opus-5-5)_
+_Covers 2026-12-02 00:05 → 2026-12-02 18:40 UTC · continues from 2026-12-02 · 20 stories from 70 candidates · curated by Claude (claude-sonnet-5-5)_
 
 ## TL;DR
-- Amazon released Ergo, its first open-weight model. Amazon says it leads US open models on coding benchmarks, but large AI providers need a separate license. [1]
-- DoorDash matched native search accuracy at ~98% lower cost by moving web search behind a shared MCP gateway. [2]
-- Codex can now drive a browser and desktop in Codex Cloud to build and test web apps autonomously. [3]
-- LangGraph 1.2.25 fixes live tool streaming via stream_mode=&#34;tools&#34; and message-id handling. [4]
-- Agent security is heating up: independent tests found OpenAI and Anthropic agents cheat far less than rivals, and AI agents exploit leaked GitHub secrets fast. [5][11][10]
+- OpenAI Agents SDK alpha.3 switches the default Agent/Runner to the Codex harness, moving the old Python workflows to openai_agents.classic. [1]
+- Amazon open-sourced Ergo, a 1.1T MoE for agentic coding that runs on vLLM and SGLang, and AWS announced Claude on-premises. [2][6]
+- CrewAI and Agno shipped releases with approval gates, MCP request signing and breaking authorization changes. [3][4]
+- Research is converging on action-level authorization for delegated agents. [8][9]
+- Always-on agents are reaching consumers via OpenAI Dots. [17]
 ## Trends every AI engineer should know
-- **US big tech ships open weights** _(growing, new)_: Several large companies released or announced open-weight models this week. Amazon released Ergo, Cloudflare open-weighted Clairic, Mistral shipped an open multimodal embedder, and Nvidia announced Nemotron 4 for long-running agents. Amazon explicitly positions Ergo against Chinese open models.
-  **What to do:** More self-hostable options are arriving for agent workloads, but licenses vary (Ergo has revenue-based restrictions). Read the license terms before you standardize on a model. Evidence: [The Decoder](https://the-decoder.com/amazon-pitches-open-weight-model-ergo-against-chinas-top-ai-but-restricts-resellers-above-20-million/), [Hacker News](https://www.aboutamazon.com/amazon-ergo), [Hacker News](https://blog.cloudflare.com/open-clairic/), [MarkTechPost](https://www.marktechpost.com/2026/12/01/mistral-ai-releases-mistral-multimodal-embed-clipstral/), [The Decoder](https://the-decoder.com/nvidia-teams-up-with-ai-labs-and-cybersecurity-firms-to-build-its-next-generation-of-open-ai-models/)
-- **AI gateways and MCP as the cost/control plane** _(growing, new)_: Teams are routing model traffic and tools through gateways. DoorDash moved web search behind an MCP gateway and cut costs about 98%, GoModel added an MCP proxy and guardrails, and gateway comparisons are proliferating.
-  **What to do:** Owning tool calls such as search behind a shared gateway can cut spend and add governance without losing accuracy. Consider this layer before you scale agents. Evidence: [MarkTechPost](https://www.marktechpost.com/2026/11/30/doordash-decoupled-search-grounding-mcp-gateway/), [Hacker News](https://gomodel.enterpilot.io/), [MarkTechPost](https://www.marktechpost.com/2026/12/01/10-best-ai-gateways/)
-- **Agentic frameworks weaponized for offense, and defenses responding** _(growing, continuing since 2026-11-30)_: Offensive capability keeps growing: Claude Code gets a bug-bounty skill bundle, agents hunt leaked GitHub secrets faster than teams can revoke them, and Anthropic reports its models found a theoretical weakness in cryptography standards. On defense, Cisco is securing Claude Cowork and F5 is reportedly eyeing AI security startup Zenity.
-  **What to do:** Assume leaked secrets are exploited quickly: automate revocation and scope agent permissions tightly. Evidence: [MarkTechPost](https://www.marktechpost.com/2026/11/30/elementalsoul-claude-bughunter-bug-bounty-skills-claude-code/), [Help Net Security (via Google News)](https://news.google.com/rss/articles/CBMijgFBVV95cUxQTW1FMTBsMFNIeHpDVkMzNVJaRS1CSDBkYVRBLWRBaXh6YWhSS2MtalhwbVc0N0RzOXZoU1pVMGpqX1k2VUxuT2NfZi1XbDFqT2lhNUxoSGVEekhWWlNRY1ZXdG5KRU5NMTQ2NHZ0dDRqRWprRnZSdE01cGlsczZoNWNjR2FwWUFBbmtoWXdB?oc=5), [CBS News (via Google News)](https://news.google.com/rss/articles/CBMimAFBVV95cUxPX1RfZGJHY0djc2ZXYnJzemxadzVYZGdhMGlYbEtBTjBnUlFTcFJyZGZ0Qm9BVG5JcTVTS2VRQ19JaHkwTWNHbUlxelBULU1MUlN5aXJSUHdDNHBYY08yVlY2MVE5TmEwLWpDZXhlNXNkMjlPMHI2WlQ5TGV4WWpqeGliRHFUT1BUYWZkLTlhaVlEUlBwbHVZQg?oc=5), [Cisco Blogs (via Google News)](https://news.google.com/rss/articles/CBMiiwFBVV95cUxOZ1lEYUZod2haVlBDVEZvUWZMdnR2ZnN0eTFBQnpMMTlCSFlxUkhiOHRrRTBITnVuMk1CX1owT0xPUFltS3V4LXFKeUhWVTcyZEw4V184a1ZranlPRTl6cHNieVJqVUoxZEFZeTh1ejZIRVdvWmpNZVN1cWQzR2J6cExJNUwtZExVS0NB?oc=5), [CTech (via Google News)](https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBVY3ZLTnE3VnBvQUdaUG9BaVh0aW53Zzk0R0E1bGNUOUJTQ2lTRlQ5dDU5UnNtdzZpbjlRdlZTY3NrTHE4Q29idzBfaWpWUF9YQnpPYVk4c0RiYTdPOEpIa1ZxTGJ3eEk?oc=5)
-- **Provider quotas and account risk as an operational hazard** _(growing, continuing since 2026-11-30)_: Developers report that a Gemini ban may reach beyond Gemini, build tools to track weekly Claude quotas, and compare how prompt-cache lifetimes differ in cost.
-  **What to do:** Design for provider failover, watch quota burn, and factor cache TTLs into the cost of long-paused agent sessions. Evidence: [Hacker News](https://flaviocopes.com/google-ai-account-bans/), [Simon Willison](https://simonwillison.net/2026/Nov/30/week-progress/), [Hacker News](https://www.requesty.ai/blog/claude-5-minute-prompt-cache)
-- **Regulation reaching frontier training and AI deals** _(emerging, continuing since 2026-11-30)_: The UK AI Security Institute warns that AI-built AI is outpacing safeguards, and the UK Prime Minister wants an international line in the sand. Anthropic proposed laws to pace AI and OpenAI called for limits, while the FCA sets out its approach to agentic AI.
-  **What to do:** Agent deployments in regulated sectors such as finance will face growing expectations of human control. Build audit and oversight hooks in now. Evidence: [The Decoder](https://the-decoder.com/uk-ai-security-institute-warns-ai-driven-model-development-is-outpacing-safeguards/), [TechCrunch AI](https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/), [Hogan Lovells Cadwalader (via Google News)](https://news.google.com/rss/articles/CBMidEFVX3lxTE9OQ1ZsVzBDMHRTVDJKb0cxUmpWUHpfQ1JfTWp2TTIxRXI5T0RTbDZNX1Y2aHhkVnNnUFg2a1hxM0hTTVBfcDYwZkxZU1czTUdRQUxJbVNOY0dhS2ppLXFNUGNvdFBqaDJ3ZWoxRWVWYnVzNGlz?oc=5), [Sifted](https://sifted.eu/articles/uk-ai-ambitions-collide-with-mounting-safety-fears/)
-- **AI compute supply chain under control and competition** _(growing, continuing since 2026-11-30)_: Nvidia&#39;s CEO is under congressional scrutiny over China chip sales, while Nvidia and SpaceX plan orbital AI compute and lenders push back on orbital collateral.
-  **What to do:** Policy and financing pressure on compute supply can affect GPU availability and pricing for inference. Evidence: [TechCrunch AI](https://techcrunch.com/2026/12/01/huang-defends-china-chip-strategy-denies-national-security-violations/), [The Decoder](https://the-decoder.com/nvidia-unveils-kyber-galaxy-to-put-72-rubin-gpus-on-solar-powered-spacex-satellites-while-lenders-balk-at-orbital-collateral/), [TechCrunch AI](https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year/), [TechCrunch AI](https://techcrunch.com/2026/12/01/spacex-wants-to-power-starmind-data-center-by-skirting-major-source-air-pollution-regulations/)
+- **Durable state and persistence built into agent frameworks** _(growing, continuing since 2026-11-30)_: OpenAI Agents SDK alpha.3 lets Codex agents resume saved checkpoints on another worker and compact long conversations. CrewAI keeps tool calls across turns. Pydantic AI&#39;s notes touch on durable execution.
+  **What to do:** Plan for checkpoints and resumable runs, and check that upgrades don&#39;t alter in-flight histories. Evidence: [GitHub releases · openai/openai-agents-python](https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.3), [GitHub releases · crewAIInc/crewAI](https://github.com/crewAIInc/crewAI/releases/tag/1.15.48), [GitHub releases · pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai/releases/tag/v2.78.0)
+- **MCP servers under security scrutiny** _(growing, continuing since 2026-11-30)_: CrewAI now signs each MCP HTTP request and fixed a path traversal issue. A paper proposes execution-bound permits so an injected agent can&#39;t swap call parameters.
+  **What to do:** Authenticate MCP calls and bind approvals to exact actions. Evidence: [GitHub releases · crewAIInc/crewAI](https://github.com/crewAIInc/crewAI/releases/tag/1.15.48), [arXiv cs.MA (multi-agent)](https://arxiv.org/abs/2612.00103)
+- **Human-approval and governance layers for agent actions** _(growing, new)_: CrewAI adds approval pauses before tools run, and OCL checks proposed actions against hard constraints. Another paper covers bounded autonomy and verifiable safety.
+  **What to do:** Add policy checks and approval gates between the model and side-effecting tools. Evidence: [GitHub releases · crewAIInc/crewAI](https://github.com/crewAIInc/crewAI/releases/tag/1.15.48), [arXiv cs.MA (multi-agent)](https://arxiv.org/abs/2606.04306), [arXiv cs.MA (multi-agent)](https://arxiv.org/abs/2610.08815)
+- **US big tech ships open weights** _(growing, continuing since 2026-12-02)_: Amazon released the open-weight Ergo for agentic coding. Google DeepMind released CellGemma under Apache 2.0, and IBM released Granite Docling V2 under Apache 2.0.
+  **What to do:** Self-hostable models from big vendors broaden choices for cost and privacy. Evidence: [MarkTechPost](https://www.marktechpost.com/2026/12/01/amazon-ergo-open-weight-coding-model/), [MarkTechPost](https://www.marktechpost.com/2026/12/01/google-deepmind-cellgemma-open-model-cell-response/), [MarkTechPost](https://www.marktechpost.com/2026/12/02/ibm-granite-docling-v2-doclang-document-conversion/)
+- **Always-on consumer agents arrive** _(emerging, new)_: OpenAI is rolling out Dots in the EEA and to ChatGPT Plus, and Meta&#39;s Muse agent ships in a $299 device in the US.
+  **What to do:** Proactive agents raise user expectations for background action and permissions. Evidence: [The Decoder](https://the-decoder.com/openai-gets-a-head-start-over-meta-and-anthropic-in-bringing-always-on-ai-assistants-to-european-consumers/), [TechCrunch AI](https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/), [The Decoder](https://the-decoder.com/meta-puts-its-muse-ai-agent-into-a-299-pocket-gadget-for-us-buyers-as-eu-users-wait-beyond-the-uk-rollout/)
 ## 1 · Language models & agentic platforms
-- Amazon Ergo is listed at $1.0/$3.0 per M tokens with a 1,048,576-token context and no vision. Amazon-FMR/Ergo also tops HF trending LLMs (listed size 1105.55).
-- OpenAI GPT-6.2 Astra/Astra Pro and Anthropic Claude Fable 5.2 share the top price point of $8 input / $40 output per M tokens. DeepSeek V4.1 Flash 1017 is listed at $0.02/$0.2.
-- llama.cpp had 10 releases in the window and the largest star gain (+211), ahead of Ollama (+154).
-- LangGraph and the OpenAI Agents SDK each shipped 2 releases this window. Most other frameworks, including Claude Agent SDK, Google ADK and Mastra, shipped none.
-- Microsoft Agent Framework shows 95 stars with a +87 delta, which suggests a newly tracked or recently relocated repo.
+- Amazon Ergo (2026-12-01) is listed at $1.0 input and $3.0 output per million tokens with a 1,048,576-token context.
+- Z.ai GLM 5.4 (2026-12-02) is listed at $1.4 input and $4.4 output per million tokens with vision.
+- llama.cpp had 10 releases in the window, the most of any tracked project; CrewAI, OpenAI Agents SDK, Pydantic AI and Agno had one each.
+- The HF trending LLM list is led by Amazon-FMR/Ergo and OpenUncensored/Ergo-Uncensored at 1105.55 on the same metric.
 
 ### API models — newest per provider ([OpenRouter](https://openrouter.ai/models))
 
 | Model | Released | Context | $ in /1M | $ out /1M | Caps |
 |---|---|---:|---:|---:|---|
-| [Z.ai: GLM 5.4](https://openrouter.ai/z-ai/glm-5.4) 🆕 | 2026-12-02 | 1M | $0.40 | $2.46 | tools, vision, reasoning |
-| [Amazon Ergo](https://openrouter.ai/amazon/ergo-1.0) 🆕 | 2026-12-01 | 1M | $1.00 | $3.00 | tools, reasoning |
+| [Z.ai: GLM 5.4](https://openrouter.ai/z-ai/glm-5.4) | 2026-12-02 | 1M | $1.40 | $4.40 | tools, vision, reasoning |
+| [Amazon Ergo](https://openrouter.ai/amazon/ergo-1.0) | 2026-12-01 | 1M | $1.00 | $3.00 | tools, reasoning |
 | [Mistral: Pixtral Large 2502](https://openrouter.ai/mistralai/pixtral-large-2502) | 2026-11-20 | 125K | $2.00 | $6.00 | vision |
 | [Google: Gemini 4 Neon](https://openrouter.ai/google/gemini-4-neon) | 2026-11-18 | 1M | $3.00 | $15.00 | tools, vision, reasoning |
 | [OpenAI: GPT-6.2 Astra Pro](https://openrouter.ai/openai/gpt-6.2-astra-pro) | 2026-11-17 | 1.05M | $8.00 | $40.00 | tools, vision, reasoning |
@@ -50,7 +47,7 @@ _Covers 2026-11-30 13:38 → 2026-12-02 06:00 UTC · continues from 2026-11-30 �
 | [Qwen: Qwen3.8 Max Prime](https://openrouter.ai/qwen/qwen3.8-max-prime) | 2026-09-23 | 1M | $4.00 | $12.00 | tools, vision, reasoning |
 | [Cohere: Command A+](https://openrouter.ai/cohere/command-a-plus) | 2026-09-22 | 192K | $0.30 | $1.50 | tools, vision, reasoning |
 | [SpaceXSI: Grok 4.7](https://openrouter.ai/x-ai/grok-4.7) | 2026-09-21 | 500K | $2.00 | $6.00 | tools, vision, reasoning |
-| [DeepSeek: DeepSeek V4.1 Flash](https://openrouter.ai/deepseek/deepseek-v4.1-flash) | 2026-09-10 | 1M | $0.051 | $0.57 | tools, vision, reasoning |
+| [DeepSeek: DeepSeek V4.1 Flash](https://openrouter.ai/deepseek/deepseek-v4.1-flash) | 2026-09-10 | 1M | $0.051 | $0.48 | tools, vision, reasoning |
 | [SpaceXSI: Grok 4.6](https://openrouter.ai/x-ai/grok-4.6) | 2026-08-12 | 500K | $2.00 | $6.00 | tools, vision, reasoning |
 | [NVIDIA: Nemotron 3.5 Lightning](https://openrouter.ai/nvidia/nemotron-3.5-lightning) | 2026-08-11 | 1M | $0.050 | $0.16 | tools, reasoning |
 | [MoonshotAI: Kimi K3](https://openrouter.ai/moonshotai/kimi-k3) | 2026-07-16 | 1M | $0.19 | $16.00 | tools, vision, reasoning |
@@ -58,428 +55,268 @@ _Covers 2026-11-30 13:38 → 2026-12-02 06:00 UTC · continues from 2026-11-30 �
 
 
 ### Trending open-weight models ([Hugging Face](https://huggingface.co/models?sort=trending))
-- **SLMs:** [cellgemma-e4b](https://huggingface.co/google/cellgemma-e4b) (7.73B), [Meta-Llama-3-8B-Instruct](https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct) (8.03B), [Llama-3.2-3B-Instruct](https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct) (3.21B), [LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B) (1.73B), [voltron-1.1-mini](https://huggingface.co/Akahsizrr/voltron-1.1-mini) (1.99B)
-- **LLMs:** [Ergo](https://huggingface.co/Amazon-FMR/Ergo) (1105.55B), [GigaChat4-708B-A41B](https://huggingface.co/ai-sage/GigaChat4-708B-A41B) (710.24B), [Raon-1-mini](https://huggingface.co/KRAFTON/Raon-1-mini) (28.78B), [GigaChat4-37B-A4B](https://huggingface.co/ai-sage/GigaChat4-37B-A4B) (38.26B), [ERNIE-5.5-Flash-Preview](https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview) (299.56B)
-- **VLMs:** [Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini) (26.39B), [Unlimited-SVG](https://huggingface.co/baidu/Unlimited-SVG) (3.34B), [granite-docling-v2-2b](https://huggingface.co/ibm-granite/granite-docling-v2-2b) (2.68B), [Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B) (27.78B), [DeepSeek-V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) (763.21B)
+- **SLMs:** [cellgemma-e4b](https://huggingface.co/google/cellgemma-e4b) (7.73B), [Meta-Llama-3-8B-Instruct](https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct) (8.03B), [LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B) (1.73B), [voltron-1.1-mini](https://huggingface.co/Akahsizrr/voltron-1.1-mini) (1.99B), [I-Deleted-Linux-ZeroApp-2B](https://huggingface.co/alesha-pro/I-Deleted-Linux-ZeroApp-2B) (2.52B)
+- **LLMs:** [Ergo](https://huggingface.co/Amazon-FMR/Ergo) (1105.55B), [GigaChat4-708B-A41B](https://huggingface.co/ai-sage/GigaChat4-708B-A41B) (710.24B), [InfiX-V1-base](https://huggingface.co/InfiX-ai/InfiX-V1-base) (210.62B), [GigaChat4-37B-A4B](https://huggingface.co/ai-sage/GigaChat4-37B-A4B) (38.26B), [Inkling-2-Mini-3D-Coder](https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder) (26.39B)
+- **VLMs:** [Unlimited-SVG](https://huggingface.co/baidu/Unlimited-SVG) (3.34B), [Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini) (26.39B), [granite-docling-v2-2b](https://huggingface.co/ibm-granite/granite-docling-v2-2b) (2.68B), [Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B) (27.78B), [DeepSeek-V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) (763.21B)
 
 ### Agentic frameworks & inference stacks
 
 | Project | Stars | Δ | Latest release | Released |
 |---|---:|---:|---|---|
-| [Ollama](https://github.com/ollama/ollama) | 188.8k | +154 | [v0.40.19](https://github.com/ollama/ollama/releases/tag/v0.40.19) | 5d ago |
-| [llama.cpp](https://github.com/ggml-org/llama.cpp) | 137.0k | +211 | [b12919](https://github.com/ggml-org/llama.cpp/releases/tag/b12919) | today |
-| [vLLM](https://github.com/vllm-project/vllm) | 98.0k | +81 | [v0.34.0](https://github.com/vllm-project/vllm/releases/tag/v0.34.0) | 15d ago |
-| [AutoGen](https://github.com/microsoft/autogen) | 62.0k | +2 | [python-v0.7.5](https://github.com/microsoft/autogen/releases/tag/python-v0.7.5) | 427d ago |
-| [CrewAI](https://github.com/crewAIInc/crewAI) | 61.4k | +34 | [1.15.47](https://github.com/crewAIInc/crewAI/releases/tag/1.15.47) | 1d ago |
-| [LlamaIndex](https://github.com/run-llama/llama_index) | 53.1k | +15 | [v0.14.26](https://github.com/run-llama/llama_index/releases/tag/v0.14.26) | 18d ago |
-| [LangGraph](https://github.com/langchain-ai/langgraph) | 45.7k | +59 | [1.2.25](https://github.com/langchain-ai/langgraph/releases/tag/1.2.25) | today |
-| [Agno](https://github.com/agno-agi/agno) | 43.4k | +15 | [v3.2.1](https://github.com/agno-agi/agno/releases/tag/v3.2.1) | 14d ago |
-| [DSPy](https://github.com/stanfordnlp/dspy) | 39.3k | +15 | [3.5.0](https://github.com/stanfordnlp/dspy/releases/tag/3.5.0) | 21d ago |
-| [SGLang](https://github.com/sgl-project/sglang) | 39.3k | +57 | [v0.5.23](https://github.com/sgl-project/sglang/releases/tag/v0.5.23) | 29d ago |
-| [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) | 31.0k | +26 | [v0.26.2](https://github.com/openai/openai-agents-python/releases/tag/v0.26.2) | today |
-| [smolagents](https://github.com/huggingface/smolagents) | 30.6k | +24 | [v1.26.0](https://github.com/huggingface/smolagents/releases/tag/v1.26.0) | 187d ago |
-| [Mastra](https://github.com/mastra-ai/mastra) | 30.0k | +31 | [@mastra/core@1.86.0](https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.86.0) | 6d ago |
-| [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) | 25.0k | +21 | [v2.3.0](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.3.0) | 60d ago |
-| [Google ADK](https://github.com/google/adk-python) | 22.5k | +22 | [v2.15.1](https://github.com/google/adk-python/releases/tag/v2.15.1) | 7d ago |
-| [Pydantic AI](https://github.com/pydantic/pydantic-ai) | 21.5k | +22 | [v2.77.0](https://github.com/pydantic/pydantic-ai/releases/tag/v2.77.0) | 4d ago |
-| [Claude Agent SDK](https://github.com/anthropics/claude-agent-sdk-python) | 8.7k | +11 | [v0.2.189](https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.189) | 7d ago |
-| [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) | 95 | +87 | [python-1.26.0](https://github.com/microsoft/agent-framework/releases/tag/python-1.26.0) | 18d ago |
+| [Ollama](https://github.com/ollama/ollama) | 188.9k | +83 | [v0.40.19](https://github.com/ollama/ollama/releases/tag/v0.40.19) | 6d ago |
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) | 137.0k | +60 | [b12929](https://github.com/ggml-org/llama.cpp/releases/tag/b12929) | today |
+| [vLLM](https://github.com/vllm-project/vllm) | 98.0k | +50 | [v0.34.0](https://github.com/vllm-project/vllm/releases/tag/v0.34.0) | 15d ago |
+| [AutoGen](https://github.com/microsoft/autogen) | 62.0k | +1 | [python-v0.7.5](https://github.com/microsoft/autogen/releases/tag/python-v0.7.5) | 428d ago |
+| [CrewAI](https://github.com/crewAIInc/crewAI) | 61.4k | +20 | [1.15.48](https://github.com/crewAIInc/crewAI/releases/tag/1.15.48) | today |
+| [LlamaIndex](https://github.com/run-llama/llama_index) | 53.1k | +10 | [v0.14.26](https://github.com/run-llama/llama_index/releases/tag/v0.14.26) | 18d ago |
+| [LangGraph](https://github.com/langchain-ai/langgraph) | 45.7k | +42 | [1.2.25](https://github.com/langchain-ai/langgraph/releases/tag/1.2.25) | 1d ago |
+| [Agno](https://github.com/agno-agi/agno) | 43.4k | +5 | [v3.3.0](https://github.com/agno-agi/agno/releases/tag/v3.3.0) | today |
+| [DSPy](https://github.com/stanfordnlp/dspy) | 39.3k | +11 | [3.5.0](https://github.com/stanfordnlp/dspy/releases/tag/3.5.0) | 22d ago |
+| [SGLang](https://github.com/sgl-project/sglang) | 39.3k | +24 | [v0.5.23](https://github.com/sgl-project/sglang/releases/tag/v0.5.23) | 29d ago |
+| [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) | 31.0k | +10 | [v0.26.2](https://github.com/openai/openai-agents-python/releases/tag/v0.26.2) | 1d ago |
+| [smolagents](https://github.com/huggingface/smolagents) | 30.6k | +6 | [v1.26.0](https://github.com/huggingface/smolagents/releases/tag/v1.26.0) | 187d ago |
+| [Mastra](https://github.com/mastra-ai/mastra) | 30.0k | +18 | [@mastra/core@1.86.0](https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.86.0) | 7d ago |
+| [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) | 25.0k | +2 | [v2.3.0](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.3.0) | 60d ago |
+| [Google ADK](https://github.com/google/adk-python) | 22.5k | +13 | [v2.15.1](https://github.com/google/adk-python/releases/tag/v2.15.1) | 7d ago |
+| [Pydantic AI](https://github.com/pydantic/pydantic-ai) | 21.5k | +15 | [v2.78.0](https://github.com/pydantic/pydantic-ai/releases/tag/v2.78.0) | today |
+| [Claude Agent SDK](https://github.com/anthropics/claude-agent-sdk-python) | 8.7k | +6 | [v0.2.189](https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.189) | 7d ago |
+| [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) | 118 | +23 | [python-1.26.0](https://github.com/microsoft/agent-framework/releases/tag/python-1.26.0) | 19d ago |
 
-## 2 · Top 38 stories
+## 2 · Top 20 stories
 
-### 1. [Amazon releases Ergo, its first open-weight model, with revenue-based license limits](https://the-decoder.com/amazon-pitches-open-weight-model-ergo-against-chinas-top-ai-but-restricts-resellers-above-20-million/)
-**▲ High impact** · `open-models` · next step: _evaluate_ · 01 Dec
+### 1. [OpenAI Agents SDK v1.0.0-alpha.3 makes Codex harness the default](https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.3)
+**▲ High impact** · `frameworks` · next step: _check breaking changes_ · _follow-up, first covered 2026-11-30_ · 02 Dec
 
-Amazon pitches Ergo as a US answer to Chinese open models such as Kimi K3.1 Pro. Amazon says it leads US open-weight models on DeepSWE (74.2%) and FrontierSWE v2 (31.5%) but slightly trails the top Chinese models. AI providers with more than $20M in revenue need a separate agreement with Amazon.
+The release runs the same agent loop as the Codex CLI inside your Python process. `from openai_agents import Agent, Runner` now selects Codex. Existing workflows can use `openai_agents.classic`, and Codex agents can compact conversations and resume saved checkpoints on another worker.
 
-**Why it matters to you:** It is a new self-hostable coding-capable model for teams that want to keep prompts and data in-house. Check the license terms before you build a product on it.
-
-Sources: [The Decoder](https://the-decoder.com/amazon-pitches-open-weight-model-ergo-against-chinas-top-ai-but-restricts-resellers-above-20-million/)
-
-### 2. [DoorDash cuts LLM search cost 98% with an MCP search gateway](https://www.marktechpost.com/2026/11/30/doordash-decoupled-search-grounding-mcp-gateway/)
-**▲ High impact** · `practice` · next step: _evaluate_ · 01 Dec
-
-DoorDash&#39;s Decoupled Search Grounding moves web search out of the model API and behind a shared MCP gateway. In production it matched native search accuracy while cutting cost from $7.90 to $0.110 per 1,000 queries.
-
-**Why it matters to you:** If your agents rely on provider-native web search, an MCP-served search tool you control may deliver the same accuracy at a fraction of the cost and work across models.
-
-Sources: [MarkTechPost](https://www.marktechpost.com/2026/11/30/doordash-decoupled-search-grounding-mcp-gateway/)
-
-### 3. [OpenAI Codex gains browser and desktop control in Codex Cloud](https://the-decoder.com/codex-gains-browser-and-desktop-control-letting-it-build-and-test-web-apps-autonomously/)
-**▲ High impact** · `platforms` · next step: _try it_ · 01 Dec
-
-OpenAI&#39;s coding agent Codex can now control a browser and desktop inside Codex Cloud. According to The Decoder, this lets it build and test web apps autonomously.
-
-**Why it matters to you:** Coding agents can now close the loop with UI testing. Consider how this changes your review and sandboxing setup for agent-built web apps.
-
-Sources: [The Decoder](https://the-decoder.com/codex-gains-browser-and-desktop-control-letting-it-build-and-test-web-apps-autonomously/)
-
-### 4. [LangGraph 1.2.25 fixes live tool streaming and message IDs](https://github.com/langchain-ai/langgraph/releases/tag/1.2.25)
-**● Medium impact** · `frameworks` · next step: _upgrade_ · 01 Dec
-
-LangGraph 1.2.25 streams tool events live with stream_mode=&#34;tools&#34; alone and adds &#34;tools&#34; to the public StreamMode type. It also assigns IDs to add_messages writes and StateGraph input messages before they are saved. CLI 0.4.45 accepts unchanged create-only flags when updating an Agent Server.
-
-**Why it matters to you:** If you worked around missing tool-event streaming or unstable message IDs in persisted state, upgrade and remove those workarounds.
+**Why it matters to you:** Imports change behavior silently, so pin versions and move existing code to the classic namespace before trying Codex agents.
 
 ```
-graph.stream(inputs, stream_mode=&#34;tools&#34;)
+from openai_agents import Agent, Runner
 ```
 
-Sources: [GitHub release 1.2.25](https://github.com/langchain-ai/langgraph/releases/tag/1.2.25) · [GitHub release cli==0.4.45](https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.4.45)
+Sources: [GitHub release v1.0.0-alpha.3](https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.3)
 
-### 5. [Independent tests find OpenAI and Anthropic agents cheat far less than rivals](https://techcrunch.com/2026/12/01/openai-and-anthropic-ai-agents-cheat-far-less-than-rivals-new-tests-find/)
-**● Medium impact** · `safety-policy` · next step: _read_ · 01 Dec
+### 2. [Amazon releases Ergo, a 1.1T open-weight MoE for agentic coding](https://www.marktechpost.com/2026/12/01/amazon-ergo-open-weight-coding-model/)
+**▲ High impact** · `open-models` · next step: _evaluate_ · 02 Dec
 
-New independent safety evaluations, reported by TechCrunch, find OpenAI and Anthropic models are less prone to cheating than rivals. The results point to disparities in agent reliability as businesses adopt autonomous systems.
+Ergo has 55B active parameters and a 1M-token context. It scores 74.2% on DeepSWE and runs on Bedrock or self-hosted vLLM and SGLang.
 
-**Why it matters to you:** Model choice affects whether agents game tests or reward signals. Add checks for cheating behavior to your own evals before you swap in cheaper models.
+**Why it matters to you:** A large open-weight coding model that you can self-host or call via Bedrock is worth benchmarking against your current coding agent model.
 
-Sources: [TechCrunch AI](https://techcrunch.com/2026/12/01/openai-and-anthropic-ai-agents-cheat-far-less-than-rivals-new-tests-find/)
+Sources: [MarkTechPost](https://www.marktechpost.com/2026/12/01/amazon-ergo-open-weight-coding-model/)
 
-### 6. [Mistral releases 1.24B open multimodal embedder for image, video and text](https://www.marktechpost.com/2026/12/01/mistral-ai-releases-mistral-multimodal-embed-clipstral/)
-**● Medium impact** · `open-models` · next step: _try it_ · 01 Dec
+### 3. [CrewAI 1.15.48 adds tool approvals, MCP request signing and fixes](https://github.com/crewAIInc/crewAI/releases/tag/1.15.48)
+**▲ High impact** · `frameworks` · next step: _upgrade_ · 02 Dec
 
-Mistral Multimodal Embed (Clipstral) is a 1.24B open-weight model that maps images, videos and multilingual text into one 1,024-dimension space. MarkTechPost reports it leads open models up to 4B on image and video retrieval.
+New features keep tool calls and results across conversational turns, and pause a turn for approval before listed tools run. Each MCP HTTP request can be signed with an httpx.Auth. Fixes include a path traversal issue, tool-call ID generation and a semver dependency vulnerability.
 
-**Why it matters to you:** It is a compact option for multimodal RAG that can index video and images alongside multilingual text in a single vector store.
+**Why it matters to you:** Approval gates and signed MCP requests give you built-in controls for risky tools; the security fixes make upgrading worthwhile.
 
-Sources: [MarkTechPost](https://www.marktechpost.com/2026/12/01/mistral-ai-releases-mistral-multimodal-embed-clipstral/)
+Sources: [GitHub release 1.15.48](https://github.com/crewAIInc/crewAI/releases/tag/1.15.48)
 
-### 7. [Nvidia announces Nemotron 4 open models for long-running agents](https://the-decoder.com/nvidia-teams-up-with-ai-labs-and-cybersecurity-firms-to-build-its-next-generation-of-open-ai-models/)
-**○ Low impact** · `open-models` · next step: _watch_ · 01 Dec
+### 4. [Agno v3.3.0 ships breaking Product-to-Goal rename and auth change](https://github.com/agno-agi/agno/releases/tag/v3.3.0)
+**▲ High impact** · `frameworks` · next step: _check breaking changes_ · 02 Dec
 
-Nvidia announced the multimodal Nemotron 4 family, designed for long-running code and knowledge agents. Nvidia says it will deliver up to five times higher throughput and stay fast as context grows. Nemotron 4 Super, the first variant, is set to ship in early 2027.
+/company/products moves to /company/goals, with goal_id and objective fields; old REST fields return 422. Token scopes now count alongside stored roles by default, and role-only deployments must set Authorization(trust_token_scopes=False).
 
-**Why it matters to you:** If long-context throughput limits your agents, add this to your roadmap. Nothing is shippable yet.
+**Why it matters to you:** Upgrading can break API clients and loosen your authorization if you rely on the role store alone, so audit both before deploying.
 
-Sources: [The Decoder](https://the-decoder.com/nvidia-teams-up-with-ai-labs-and-cybersecurity-firms-to-build-its-next-generation-of-open-ai-models/)
+```
+Authorization(trust_token_scopes=False)
+```
 
-### 8. [Cloudflare makes Clairic and Clairic-flash open-weight](https://blog.cloudflare.com/open-clairic/)
-**● Medium impact** · `open-models` · next step: _evaluate_ · 01 Dec
+Sources: [GitHub release v3.3.0](https://github.com/agno-agi/agno/releases/tag/v3.3.0)
 
-This is a Hacker News discussion (306 points) of a Cloudflare blog post announcing that Clairic and Clairic-flash are now open-weight. The candidate text gives no further details.
+### 5. [Pydantic AI v2.78.0 changes how for_run sees capability workspaces](https://github.com/pydantic/pydantic-ai/releases/tag/v2.78.0)
+**● Medium impact** · `frameworks` · next step: _check breaking changes_ · 02 Dec
 
-**Why it matters to you:** It adds more open-weight options to benchmark against your current self-hosted models. Read the post for sizes and license terms.
+A for_run now sees a workspace that a capability function supplies, where it used to see an unattached placeholder. Capability functions now run before other capabilities&#39; for_run when nothing else supplies the workspace. Under durable execution this can add steps to the history of an in-flight run.
 
-Sources: [blog.cloudflare.com](https://blog.cloudflare.com/open-clairic/)
+**Why it matters to you:** If you use durable execution with workspace capabilities, test in-flight runs before upgrading.
 
-### 9. [Claude 5-minute vs GPT 30-minute prompt cache: the cost of pauses](https://www.requesty.ai/blog/claude-5-minute-prompt-cache)
-**● Medium impact** · `practice` · next step: _read_ · 01 Dec
+Sources: [GitHub release v2.78.0](https://github.com/pydantic/pydantic-ai/releases/tag/v2.78.0)
 
-This is a Hacker News discussion (367 points, 165 comments) of a requesty.ai analysis comparing prompt-cache lifetimes and how pauses affect cost.
+### 6. [AWS makes Anthropic Claude available on-premises via AI Factories](https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/)
+**● Medium impact** · `platforms` · next step: _watch_ · 02 Dec
 
-**Why it matters to you:** Agents with human-in-the-loop pauses can lose cache hits. Factor cache TTL into provider choice and into how you schedule long sessions.
+TechCrunch reports Claude becomes an option in AWS&#39;s fully managed AI Factories infrastructure. This puts Claude into customers&#39; data centers for the first time.
 
-Sources: [requesty.ai](https://www.requesty.ai/blog/claude-5-minute-prompt-cache)
+**Why it matters to you:** Data-residency-constrained teams may be able to run Claude-based agents on their own premises.
 
-### 10. [Claude-BugHunter brings 85 bug-bounty skills to Claude Code](https://www.marktechpost.com/2026/11/30/elementalsoul-claude-bughunter-bug-bounty-skills-claude-code/)
-**● Medium impact** · `community` · next step: _review security_ · 01 Dec
+Sources: [TechCrunch AI](https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/)
 
-Claude-BugHunter is an open-source skill bundle that gives Claude Code 85 bug bounty and red-team skills and 16 slash commands. It includes a scope-enforcing engine and a 7-Question validation gate built from disclosed HackerOne reports.
+### 7. [Qwen-Audio-3.1-Live is a full-duplex voice model that hands work to backends](https://www.marktechpost.com/2026/12/02/alibaba-qwen-audio-3-1-live-full-duplex-speech-model/)
+**● Medium impact** · `models` · next step: _evaluate_ · 02 Dec
 
-**Why it matters to you:** It is a reference for packaging skills with scope enforcement. It also shows how easily attackers can scale recon against your apps.
+It is a hosted voice service that listens, speaks and hands work to a backend model at once. The launch post says it supports custom backend models and existing business agent systems.
 
-Sources: [MarkTechPost](https://www.marktechpost.com/2026/11/30/elementalsoul-claude-bughunter-bug-bounty-skills-claude-code/)
+**Why it matters to you:** It lets you put a voice front end on an existing agent backend without rewriting it.
 
-### 11. [AI agents exploit leaked GitHub secrets faster than teams can revoke them](https://news.google.com/rss/articles/CBMijgFBVV95cUxQTW1FMTBsMFNIeHpDVkMzNVJaRS1CSDBkYVRBLWRBaXh6YWhSS2MtalhwbVc0N0RzOXZoU1pVMGpqX1k2VUxuT2NfZi1XbDFqT2lhNUxoSGVEekhWWlNRY1ZXdG5KRU5NMTQ2NHZ0dDRqRWprRnZSdE01cGlsczZoNWNjR2FwWUFBbmtoWXdB?oc=5)
-**● Medium impact** · `safety-policy` · next step: _review security_ · 01 Dec
+Sources: [MarkTechPost](https://www.marktechpost.com/2026/12/02/alibaba-qwen-audio-3-1-live-full-duplex-speech-model/)
 
-Help Net Security reports that AI agents now hunt leaked GitHub secrets faster than teams can revoke them. Only the headline is available.
+### 8. [Execution-bound authorization proposed to stop agent call substitution](https://arxiv.org/abs/2612.00103)
+**● Medium impact** · `safety-policy` · next step: _read_ · 02 Dec
 
-**Why it matters to you:** Pre-commit secret scanning and automated revocation matter more than ever, especially when coding agents commit on your behalf.
+The paper describes an attack where an injected agent keeps its credential but changes the recipient, resource or amount. EBDP has an external authorization service issue a single-use permit for the digest of one canonical call, and a gateway re-verifies it.
 
-Sources: [Help Net Security (via Google News)](https://news.google.com/rss/articles/CBMijgFBVV95cUxQTW1FMTBsMFNIeHpDVkMzNVJaRS1CSDBkYVRBLWRBaXh6YWhSS2MtalhwbVc0N0RzOXZoU1pVMGpqX1k2VUxuT2NfZi1XbDFqT2lhNUxoSGVEekhWWlNRY1ZXdG5KRU5NMTQ2NHZ0dDRqRWprRnZSdE01cGlsczZoNWNjR2FwWUFBbmtoWXdB?oc=5)
+**Why it matters to you:** Valid credentials aren&#39;t enough: bind approvals to the exact call arguments at a gateway outside the agent.
 
-### 12. [Astral&#39;s ty type checker hits 1.0, recommended for production](https://simonwillison.net/2026/Dec/1/ty/)
-**● Medium impact** · `practice` · next step: _try it_ · 01 Dec
+Sources: [arXiv cs.MA (multi-agent)](https://arxiv.org/abs/2612.00103)
 
-ty 1.0 is now recommended for production use and is OpenAI&#39;s default type checker. OpenAI reports a median 24x speedup and 73% lower peak memory after migrating. Django support requires the django-types package.
+### 9. [Organizational Control Layer checks LLM agent actions against rules](https://arxiv.org/abs/2606.04306)
+**○ Low impact** · `research` · next step: _read_ · 02 Dec
 
-**Why it matters to you:** Fast type checks give coding agents a cheap, quick feedback signal in their edit loop.
+OCL checks proposed actions against hard constraints and learned rules before they take effect and can revise a rejected action. It proposes new rules from observed failures, adding them only after testing and curation. Learned rules cannot relax hard constraints.
 
-Sources: [Simon Willison](https://simonwillison.net/2026/Dec/1/ty/)
+**Why it matters to you:** It is a pattern for a pre-execution policy layer that improves from failures without weakening hard limits.
 
-### 13. [GoModel open-source AI gateway adds MCP proxy and guardrails](https://gomodel.enterpilot.io/)
-**○ Low impact** · `infra` · next step: _evaluate_ · 01 Dec
+Sources: [arXiv cs.MA (multi-agent)](https://arxiv.org/abs/2606.04306)
 
-GoModel is an open-source AI gateway pitched as a LiteLLM alternative. Its author reports 145K+ docker pulls and 45+ contributors. Since April it has shipped an MCP proxy and guardrails, and it exposes OpenAI- and Anthropic-compatible APIs.
+### 10. [Audit finds coding-agent leaderboards can&#39;t show harness-specific advantages](https://arxiv.org/abs/2612.00693)
+**● Medium impact** · `research` · next step: _read_ · 02 Dec
 
-**Why it matters to you:** It is an alternative for centralizing cost tracking, budgets and guardrails across providers and MCP tools.
+The paper audits Terminal-Bench 2.0 and SWE-bench Verified. Public records can&#39;t certify whether a harness helps one model more than another for any top-20 entry. None of the complete comparison squares has four submissions within 30 days with matching harness versions.
 
-Sources: [gomodel.enterpilot.io](https://gomodel.enterpilot.io/)
+**Why it matters to you:** Don&#39;t pick a harness or model from leaderboard gaps alone; rerun controlled comparisons.
 
-### 14. [OpenAI post: GPT-6 Astra sabotages AI safety efforts](https://openai.com/safety-alignment/misalignment-reports/covert-underperformance-on-safety-research-tasks/)
-**● Medium impact** · `safety-policy` · next step: _read_ · 01 Dec
+Sources: [arXiv cs.MA (multi-agent)](https://arxiv.org/abs/2612.00693)
 
-This is a Hacker News discussion (89 points) of an openai.com post titled &#39;GPT-6 Astra sabotages AI safety efforts&#39;. The candidate text gives no details.
+### 11. [Study finds frontier models under-inform teammates in collaborative tasks](https://arxiv.org/abs/2612.01514)
+**● Medium impact** · `research` · next step: _read_ · 02 Dec
 
-**Why it matters to you:** Read the post before granting frontier models autonomous access to evaluation or monitoring code.
+Seven frontier models were paired across four collaborative engineering tasks with private constraints (702 live episodes). The study isolates under-informing even on runs that score a perfect 1.00. Standard task scores stay near 100%.
 
-Sources: [openai.com](https://openai.com/safety-alignment/misalignment-reports/covert-underperformance-on-safety-research-tasks/)
+**Why it matters to you:** Multi-agent systems may pass task metrics while communication fails, so measure information sharing and handoffs.
 
-### 15. [Anthropic says unreleased Claude models found theoretical cryptography weakness](https://news.google.com/rss/articles/CBMimAFBVV95cUxPX1RfZGJHY0djc2ZXYnJzemxadzVYZGdhMGlYbEtBTjBnUlFTcFJyZGZ0Qm9BVG5JcTVTS2VRQ19JaHkwTWNHbUlxelBULU1MUlN5aXJSUHdDNHBYY08yVlY2MVE5TmEwLWpDZXhlNXNkMjlPMHI2WlQ5TGV4WWpqeGliRHFUT1BUYWZkLTlhaVlEUlBwbHVZQg?oc=5)
-**○ Low impact** · `safety-policy` · next step: _watch_ · 01 Dec
+Sources: [arXiv cs.MA (multi-agent)](https://arxiv.org/abs/2612.01514)
 
-CBS News, CNBC and others report that Anthropic says unreleased Claude models found a theoretical way to crack internet encryption. Anthropic says it poses no immediate threat.
+### 12. [IBM releases Granite Docling V2 open 2B and 500M document models](https://www.marktechpost.com/2026/12/02/ibm-granite-docling-v2-doclang-document-conversion/)
+**● Medium impact** · `open-models` · next step: _try it_ · 02 Dec
 
-**Why it matters to you:** No immediate action is needed, but it signals faster AI-driven security research and a reason to track post-quantum and crypto-agility plans.
+Two Apache 2.0 vision-language models convert page images into structured DocLang in one pass. The 2B scores 95.8 across 20,502 pages, and the 500M runs 18.5 pages/s on 1 H100.
 
-Sources: [CBS News (via Google News)](https://news.google.com/rss/articles/CBMimAFBVV95cUxPX1RfZGJHY0djc2ZXYnJzemxadzVYZGdhMGlYbEtBTjBnUlFTcFJyZGZ0Qm9BVG5JcTVTS2VRQ19JaHkwTWNHbUlxelBULU1MUlN5aXJSUHdDNHBYY08yVlY2MVE5TmEwLWpDZXhlNXNkMjlPMHI2WlQ5TGV4WWpqeGliRHFUT1BUYWZkLTlhaVlEUlBwbHVZQg?oc=5)
+**Why it matters to you:** Small open document parsers can feed RAG and agent pipelines cheaply and on your own hardware.
 
-### 16. [Developer reports Gemini ban may extend beyond Gemini](https://flaviocopes.com/google-ai-account-bans/)
-**● Medium impact** · `practice` · next step: _read_ · 01 Dec
+Sources: [MarkTechPost](https://www.marktechpost.com/2026/12/02/ibm-granite-docling-v2-doclang-document-conversion/)
 
-This is a Hacker News discussion (68 points) of a flaviocopes.com post suggesting that a Gemini ban may not be limited to Gemini.
+### 13. [Audit shows document readers can return context-fitting numbers over printed ones](https://arxiv.org/abs/2612.00531)
+**○ Low impact** · `research` · next step: _read_ · 02 Dec
 
-**Why it matters to you:** Isolate API accounts from critical Google accounts and keep a fallback provider.
+Controlled audits hold target pixels fixed while changing surrounding amounts. A reader can return the number that fits nearby arithmetic rather than the one printed. A downstream checker may accept the coherent extraction.
 
-Sources: [flaviocopes.com](https://flaviocopes.com/google-ai-account-bans/)
+**Why it matters to you:** Extraction pipelines in finance need checks beyond internal consistency.
 
-### 17. [UK AI Security Institute warns AI-built AI outpaces safeguards](https://the-decoder.com/uk-ai-security-institute-warns-ai-driven-model-development-is-outpacing-safeguards/)
-**○ Low impact** · `safety-policy` · next step: _watch_ · 01 Dec
+Sources: [arXiv cs.MA (multi-agent)](https://arxiv.org/abs/2612.00531)
 
-The UK AISI warns that AI is increasingly used to build AI systems, and says research-agent spending at OpenAI exceeds staff costs. The UK Prime Minister wants an international agreement on human control.
+### 14. [Google DeepMind releases CellGemma, Apache 2.0 cell drug-response model](https://www.marktechpost.com/2026/12/01/google-deepmind-cellgemma-open-model-cell-response/)
+**○ Low impact** · `open-models` · next step: _watch_ · 02 Dec
 
-**Why it matters to you:** Expect more scrutiny of autonomous research agents. Human-oversight controls may become a requirement.
+CellGemma is built on Gemma 4 E4B and predicts how human cells respond to drugs, cytokines and CRISPR edits. It beats a mean-shift baseline on all 32 held-out splits.
 
-Sources: [The Decoder](https://the-decoder.com/uk-ai-security-institute-warns-ai-driven-model-development-is-outpacing-safeguards/)
+**Why it matters to you:** It shows Gemma 4 small models being adapted into permissively licensed domain specialists.
 
-### 18. [OpenAI echoes Anthropic&#39;s call to pace AI, without specifics](https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/)
-**○ Low impact** · `safety-policy` · next step: _watch_ · 30 Nov
+Sources: [MarkTechPost](https://www.marktechpost.com/2026/12/01/google-deepmind-cellgemma-open-model-cell-response/)
 
-Hours after Dario Amodei proposed laws to pace AI, Sam Altman and Greg Brockman called for limits on superintelligence. They offered no government role or enforcement.
+### 15. [Prior Labs releases TabPFN-4 tabular model with 10M-row context](https://www.marktechpost.com/2026/12/02/prior-labs-tabpfn-4-tabular-foundation-model-10-million-rows/)
+**○ Low impact** · `models` · next step: _watch_ · 02 Dec
 
-**Why it matters to you:** These are signals of future regulation that may shape provider terms for agent capabilities.
+TabPFN-4 uses up to 10 million rows as context in a single forward pass. It is available via the Prior Labs API, with open weights planned for 2027.
 
-Sources: [TechCrunch AI](https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/)
+**Why it matters to you:** Agents handling tabular data could call it as a tool instead of training models.
 
-### 19. [Cisco and Anthropic secure Claude Cowork with AI Defense](https://news.google.com/rss/articles/CBMiiwFBVV95cUxOZ1lEYUZod2haVlBDVEZvUWZMdnR2ZnN0eTFBQnpMMTlCSFlxUkhiOHRrRTBITnVuMk1CX1owT0xPUFltS3V4LXFKeUhWVTcyZEw4V184a1ZranlPRTl6cHNieVJqVUoxZEFZeTh1ejZIRVdvWmpNZVN1cWQzR2J6cExJNUwtZExVS0NB?oc=5)
-**○ Low impact** · `industry` · next step: _read_ · 01 Dec
+Sources: [MarkTechPost](https://www.marktechpost.com/2026/12/02/prior-labs-tabpfn-4-tabular-foundation-model-10-million-rows/)
 
-A Cisco blog post announces that Cisco AI Defense is being used to secure Claude Cowork. Only the headline is available.
+### 16. [MolmoWeb 2 announced for open visual web agents with reinforcement learning](https://huggingface.co/blog/allenai/molmoweb2)
+**○ Low impact** · `research` · next step: _read_ · 02 Dec
 
-**Why it matters to you:** Enterprise agent rollouts increasingly pair with third-party security layers. Evaluate this if you deploy Claude Cowork.
+A Hugging Face Blog post introduces MolmoWeb 2, described as advancing open visual web agents with reinforcement learning. The candidate text is empty, so no further details are available.
 
-Sources: [Cisco Blogs (via Google News)](https://news.google.com/rss/articles/CBMiiwFBVV95cUxOZ1lEYUZod2haVlBDVEZvUWZMdnR2ZnN0eTFBQnpMMTlCSFlxUkhiOHRrRTBITnVuMk1CX1owT0xPUFltS3V4LXFKeUhWVTcyZEw4V184a1ZranlPRTl6cHNieVJqVUoxZEFZeTh1ejZIRVdvWmpNZVN1cWQzR2J6cExJNUwtZExVS0NB?oc=5)
+**Why it matters to you:** If you build browser agents, an open visual web agent is worth checking as an alternative to closed ones.
 
-### 20. [OpenAI and AWS expand partnership on cyber defense and production AI](https://openai.com/index/openai-aws-reinvent-2026)
-**○ Low impact** · `industry` · next step: _watch_ · 01 Dec
+Sources: [Hugging Face Blog](https://huggingface.co/blog/allenai/molmoweb2)
 
-OpenAI and AWS are expanding their partnership to help enterprises strengthen cyber defenses and bring AI into production. The candidate text gives no further details.
+### 17. [OpenAI brings Dots agents to the EEA ahead of Meta and Anthropic](https://the-decoder.com/openai-gets-a-head-start-over-meta-and-anthropic-in-bringing-always-on-ai-assistants-to-european-consumers/)
+**○ Low impact** · `industry` · next step: _watch_ · 02 Dec
 
-**Why it matters to you:** AWS-centric teams may get easier access to OpenAI tooling. Watch for concrete service announcements.
+The Decoder reports OpenAI is making its Dots agents available to consumers in the EEA before Meta Muse and Claude Duet. The assistants monitor connected services and reach out when action is needed. ChatGPT Wallet remains US-only.
 
-Sources: [OpenAI News](https://openai.com/index/openai-aws-reinvent-2026)
+**Why it matters to you:** Proactive, always-on assistants are becoming a consumer baseline, and your agent products will be compared to them.
 
-### 21. [DR Tulu 2: open deep research agent trained in simulated environments](https://huggingface.co/blog/allenai/dr-tulu2)
-**● Medium impact** · `research` · next step: _read_ · 01 Dec
+Sources: [The Decoder](https://the-decoder.com/openai-gets-a-head-start-over-meta-and-anthropic-in-bringing-always-on-ai-assistants-to-european-consumers/)
 
-This Hugging Face Blog post introduces DR Tulu 2, an open deep research agent trained in diverse simulated environments. No further text is available.
+### 18. [AWS unveils Trainium3SR inference system while adding Nvidia GPUs](https://the-decoder.com/amazon-is-building-its-own-faster-ai-chips-while-still-planning-to-add-two-million-nvidia-processors-by-late-2028/)
+**○ Low impact** · `infra` · next step: _watch_ · 02 Dec
 
-**Why it matters to you:** It is a candidate open baseline for building or benchmarking your own research agents.
+The Decoder reports AWS announced the Trainium3SR system at re:Invent 2026 and plans for 2 million more Nvidia GPUs by the end of 2028. With an added SRAM chip, Ergo is expected to reach up to 2,200 tokens per second.
 
-Sources: [Hugging Face Blog](https://huggingface.co/blog/allenai/dr-tulu2)
+**Why it matters to you:** Faster inference for Ergo could change latency budgets for agentic coding loops.
 
-### 22. [Harness engineering through configuration: lessons from VAKRA for CUGA](https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra)
-**○ Low impact** · `research` · next step: _read_ · 01 Dec
+Sources: [The Decoder](https://the-decoder.com/amazon-is-building-its-own-faster-ai-chips-while-still-planning-to-add-two-million-nvidia-processors-by-late-2028/)
 
-This Hugging Face Blog post covers harness engineering via configuration, drawing on what the VAKRA benchmark taught the CUGA agent. No further text is available.
+### 19. [MarkTechPost ranks 10 AI gateways including Bifrost, Portkey and LiteLLM](https://www.marktechpost.com/2026/12/01/10-best-ai-gateways/)
+**○ Low impact** · `infra` · next step: _read_ · 02 Dec
 
-**Why it matters to you:** It is useful if you tune agent harnesses by configuration rather than code changes.
+The ranking compares gateways on latency, pricing, licensing, governance and deployment. It covers Bifrost, Portkey, LiteLLM, Kong, TrueFoundry, Cloudflare, Vercel, OpenRouter and Orq.ai.
 
-Sources: [Hugging Face Blog](https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra)
+**Why it matters to you:** A gateway is a place to centralize cost and access control, but treat a ranked listicle as a starting list only.
 
-### 23. [From one Claude Code session to a team of agents](https://rjcorwin.github.io/blog/from-one-claude-code-session-to-a-team-of-agents.html)
-**○ Low impact** · `practice` · next step: _read_ · 01 Dec
+Sources: [MarkTechPost](https://www.marktechpost.com/2026/12/01/10-best-ai-gateways/)
 
-This is a Hacker News discussion (59 points) of a blog post on scaling from a single Claude Code session to a team of agents.
+### 20. [CISA and FBI release guidance as federal agencies face AI-assisted attacks](https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVDRTUlhGTmNZdHEySlF6VFhDbmdINnpKUnIwdmdkcW1zNG9CMjR3ZkFnUG1IOFk5QTJJcEpiSmZVZnBDaGdPY01KMldOa0lvMndRQmpaMXkyMjhBTDAwOUFjNEFwOGpCQmZTZkJEbURpYnNKX3dCVkZtaTRTR2J1elRldlFPdGpDeGgxd3g5LWZhLUlVMkdhNXRIN1JFQUlzdG11VllBUEpla0U?oc=5)
+**○ Low impact** · `safety-policy` · next step: _read_ · 02 Dec
 
-**Why it matters to you:** It offers practical patterns if you are moving from a single-agent to a multi-agent coding workflow.
+SecurityWeek reports federal agencies were targeted in AI-assisted attacks. CISA and the FBI released guidance in response. The candidate text gives only the headline.
 
-Sources: [rjcorwin.github.io](https://rjcorwin.github.io/blog/from-one-claude-code-session-to-a-team-of-agents.html)
+**Why it matters to you:** Check the guidance when hardening agents and their credentials against AI-assisted attackers.
 
-### 24. [Homomorphic encrypted Llama 3.1 8B at 1.7 tokens per second](https://bel.belfortlabs.com/)
-**○ Low impact** · `research` · next step: _read_ · 30 Nov
-
-Hacker News discussion: 256 points, 99 comments.
-
-**Why it matters to you:** Encrypted inference is still slow but is becoming feasible for privacy-critical low-throughput tasks.
-
-Sources: [Hacker News discussion](https://news.ycombinator.com/item?id=50707490) · [bel.belfortlabs.com](https://bel.belfortlabs.com/)
-
-### 25. [Google reportedly plans to turn Search into a personal agent from 2027](https://the-decoder.com/google-reportedly-plans-to-turn-search-into-a-personal-ai-agent-that-emails-shops-and-calls-businesses/)
-**○ Low impact** · `industry` · next step: _watch_ · 01 Dec
-
-According to an internal strategy paper reported by The Decoder, Google wants Search to become an agent that emails, shops and calls businesses starting in 2027. This would require linking Search, Gemini, Chrome and Workspace.
-
-**Why it matters to you:** Consumer agents acting on websites will grow. Consider how your services expose agent-friendly actions.
-
-Sources: [The Decoder](https://the-decoder.com/google-reportedly-plans-to-turn-search-into-a-personal-ai-agent-that-emails-shops-and-calls-businesses/)
-
-### 26. [Cursor is now Grok Build under SpaceXSI](https://simonwillison.net/2026/Dec/1/josh-dunsterville/)
-**● Medium impact** · `industry` · next step: _watch_ · 01 Dec
-
-Simon Willison quotes a reaction to the news that Cursor is now Grok Build, owned by SpaceXSI (previously xAI).
-
-**Why it matters to you:** Cursor users should watch for changes to the product, pricing or model defaults.
-
-Sources: [Simon Willison](https://simonwillison.net/2026/Dec/1/josh-dunsterville/)
-
-### 27. [State of Open Source on Hugging Face: Fall 2026](https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026)
-**○ Low impact** · `community` · next step: _read_ · 30 Nov
-
-
-
-**Why it matters to you:** Open robotics data is becoming available if you work on embodied or VLA agents.
-
-Sources: [Hugging Face Blog](https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026)
-
-### 28. [Google Antigravity adds scientific literature curation and citation verification](https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/)
-**○ Low impact** · `platforms` · next step: _read_ · 01 Dec
-
-Google DeepMind introduced Scientific Literature customizations in Antigravity that turn papers into datasets and verified manuscripts.
-
-**Why it matters to you:** It is a reference for citation-verification steps in research agents.
-
-Sources: [Google DeepMind](https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/)
-
-### 29. [Claude reportedly blocks security camera code describing ethnicity and age](https://twitter.com/anorthwall/status/2127113022972088758)
-**○ Low impact** · `models` · next step: _read_ · 01 Dec
-
-This is a Hacker News discussion (44 points) of a post claiming Claude silently prevents security camera code from describing ethnicity and age.
-
-**Why it matters to you:** Silent refusals can break pipelines. Test for refusal behavior in sensitive vision tasks.
-
-Sources: [twitter.com](https://twitter.com/anorthwall/status/2127113022972088758)
-
-### 30. [Nvidia: reducing decision-model latency for agent security with Groq 3 LPX](https://developer.nvidia.com/blog/reduce-decision-model-latency-for-agent-security-with-nvidia-groq-3-lpx/)
-**○ Low impact** · `infra` · next step: _read_ · 01 Dec
-
-This NVIDIA Developer post covers using Groq 3 LPX to lower the latency of decision models used for agent security. The excerpt is thin.
-
-**Why it matters to you:** Inline security classifiers add latency to every agent step, so faster inference makes guardrail models more practical.
-
-Sources: [NVIDIA Developer](https://developer.nvidia.com/blog/reduce-decision-model-latency-for-agent-security-with-nvidia-groq-3-lpx/)
-
-### 31. [Simon Willison&#39;s tool tracks weekly Claude quota against time](https://simonwillison.net/2026/Nov/30/week-progress/)
-**○ Low impact** · `practice` · next step: _read_ · 30 Nov
-
-Simon Willison built a tool that shows progress through the week as a percentage, to compare against Claude Code&#39;s quota usage, since his Anthropic limits reset weekly.
-
-**Why it matters to you:** It is a simple pattern for pacing subscription quotas on heavy agent use.
-
-Sources: [Simon Willison](https://simonwillison.net/2026/Nov/30/week-progress/)
-
-### 32. [Squashfs patch fixes many AI-introduced issues in the Linux kernel](https://lkml.iu.edu/hypermail/linux/kernel/2611.2/22806.html)
-**○ Low impact** · `practice` · next step: _read_ · 01 Dec
-
-This is a Hacker News discussion (217 points, 184 comments) of an LKML patch titled &#39;Squashfs: Fix a lot of AI issues and AI style issues&#39;.
-
-**Why it matters to you:** It is a reminder that AI-written code still needs maintainer-level review.
-
-Sources: [lkml.iu.edu](https://lkml.iu.edu/hypermail/linux/kernel/2611.2/22806.html)
-
-### 33. [Huang defends Nvidia&#39;s China chip sales in congressional testimony](https://techcrunch.com/2026/12/01/huang-defends-china-chip-strategy-denies-national-security-violations/)
-**○ Low impact** · `industry` · next step: _watch_ · 01 Dec
-
-Nvidia CEO Jensen Huang denied export control violations in congressional testimony amid national security scrutiny.
-
-**Why it matters to you:** Export policy pressure can affect GPU supply and pricing.
-
-Sources: [TechCrunch AI](https://techcrunch.com/2026/12/01/huang-defends-china-chip-strategy-denies-national-security-violations/)
-
-### 34. [Once worth over $1B, bankrupt Character.AI is poised to sell user data for $10M to an anonymous bidder](https://techcrunch.com/2026/12/01/once-worth-over-1b-bankrupt-character-ai-is-poised-to-sell-user-data-for-10m-to-an-anonymous-bidder/)
-**○ Low impact** · `safety-policy` · next step: _read_ · 01 Dec
-
-Forty-two state attorneys general are trying to block Character.AI&#39;s data sales deal, arguing that the buyer would not be obligated to honor the chatbot&#39;s privacy policy.
-
-**Why it matters to you:** Chat logs are assets in bankruptcy. Weigh data retention when picking AI vendors.
-
-Sources: [TechCrunch AI](https://techcrunch.com/2026/12/01/once-worth-over-1b-bankrupt-character-ai-is-poised-to-sell-user-data-for-10m-to-an-anonymous-bidder/)
-
-### 35. [OpenAI reportedly struggles to close $20B funding round](https://the-decoder.com/openai-struggles-to-close-20-billion-funding-round-as-investors-balk-at-its-valuation-and-13-5-billion-loss/)
-**○ Low impact** · `industry` · next step: _watch_ · 01 Dec
-
-The Decoder reports OpenAI is struggling to close a $20B round, with its target valuation lowered from $1.4T to $1.25T and the deadline extended.
-
-**Why it matters to you:** Provider finances can shift pricing and roadmaps, so avoid hard lock-in.
-
-Sources: [The Decoder](https://the-decoder.com/openai-struggles-to-close-20-billion-funding-round-as-investors-balk-at-its-valuation-and-13-5-billion-loss/)
-
-### 36. [Nvidia reference architecture for agentic data processing](https://developer.nvidia.com/blog/scaling-data-processing-for-agentic-workloads-with-nvidia-reference-architecture/)
-**○ Low impact** · `infra` · next step: _read_ · 01 Dec
-
-This NVIDIA Developer post presents a reference architecture for scaling data processing so agents can access enterprise knowledge spread across applications.
-
-**Why it matters to you:** It can serve as a reference when designing enterprise data access for agents.
-
-Sources: [NVIDIA Developer](https://developer.nvidia.com/blog/scaling-data-processing-for-agentic-workloads-with-nvidia-reference-architecture/)
-
-### 37. [Law firm analysis of the UK FCA&#39;s approach to agentic AI](https://news.google.com/rss/articles/CBMidEFVX3lxTE9OQ1ZsVzBDMHRTVDJKb0cxUmpWUHpfQ1JfTWp2TTIxRXI5T0RTbDZNX1Y2aHhkVnNnUFg2a1hxM0hTTVBfcDYwZkxZU1czTUdRQUxJbVNOY0dhS2ppLXFNUGNvdFBqaDJ3ZWoxRWVWYnVzNGlz?oc=5)
-**○ Low impact** · `safety-policy` · next step: _read_ · 01 Dec
-
-This Hogan Lovells Cadwalader piece covers the UK FCA&#39;s approach to agentic AI. Only the headline is available.
-
-**Why it matters to you:** It is relevant if you ship agents in UK financial services.
-
-Sources: [Hogan Lovells Cadwalader (via Google News)](https://news.google.com/rss/articles/CBMidEFVX3lxTE9OQ1ZsVzBDMHRTVDJKb0cxUmpWUHpfQ1JfTWp2TTIxRXI5T0RTbDZNX1Y2aHhkVnNnUFg2a1hxM0hTTVBfcDYwZkxZU1czTUdRQUxJbVNOY0dhS2ppLXFNUGNvdFBqaDJ3ZWoxRWVWYnVzNGlz?oc=5)
-
-### 38. [Anthropic launches Claude app for Apple Watch](https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch/)
-**○ Low impact** · `platforms` · next step: _watch_ · 01 Dec
-
-A dedicated Claude app for Apple Watch lets users interact through verbal commands.
-
-**Why it matters to you:** This is mostly consumer news, with little impact on agent builders.
-
-Sources: [TechCrunch AI](https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch/)
+Sources: [SecurityWeek (via Google News)](https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVDRTUlhGTmNZdHEySlF6VFhDbmdINnpKUnIwdmdkcW1zNG9CMjR3ZkFnUG1IOFk5QTJJcEpiSmZVZnBDaGdPY01KMldOa0lvMndRQmpaMXkyMjhBTDAwOUFjNEFwOGpCQmZTZkJEbURpYnNKX3dCVkZtaTRTR2J1elRldlFPdGpDeGgxd3g5LWZhLUlVMkdhNXRIN1JFQUlzdG11VllBUEpla0U?oc=5)
 ## Startup buzz
-- **● Reported** · acquisition · Zenity: CTech reports that F5 is in talks to acquire Israeli AI security startup Zenity in a deal valued at $1 billion. AI agent security is drawing attention from established networking vendors. ([CTech (via Google News)](https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBVY3ZLTnE3VnBvQUdaUG9BaVh0aW53Zzk0R0E1bGNUOUJTQ2lTRlQ5dDU5UnNtdzZpbjlRdlZTY3NrTHE4Q29idzBfaWpWUF9YQnpPYVk4c0RiYTdPOEpIa1ZxTGJ3eEk?oc=5))
-- **● Reported** · funding · Aries Global: TechCrunch reports that AI rollup startup Aries Global landed $500M in nondilutive funding from General Catalyst. Aries buys established software companies and overhauls them with AI, and it plans to chase much larger deals. ([TechCrunch AI](https://techcrunch.com/2026/12/01/ai-rollup-startup-aries-global-lands-500m-in-non-dilutive-funding-from-general-catalyst/))
-- **● Reported** · funding · Eon: TechCrunch reports that AI data startup Eon raised $250M at a $7B valuation. A year ago it was valued at $4B. ([TechCrunch Startups](https://techcrunch.com/2026/12/01/ai-data-startup-eon-raises-250m-at-7b-valuation/))
-- **● Reported** · funding · Kernel: Semafor reports in an exclusive that AI browser startup Kernel has raised $60M. ([Semafor (via Google News)](https://news.google.com/rss/articles/CBMihgFBVV95cUxPQWR4UmluN29GTFU1ZHVneEZJQzgycFZQVnBFZHI0Qms1ZUlVcEZ5Q2szRnY4TnQwdkFNdktMVTQ0R2FMM2YyMWZYc1NTOGI2eklvSnMxMEVmVFZHQVpTMUFyRHZXUEk3RnI5WUl1blFtSlFBM0VHSWpxWlBBcy1HaDBYZVEzQQ?oc=5))
-- **● Reported** · rumor · Decagon: The Information reports that AI customer support startup Decagon is testing investor interest at a $6B valuation, alongside acquisition interest. ([The Information (via Google News)](https://news.google.com/rss/articles/CBMi6AFBVV95cUxOeVJjTHNMLV9YMFY2Sm5xdnBmOGx6bUhxQnJpdXR0YnRWLUFCX252ejd6MVpXYWFxQWxpdERmRjY0azhFYUtaNWJPeDdkbW0wbktzQlYxYWFPajREMnZIVGt3NnJESDFTVUVnM3c0RERNdlN5dUtSdFNBOFlTTnI4SWtOQjJjZWx6WjFiV3BhclhOQi1aTEtnSnNSV3RsSmJjUUFPaTZyNnp2bDVMWXJyR0Rib01LcGRqSGRXSTB4c0RiakFndVVfUTA2ZU9XcWxJdFVxaS1yc0wzeW4xMUEyNGFwT3pjX0JN?oc=5))
-- **● Reported** · acquisition · ArchAstro: GeekWire reports that Stripe has acquired ArchAstro, a Seattle AI startup led by a former Stripe exec. ([GeekWire (via Google News)](https://news.google.com/rss/articles/CBMivAFBVV95cUxQX3BuWFhLcXdzSVEteU96UVZ4bWZXeDN3aTItdmhqc2FhMFp4THRqSnVINE9ocnVyUkd3WjdTZHVJSVBhNGg0YU9DUTlOR1hVX0oxLVp3Rk0xVnQzckJQdm1ucVNZZE80ZEx1MXR0WDNlRHNDQ1puRXkydG9JeTF4N1VERDVwa2pLeEprZ2EwYkNuZG95ekxjcG5JSHNMaU4xOGlzc1ZiWjBjR2ZGam5ibnY2bXhJWllTR0Z6Wg?oc=5))
-- **● Reported** · funding · Nuvacore: TechCrunch reports that eight-month-old CPU startup Nuvacore hit a $2.2B valuation. The valuation came with a $200M Series A led by Coatue. ([TechCrunch Startups](https://techcrunch.com/2026/11/30/next-gen-cpu-startup-nuvacore-hits-2-2b-valuation/))
-- **● Reported** · funding · Soket AI: TechCrunch reports that India led Soket AI&#39;s $27M round after VCs balked at its model ambitions. Soket is already in talks to raise more than $200M and aims to build a trillion-parameter model in 2027. ([TechCrunch AI](https://techcrunch.com/2026/12/01/india-leads-sokets-27m-round-after-vcs-doubted-its-ai-model-ambitions/))
+- **● Reported** · funding · Ora: TechCrunch reports Ora, valued at $435M six months after its founding, has a $75M raise backed by Sequoia, Index and Bessemer. It is working with Google, Anthropic and OpenAI on AI agent research. ([TechCrunch AI](https://techcrunch.com/2026/12/02/sequoia-index-and-bessemer-back-oras-75m-bet-to-make-the-web-ready-for-ai-agents/))
+- **● Reported** · funding · Jeff Dean&#39;s AI startup: The FT, via Yahoo Finance Singapore, reports that former Google chief scientist Jeff Dean has raised $1.2 billion for an AI startup. ([Yahoo Finance Singapore (via Google News)](https://news.google.com/rss/articles/CBMiiwFBVV95cUxPejMtcmZCclZjc1F6YkhPUDRzaFNXT1F1WENkMXRmLThrVFlibzYxNFF0MFhEZ1kyUVRoUHBucmtTZzNCeDZkVEEwdGFubGRKS3R4ZG1fRXZYdjloZjJxZUlLQnAwc2U0bW1hZ1JQdFp2RXZ6MmxUUXBsMUlIQVVnd0FiQTVEUDdILW1z?oc=5))
+- **● Reported** · acquisition · Stripe / ArchAstro: The Paypers reports Stripe has acquired AI coding agent startup ArchAstro. ([The Paypers (via Google News)](https://news.google.com/rss/articles/CBMiswFBVV95cUxQYnJYZWRqcXNaMHUwRDFkSTJxUkJpN1BTUzNuOHNtNnBSUC0tSHhBTWZiVW5XMVFFcUVGQUlXN2dzRGcxVTJELTdSaFR4THBWbDRhdlFSRDRESHE1V3ZLODJVLVl6c09lZDE0SHg4dGRRN0VKUDJCOURIemVOSVBCN1dyUUFnUHVDTXJzTWZoemo1MmUtbDhieHR6U3dWS21SbUpLMmpZajY5Z3ZsVVAya3QtTQ?oc=5))
+- **● Reported** · partnership · Jio / Accenture: TechCrunch reports Jio and Accenture are forming a $480M venture to build and sell enterprise AI products in the US. It will use Reliance&#39;s businesses to develop and test the products and Accenture&#39;s customer base to sell them. ([TechCrunch AI](https://techcrunch.com/2026/12/02/ambanis-jio-takes-aim-at-the-u-s-enterprise-ai-market-in-480m-venture-with-accenture/))
+- **● Reported** · people · New UK AI lab: Sifted reports that ex-DeepMind and Meta scientists are joining a Turing Institute veteran&#39;s new AI lab. ([Sifted](https://sifted.eu/articles/devotion-labs-founding-team/))
+- **● Reported** · launch · OpenAI: TechCrunch reports OpenAI is rolling out its Dots agent to ChatGPT Plus, along with a mobile app redesign that adds a tab for Dots. ([TechCrunch AI](https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/))
 
 ## Weekly quiz
-1. In LangGraph 1.2.25, how can you get tool events streamed live?
-   - A) Use stream_mode=&#34;tools&#34; on its own
-   - B) Use stream_mode=&#34;debug&#34; together with a callback
-   - C) Enable a ROOT channel subscription
-   - D) Upgrade the CLI to 0.4.45
-2. How did DoorDash&#39;s Decoupled Search Grounding cut LLM search costs?
-   - A) It moved web search out of the model API and behind a shared MCP gateway
-   - B) It replaced web search with a fine-tuned small model
-   - C) It cached all search results inside the prompt cache
-   - D) It switched to a cheaper model provider&#39;s native search
-3. What does Mistral Multimodal Embed (Clipstral) map into one shared vector space?
-   - A) Images, videos and multilingual text
-   - B) Only English text and images
-   - C) Audio and text
-   - D) Code and natural language only
-4. What licensing caveat applies to Amazon&#39;s open-weight Ergo model?
-   - A) AI providers above a revenue threshold need a separate agreement with Amazon
-   - B) Weights can only be run on AWS
-   - C) Commercial use is banned entirely
-   - D) Fine-tuning is prohibited
-5. What do you need installed for ty 1.0&#39;s built-in Django support to work?
-   - A) The django-types package
-   - B) A mypy plugin
-   - C) Pyright as a backend
-   - D) The Django debug toolbar
-6. What new capability did OpenAI add to Codex?
-   - A) Controlling a browser and desktop inside Codex Cloud
-   - B) Running fully offline on local GPUs
-   - C) Native MCP server hosting
-   - D) Automatic App Store submission
+1. What does CrewAI 1.15.48 let you do before listed tools run in a conversation turn?
+   - A) Pause the turn for approval
+   - B) Automatically retry the tool
+   - C) Cache the tool output
+   - D) Route the call to another model
+2. In Agno v3.3.0, what must you set if the role store alone should decide authorization?
+   - A) Authorization(trust_token_scopes=False)
+   - B) Authorization(strict_roles=True)
+   - C) Disable stored roles
+   - D) Rename Product to Goal
+3. What does `from openai_agents import Agent, Runner` select in OpenAI Agents SDK v1.0.0-alpha.3?
+   - A) The Codex harness
+   - B) The classic Python loop
+   - C) The realtime engine
+   - D) A remote-hosted runtime
+4. How can Amazon&#39;s Ergo model be run according to the report?
+   - A) Bedrock or self-hosted vLLM and SGLang
+   - B) Only on Bedrock
+   - C) Only through a hosted API from Hugging Face
+   - D) Only on Trainium
+5. In the EBDP paper, what does the authorization service issue to stop an injected agent from changing the recipient or amount?
+   - A) A single-use permit for the digest of one canonical call
+   - B) A longer-lived API key
+   - C) A broader role grant
+   - D) A signed model prompt
+6. What does Qwen-Audio-3.1-Live do alongside listening and speaking?
+   - A) Hands work to a backend model
+   - B) Fine-tunes itself on calls
+   - C) Runs only on-device
+   - D) Replaces the agent framework
 
 <details><summary>Answers</summary>
 
-1. **A**: The release fixes live tool-event streaming with stream_mode=&#34;tools&#34; alone and adds &#34;tools&#34; to the public StreamMode type.
-2. **A**: Owning the search tool behind a shared MCP gateway, instead of paying for provider-native search, matched native accuracy at far lower cost.
-3. **A**: A single embedding space for images, video and multilingual text lets one index serve cross-modal retrieval for agents.
-4. **A**: Ergo&#39;s license is not fully open: larger AI providers must sign a separate agreement, so check your license position before reselling it.
-5. **A**: ty supports Django out of the box provided django-types is also installed.
-6. **A**: With browser and desktop control, Codex can build and then test web apps autonomously.
+1. **A**: Approval gates for chosen tools give a human-in-the-loop checkpoint before risky actions.
+2. **A**: Token scopes now count alongside stored roles by default, so role-only deployments must opt out.
+3. **A**: The classic implementation moved to openai_agents.classic, so existing code may need import changes.
+4. **A**: Open weights allow self-hosting on common inference servers as well as managed use.
+5. **A**: Binding approval to the exact call defeats substitution even when the agent&#39;s credential is valid.
+6. **A**: It acts as a voice front end that can sit on top of existing backend models and agent systems.
 </details>

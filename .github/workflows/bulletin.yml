@@ -24,6 +24,16 @@ on:
         description: "Build even if the period hasn't passed yet"
         type: boolean
         default: false
+      model:
+        description: "Claude model for this run (blank = BULLETIN_MODEL variable / config.yaml)"
+        type: choice
+        options: ["", claude-sonnet-5-5, claude-haiku-5-5, claude-opus-5-5]
+        default: ""
+      effort:
+        description: "Effort level for this run (blank = BULLETIN_EFFORT variable / config.yaml)"
+        type: choice
+        options: ["", low, medium, high]
+        default: ""
 
 # Least privilege by default; each job asks only for what it needs.
 permissions:
@@ -61,8 +71,9 @@ jobs:
           IN_FORCE: ${{ inputs.force }}
           # Which Claude model / effort to use (validated in code). A Variable is recommended (visible, not sensitive);
           # a Secret of the same name also works if you prefer to hide it.
-          BULLETIN_MODEL: ${{ vars.BULLETIN_MODEL || secrets.BULLETIN_MODEL }}
-          BULLETIN_EFFORT: ${{ vars.BULLETIN_EFFORT || secrets.BULLETIN_EFFORT }}
+          # Precedence: Run-workflow dropdown > repository Variable > Secret > config.yaml
+          BULLETIN_MODEL: ${{ inputs.model || vars.BULLETIN_MODEL || secrets.BULLETIN_MODEL }}
+          BULLETIN_EFFORT: ${{ inputs.effort || vars.BULLETIN_EFFORT || secrets.BULLETIN_EFFORT }}
           # Secrets are exposed to this one step only.
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ANTHROPIC_WORKSPACE_ID: ${{ secrets.ANTHROPIC_WORKSPACE_ID }}

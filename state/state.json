@@ -1,6 +1,6 @@
 {
  "last_run": {
-  "weekly": "2026-12-02T18:41:06.772212+00:00",
+  "weekly": "2026-12-09T21:16:23.078134+00:00",
   "daily": "2026-11-30T20:00:55.431722+00:00"
  },
  "published": {
@@ -619,29 +619,141 @@
   "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVDRTUlhGTmNZdHEySlF6VFhDbmdINnpKUnIwdmdkcW1zNG9CMjR3ZkFnUG1IOFk5QTJJcEpiSmZVZnBDaGdPY01KMldOa0lvMndRQmpaMXkyMjhBTDAwOUFjNEFwOGpCQmZTZkJEbURpYnNKX3dCVkZtaTRTR2J1elRldlFPdGpDeGgxd3g5LWZhLUlVMkdhNXRIN1JFQUlzdG11VllBUEpla0U": {
    "title": "Federal Agencies Targeted in AI-Assisted Attacks as CISA, FBI Release Guidance - SecurityWeek",
    "date": "2026-12-02"
+  },
+  "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.5": {
+   "title": "OpenAI Agents SDK v1.0.0-alpha.6 released (4 releases this period)",
+   "date": "2026-12-09"
+  },
+  "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.4": {
+   "title": "OpenAI Agents SDK v1.0.0-alpha.6 released (4 releases this period)",
+   "date": "2026-12-09"
+  },
+  "https://github.com/openai/openai-agents-python/releases/tag/v0.27.0": {
+   "title": "OpenAI Agents SDK v1.0.0-alpha.6 released (4 releases this period)",
+   "date": "2026-12-09"
+  },
+  "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.6": {
+   "title": "OpenAI Agents SDK v1.0.0-alpha.6 released (4 releases this period)",
+   "date": "2026-12-09"
+  },
+  "https://github.com/microsoft/agent-framework/releases/tag/python-1.27.0": {
+   "title": "Microsoft Agent Framework python-1.27.0 released (2 releases this period)",
+   "date": "2026-12-09"
+  },
+  "https://github.com/microsoft/agent-framework/releases/tag/dotnet-1.29.0": {
+   "title": "Microsoft Agent Framework python-1.27.0 released (2 releases this period)",
+   "date": "2026-12-09"
+  },
+  "https://github.com/sgl-project/sglang/releases/tag/v1.0.0": {
+   "title": "SGLang v1.0.0 released",
+   "date": "2026-12-09"
+  },
+  "https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.87.0": {
+   "title": "Mastra @mastra/core@1.88.0 released (2 releases this period)",
+   "date": "2026-12-09"
+  },
+  "https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.88.0": {
+   "title": "Mastra @mastra/core@1.88.0 released (2 releases this period)",
+   "date": "2026-12-09"
+  },
+  "https://github.com/vllm-project/vllm/releases/tag/v0.35.0": {
+   "title": "vLLM v0.35.0 released",
+   "date": "2026-12-09"
+  },
+  "https://marktechpost.com/2026/12/04/alibaba-qwen4-35b-a3b-open-weight-moe-1m-context": {
+   "title": "Alibaba Releases Qwen4-35B-A3B: Open-Weight MoE Model With 1M Context",
+   "date": "2026-12-09"
+  },
+  "https://marktechpost.com/2026/12/03/minimax-m4-open-weight-2-74t-moe-model": {
+   "title": "Meet MiniMax M4: A 2.74T Open-Weight MoE Model Built for Chip Limits",
+   "date": "2026-12-09"
+  },
+  "https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay": {
+   "title": "AgentCore payments now supports agentic commerce, with Stripe, PayPal and Amazon Pay",
+   "date": "2026-12-09"
+  },
+  "https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway": {
+   "title": "Unify multi-service authentication for AI agents with AgentCore Gateway",
+   "date": "2026-12-09"
+  },
+  "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQQnVLc3BkcDR2dFhseVlYcjlqdzhuS0FyWGhpWkVkQU9oNW44eWZ1czl4R3BGTlBvdjc4Q01Ga21FdDAwMERrdlFORGY4T0hBalo4bG5RSEJad3J0OW9KcTJiSTdVdmxZemJEdFhvdHlTUmF1bXpFQlQyVFA4WEw3QkducFBIcU9OQkFzLTN3WkpLOEliRTBQSHJJR0o2bm9XbDBQcGc1QkNHVTJhd2EwZTlsY1FYMFly": {
+   "title": "Anthropic bans use of Claude to research vulnerabilities in widely used encryption",
+   "date": "2026-12-09"
+  },
+  "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption": {
+   "title": "Anthropic bans use of Claude to research vulnerabilities in widely used encryption",
+   "date": "2026-12-09"
+  },
+  "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPa2hiWmVHWER4cXlRWUdVcmVlWjM2eGV4Z1ItLVZzU3lkYTV1RWdFUzF4NWNwWEtsX3ljRjdRcVFkN05WMzJ5NGNucFlGSlJWaktCbFUzdndSTl9ZNS05WENwS3lzZ3FuWkRjOHlGWHlJSnRRMWFaazk4WVR0ZElCcl9hdE5NaGFkT2pPMG9ySTIya0hHRVhOWDBzUHJIdk9OYzlRY2RLQnplM09CWEpaU0tWT1NsN2VvXzlDN1BvT3BTOW8": {
+   "title": "Anthropic bans use of Claude to research vulnerabilities in widely used encryption",
+   "date": "2026-12-09"
+  },
+  "https://news.google.com/rss/articles/CBMifkFVX3lxTE9lbFhpNzFpRFFkYkVXcy0zbjlZX3BGTnZ1N2tncUs5bDduVjlIMmFjbFJoNG53ZmlFQ0dTY0Ffd0JzOGpaOGV6QktUV3pRa0JHOGpGRHM0Q3BUTGNOSDhqZnRueUFvcUJyQkpYTUx1U2FCTjl0cDBSVHA4ZHBIUQ": {
+   "title": "Anthropic bans use of Claude to research vulnerabilities in widely used encryption",
+   "date": "2026-12-09"
+  },
+  "https://github.com/google/adk-python/releases/tag/v2.16.1": {
+   "title": "Google ADK v2.16.1 released (2 releases this period)",
+   "date": "2026-12-09"
+  },
+  "https://github.com/google/adk-python/releases/tag/v2.16.0": {
+   "title": "Google ADK v2.16.1 released (2 releases this period)",
+   "date": "2026-12-09"
+  },
+  "https://marktechpost.com/2026/12/09/meta-muse-ember-1-1-release": {
+   "title": "Meta AI Releases Muse Ember 1.1: 30% Cheaper Small Model Built for Agent Subtasks",
+   "date": "2026-12-09"
+  },
+  "https://the-decoder.com/google-brings-rival-ai-models-into-its-gemini-business-agent-while-launching-minis-as-ai-teammates": {
+   "title": "Google brings rival AI models into its Gemini business agent while launching \"Minis\" as AI teammates",
+   "date": "2026-12-09"
+  },
+  "https://aws.amazon.com/blogs/machine-learning/optimize-biomedical-database-agents-on-agentcore-with-reinforcement-learning": {
+   "title": "Optimize biomedical database agents on AgentCore with reinforcement learning",
+   "date": "2026-12-09"
+  },
+  "https://the-decoder.com/anthropic-tells-companies-to-check-whether-simple-code-will-do-before-building-an-ai-agent": {
+   "title": "Anthropic tells companies to check whether simple code will do before building an AI agent",
+   "date": "2026-12-09"
+  },
+  "https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai": {
+   "title": "How to use prompt caching for LLMs on Amazon SageMaker AI",
+   "date": "2026-12-09"
+  },
+  "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates": {
+   "title": "Introducing mid-conversation instructions in the Gemini API",
+   "date": "2026-12-09"
+  },
+  "https://news.ycombinator.com/item?id=50785466": {
+   "title": "Introducing mid-conversation instructions in the Gemini API",
+   "date": "2026-12-09"
+  },
+  "https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime": {
+   "title": "Deploy AI agents with layered, policy-governed isolation using Strands Box on Amazon Bedrock AgentCore runtime",
+   "date": "2026-12-09"
   }
  },
  "stars": {
-  "at": "2026-12-02T18:41:06.772212+00:00",
+  "at": "2026-12-09T21:16:23.078134+00:00",
   "values": {
-   "langchain-ai/langgraph": 45725,
-   "crewAIInc/crewAI": 61441,
-   "openai/openai-agents-python": 30987,
-   "anthropics/claude-agent-sdk-python": 8693,
-   "google/adk-python": 22489,
-   "microsoft/agent-framework": 118,
-   "microsoft/autogen": 61965,
-   "run-llama/llama_index": 53110,
-   "pydantic/pydantic-ai": 21509,
-   "huggingface/smolagents": 30631,
-   "mastra-ai/mastra": 29972,
-   "agno-agi/agno": 43364,
-   "stanfordnlp/dspy": 39349,
-   "modelcontextprotocol/python-sdk": 25038,
-   "vllm-project/vllm": 98045,
-   "sgl-project/sglang": 39302,
-   "ollama/ollama": 188873,
-   "ggml-org/llama.cpp": 137035
+   "langchain-ai/langgraph": 46047,
+   "crewAIInc/crewAI": 61656,
+   "openai/openai-agents-python": 31122,
+   "anthropics/claude-agent-sdk-python": 8757,
+   "google/adk-python": 22607,
+   "microsoft/agent-framework": 257,
+   "microsoft/autogen": 61982,
+   "run-llama/llama_index": 53199,
+   "pydantic/pydantic-ai": 21618,
+   "huggingface/smolagents": 30741,
+   "mastra-ai/mastra": 30111,
+   "agno-agi/agno": 43444,
+   "stanfordnlp/dspy": 39456,
+   "modelcontextprotocol/python-sdk": 25109,
+   "vllm-project/vllm": 98563,
+   "sgl-project/sglang": 39624,
+   "ollama/ollama": 189746,
+   "ggml-org/llama.cpp": 138411
   }
  },
  "models_seen": {
@@ -668,7 +780,10 @@
   "moonshotai/kimi-k3": "2026-11-30",
   "amazon/nova-2-lite-v1": "2026-11-30",
   "z-ai/glm-5.4": "2026-12-02",
-  "amazon/ergo-1.0": "2026-12-02"
+  "amazon/ergo-1.0": "2026-12-02",
+  "google/gemini-nano-banana-3": "2026-12-09",
+  "qwen/qwen4-35b-a3b": "2026-12-09",
+  "anthropic/claude-mythos-5.2": "2026-12-09"
  },
  "history": [
   {
@@ -700,6 +815,12 @@
    "frequency": "weekly",
    "items": 20,
    "report": "output/2026-12-02-weekly.html"
+  },
+  {
+   "date": "2026-12-09T21:16:23.078134+00:00",
+   "frequency": "weekly",
+   "items": 18,
+   "report": "output/2026-12-09-weekly.html"
   }
  ],
  "trends": {
@@ -710,8 +831,8 @@
   },
   "Agentic frameworks weaponized for offense, and defenses responding": {
    "first_seen": "2026-11-30",
-   "editions": 3,
-   "last_seen": "2026-12-02"
+   "editions": 4,
+   "last_seen": "2026-12-09"
   },
   "Provider quotas and account risk as an operational hazard": {
    "first_seen": "2026-11-30",
@@ -725,8 +846,8 @@
   },
   "Durable state and persistence built into agent frameworks": {
    "first_seen": "2026-11-30",
-   "editions": 2,
-   "last_seen": "2026-12-02"
+   "editions": 3,
+   "last_seen": "2026-12-09"
   },
   "Cost-aware and failure-aware multi-agent design": {
    "first_seen": "2026-11-30",
@@ -765,18 +886,18 @@
   },
   "US big tech ships open weights": {
    "first_seen": "2026-12-02",
-   "editions": 2,
-   "last_seen": "2026-12-02"
+   "editions": 3,
+   "last_seen": "2026-12-09"
   },
   "AI gateways and MCP as the cost/control plane": {
    "first_seen": "2026-12-02",
-   "editions": 1,
-   "last_seen": "2026-12-02"
+   "editions": 2,
+   "last_seen": "2026-12-09"
   },
   "Human-approval and governance layers for agent actions": {
    "first_seen": "2026-12-02",
-   "editions": 1,
-   "last_seen": "2026-12-02"
+   "editions": 2,
+   "last_seen": "2026-12-09"
   },
   "Always-on consumer agents arrive": {
    "first_seen": "2026-12-02",
@@ -786,21 +907,21 @@
  },
  "topic_counts": {
   "weekly": {
-   "MCP & tool protocols": 1.4,
-   "Multi-agent systems": 12.7,
+   "MCP & tool protocols": 2.3,
+   "Multi-agent systems": 3.1,
    "Coding agents": 4.2,
    "Computer & browser use": 0.0,
-   "Agent security": 5.6,
-   "Small & on-device models": 1.4,
-   "Open-weight models": 5.6,
-   "Reasoning models": 4.2,
-   "Vision & multimodal": 2.8,
-   "RL & post-training": 7.0,
-   "Evals & benchmarks": 5.6,
-   "Memory & context": 0.0,
-   "Inference & serving": 7.0,
-   "Pricing & usage limits": 7.0,
-   "Policy & regulation": 7.0
+   "Agent security": 4.2,
+   "Small & on-device models": 5.4,
+   "Open-weight models": 3.4,
+   "Reasoning models": 1.4,
+   "Vision & multimodal": 5.1,
+   "RL & post-training": 1.4,
+   "Evals & benchmarks": 4.0,
+   "Memory & context": 3.4,
+   "Inference & serving": 4.0,
+   "Pricing & usage limits": 1.1,
+   "Policy & regulation": 5.1
   },
   "daily": {
    "MCP & tool protocols": 0.0,
@@ -827,16 +948,16 @@
    "kind": "framework",
    "url": "https://github.com/langchain-ai/langgraph",
    "language": "Python",
-   "stars": 45725,
-   "forks": 7921,
-   "open_issues": 531,
+   "stars": 46047,
+   "forks": 7995,
+   "open_issues": 533,
    "license": "MIT",
-   "pushed_at": "2026-12-02T16:38:59Z",
-   "latest_release": "1.2.25",
-   "latest_release_url": "https://github.com/langchain-ai/langgraph/releases/tag/1.2.25",
-   "latest_release_at": "2026-12-01T15:43:20Z",
-   "releases_in_window": 0,
-   "fetched": "2026-12-02"
+   "pushed_at": "2026-12-09T20:22:17Z",
+   "latest_release": "1.3.0",
+   "latest_release_url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.0",
+   "latest_release_at": "2026-12-08T22:33:18Z",
+   "releases_in_window": 2,
+   "fetched": "2026-12-09"
   },
   "crewAIInc/crewAI": {
    "name": "CrewAI",
@@ -844,16 +965,16 @@
    "kind": "framework",
    "url": "https://github.com/crewAIInc/crewAI",
    "language": "Python",
-   "stars": 61441,
-   "forks": 9367,
-   "open_issues": 1462,
+   "stars": 61656,
+   "forks": 9445,
+   "open_issues": 1466,
    "license": "MIT",
-   "pushed_at": "2026-12-02T17:27:13Z",
-   "latest_release": "1.15.48",
-   "latest_release_url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.48",
-   "latest_release_at": "2026-12-02T17:27:14Z",
-   "releases_in_window": 1,
-   "fetched": "2026-12-02"
+   "pushed_at": "2026-12-09T20:02:48Z",
+   "latest_release": "1.15.51",
+   "latest_release_url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.51",
+   "latest_release_at": "2026-12-08T22:39:36Z",
+   "releases_in_window": 4,
+   "fetched": "2026-12-09"
   },
   "openai/openai-agents-python": {
    "name": "OpenAI Agents SDK",
@@ -861,16 +982,16 @@
    "kind": "framework",
    "url": "https://github.com/openai/openai-agents-python",
    "language": "Python",
-   "stars": 30987,
-   "forks": 5157,
-   "open_issues": 56,
+   "stars": 31122,
+   "forks": 5198,
+   "open_issues": 13,
    "license": "MIT",
-   "pushed_at": "2026-12-02T18:38:00Z",
-   "latest_release": "v0.26.2",
-   "latest_release_url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.2",
-   "latest_release_at": "2026-12-01T18:40:44Z",
-   "releases_in_window": 1,
-   "fetched": "2026-12-02"
+   "pushed_at": "2026-12-09T19:52:14Z",
+   "latest_release": "v0.27.0",
+   "latest_release_url": "https://github.com/openai/openai-agents-python/releases/tag/v0.27.0",
+   "latest_release_at": "2026-12-09T18:22:19Z",
+   "releases_in_window": 4,
+   "fetched": "2026-12-09"
   },
   "anthropics/claude-agent-sdk-python": {
    "name": "Claude Agent SDK",
@@ -878,16 +999,16 @@
    "kind": "framework",
    "url": "https://github.com/anthropics/claude-agent-sdk-python",
    "language": "Python",
-   "stars": 8693,
-   "forks": 1477,
-   "open_issues": 694,
+   "stars": 8757,
+   "forks": 1511,
+   "open_issues": 716,
    "license": "MIT",
-   "pushed_at": "2026-12-01T22:13:05Z",
-   "latest_release": "v0.2.189",
-   "latest_release_url": "https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.189",
-   "latest_release_at": "2026-11-25T02:22:26Z",
-   "releases_in_window": 0,
-   "fetched": "2026-12-02"
+   "pushed_at": "2026-12-07T21:33:56Z",
+   "latest_release": "v0.2.190",
+   "latest_release_url": "https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.190",
+   "latest_release_at": "2026-12-04T20:32:18Z",
+   "releases_in_window": 1,
+   "fetched": "2026-12-09"
   },
   "google/adk-python": {
    "name": "Google ADK",
@@ -895,16 +1016,16 @@
    "kind": "framework",
    "url": "https://github.com/google/adk-python",
    "language": "Python",
-   "stars": 22489,
-   "forks": 4489,
-   "open_issues": 710,
+   "stars": 22607,
+   "forks": 4538,
+   "open_issues": 760,
    "license": "Apache-2.0",
-   "pushed_at": "2026-12-02T17:17:28Z",
-   "latest_release": "v2.15.1",
-   "latest_release_url": "https://github.com/google/adk-python/releases/tag/v2.15.1",
-   "latest_release_at": "2026-11-25T01:01:43Z",
-   "releases_in_window": 0,
-   "fetched": "2026-12-02"
+   "pushed_at": "2026-12-09T20:33:20Z",
+   "latest_release": "v2.16.1",
+   "latest_release_url": "https://github.com/google/adk-python/releases/tag/v2.16.1",
+   "latest_release_at": "2026-12-09T18:38:31Z",
+   "releases_in_window": 2,
+   "fetched": "2026-12-09"
   },
   "microsoft/agent-framework": {
    "name": "Microsoft Agent Framework",
@@ -912,16 +1033,16 @@
    "kind": "framework",
    "url": "https://github.com/microsoft/agent-framework",
    "language": "Python",
-   "stars": 118,
-   "forks": 870,
-   "open_issues": 882,
+   "stars": 257,
+   "forks": 2681,
+   "open_issues": 877,
    "license": "MIT",
-   "pushed_at": "2026-12-02T18:39:33Z",
-   "latest_release": "python-1.26.0",
-   "latest_release_url": "https://github.com/microsoft/agent-framework/releases/tag/python-1.26.0",
-   "latest_release_at": "2026-11-13T08:28:16Z",
-   "releases_in_window": 0,
-   "fetched": "2026-12-02"
+   "pushed_at": "2026-12-09T20:54:05Z",
+   "latest_release": "python-1.27.0",
+   "latest_release_url": "https://github.com/microsoft/agent-framework/releases/tag/python-1.27.0",
+   "latest_release_at": "2026-12-08T15:16:29Z",
+   "releases_in_window": 2,
+   "fetched": "2026-12-09"
   },
   "microsoft/autogen": {
    "name": "AutoGen",
@@ -929,16 +1050,16 @@
    "kind": "framework",
    "url": "https://github.com/microsoft/autogen",
    "language": "Python",
-   "stars": 61965,
-   "forks": 9438,
-   "open_issues": 1180,
+   "stars": 61982,
+   "forks": 9462,
+   "open_issues": 1174,
    "license": "CC-BY-4.0",
    "pushed_at": "2026-11-12T10:19:36Z",
    "latest_release": "python-v0.7.5",
    "latest_release_url": "https://github.com/microsoft/autogen/releases/tag/python-v0.7.5",
    "latest_release_at": "2025-09-30T06:18:26Z",
    "releases_in_window": 0,
-   "fetched": "2026-12-02"
+   "fetched": "2026-12-09"
   },
   "run-llama/llama_index": {
    "name": "LlamaIndex",
@@ -946,16 +1067,16 @@
    "kind": "framework",
    "url": "https://github.com/run-llama/llama_index",
    "language": "Python",
-   "stars": 53110,
-   "forks": 8703,
-   "open_issues": 1676,
+   "stars": 53199,
+   "forks": 8770,
+   "open_issues": 1764,
    "license": "MIT",
-   "pushed_at": "2026-12-02T18:32:09Z",
+   "pushed_at": "2026-12-08T21:27:34Z",
    "latest_release": "v0.14.26",
    "latest_release_url": "https://github.com/run-llama/llama_index/releases/tag/v0.14.26",
    "latest_release_at": "2026-11-13T22:38:15Z",
    "releases_in_window": 0,
-   "fetched": "2026-12-02"
+   "fetched": "2026-12-09"
   },
   "pydantic/pydantic-ai": {
    "name": "Pydantic AI",
@@ -963,16 +1084,16 @@
    "kind": "framework",
    "url": "https://github.com/pydantic/pydantic-ai",
    "language": "Python",
-   "stars": 21509,
-   "forks": 3354,
-   "open_issues": 2475,
+   "stars": 21618,
+   "forks": 3424,
+   "open_issues": 2580,
    "license": "MIT",
-   "pushed_at": "2026-12-02T18:39:22Z",
-   "latest_release": "v2.78.0",
-   "latest_release_url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.78.0",
-   "latest_release_at": "2026-12-02T16:07:21Z",
-   "releases_in_window": 1,
-   "fetched": "2026-12-02"
+   "pushed_at": "2026-12-09T21:15:10Z",
+   "latest_release": "v2.80.0",
+   "latest_release_url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.80.0",
+   "latest_release_at": "2026-12-09T00:06:06Z",
+   "releases_in_window": 4,
+   "fetched": "2026-12-09"
   },
   "huggingface/smolagents": {
    "name": "smolagents",
@@ -980,16 +1101,16 @@
    "kind": "framework",
    "url": "https://github.com/huggingface/smolagents",
    "language": "Python",
-   "stars": 30631,
-   "forks": 3277,
-   "open_issues": 630,
+   "stars": 30741,
+   "forks": 3321,
+   "open_issues": 665,
    "license": "Apache-2.0",
-   "pushed_at": "2026-12-02T10:39:11Z",
+   "pushed_at": "2026-12-09T15:44:54Z",
    "latest_release": "v1.26.0",
    "latest_release_url": "https://github.com/huggingface/smolagents/releases/tag/v1.26.0",
    "latest_release_at": "2026-05-29T05:09:47Z",
    "releases_in_window": 0,
-   "fetched": "2026-12-02"
+   "fetched": "2026-12-09"
   },
   "mastra-ai/mastra": {
    "name": "Mastra",
@@ -997,16 +1118,16 @@
    "kind": "framework",
    "url": "https://github.com/mastra-ai/mastra",
    "language": "TypeScript",
-   "stars": 29972,
-   "forks": 3172,
-   "open_issues": 816,
+   "stars": 30111,
+   "forks": 3201,
+   "open_issues": 795,
    "license": "NOASSERTION",
-   "pushed_at": "2026-12-02T18:35:07Z",
-   "latest_release": "@mastra/core@1.86.0",
-   "latest_release_url": "https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.86.0",
-   "latest_release_at": "2026-11-25T10:00:05Z",
-   "releases_in_window": 0,
-   "fetched": "2026-12-02"
+   "pushed_at": "2026-12-09T21:13:17Z",
+   "latest_release": "@mastra/core@1.88.0",
+   "latest_release_url": "https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.88.0",
+   "latest_release_at": "2026-12-09T20:00:10Z",
+   "releases_in_window": 2,
+   "fetched": "2026-12-09"
   },
   "agno-agi/agno": {
    "name": "Agno",
@@ -1014,16 +1135,16 @@
    "kind": "framework",
    "url": "https://github.com/agno-agi/agno",
    "language": "Python",
-   "stars": 43364,
-   "forks": 6378,
-   "open_issues": 1998,
+   "stars": 43444,
+   "forks": 6426,
+   "open_issues": 2069,
    "license": "Apache-2.0",
-   "pushed_at": "2026-12-02T14:15:40Z",
-   "latest_release": "v3.3.0",
-   "latest_release_url": "https://github.com/agno-agi/agno/releases/tag/v3.3.0",
-   "latest_release_at": "2026-12-02T14:15:41Z",
-   "releases_in_window": 1,
-   "fetched": "2026-12-02"
+   "pushed_at": "2026-12-09T20:45:35Z",
+   "latest_release": "v3.3.2",
+   "latest_release_url": "https://github.com/agno-agi/agno/releases/tag/v3.3.2",
+   "latest_release_at": "2026-12-08T21:27:21Z",
+   "releases_in_window": 3,
+   "fetched": "2026-12-09"
   },
   "stanfordnlp/dspy": {
    "name": "DSPy",
@@ -1031,16 +1152,16 @@
    "kind": "framework",
    "url": "https://github.com/stanfordnlp/dspy",
    "language": "Python",
-   "stars": 39349,
-   "forks": 3580,
-   "open_issues": 876,
+   "stars": 39456,
+   "forks": 3599,
+   "open_issues": 903,
    "license": "MIT",
-   "pushed_at": "2026-12-02T17:30:10Z",
+   "pushed_at": "2026-12-09T14:15:03Z",
    "latest_release": "3.5.0",
    "latest_release_url": "https://github.com/stanfordnlp/dspy/releases/tag/3.5.0",
    "latest_release_at": "2026-11-10T16:25:47Z",
    "releases_in_window": 0,
-   "fetched": "2026-12-02"
+   "fetched": "2026-12-09"
   },
   "modelcontextprotocol/python-sdk": {
    "name": "MCP Python SDK",
@@ -1048,16 +1169,16 @@
    "kind": "protocol",
    "url": "https://github.com/modelcontextprotocol/python-sdk",
    "language": "Python",
-   "stars": 25038,
-   "forks": 4196,
-   "open_issues": 450,
+   "stars": 25109,
+   "forks": 4226,
+   "open_issues": 482,
    "license": "MIT",
    "pushed_at": "2026-12-01T16:52:41Z",
    "latest_release": "v2.3.0",
    "latest_release_url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.3.0",
    "latest_release_at": "2026-10-02T22:02:27Z",
    "releases_in_window": 0,
-   "fetched": "2026-12-02"
+   "fetched": "2026-12-09"
   },
   "vllm-project/vllm": {
    "name": "vLLM",
@@ -1065,16 +1186,16 @@
    "kind": "inference",
    "url": "https://github.com/vllm-project/vllm",
    "language": "Python",
-   "stars": 98045,
-   "forks": 25622,
-   "open_issues": 11664,
+   "stars": 98563,
+   "forks": 25955,
+   "open_issues": 12171,
    "license": "Apache-2.0",
-   "pushed_at": "2026-12-02T18:28:13Z",
-   "latest_release": "v0.34.0",
-   "latest_release_url": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
-   "latest_release_at": "2026-11-16T23:22:00Z",
-   "releases_in_window": 0,
-   "fetched": "2026-12-02"
+   "pushed_at": "2026-12-09T20:48:10Z",
+   "latest_release": "v0.35.0",
+   "latest_release_url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+   "latest_release_at": "2026-12-08T11:07:57Z",
+   "releases_in_window": 1,
+   "fetched": "2026-12-09"
   },
   "sgl-project/sglang": {
    "name": "SGLang",
@@ -1082,16 +1203,16 @@
    "kind": "inference",
    "url": "https://github.com/sgl-project/sglang",
    "language": "Python",
-   "stars": 39302,
-   "forks": 11075,
-   "open_issues": 7720,
+   "stars": 39624,
+   "forks": 11363,
+   "open_issues": 8353,
    "license": "Apache-2.0",
-   "pushed_at": "2026-12-02T18:21:23Z",
-   "latest_release": "v0.5.23",
-   "latest_release_url": "https://github.com/sgl-project/sglang/releases/tag/v0.5.23",
-   "latest_release_at": "2026-11-02T22:14:10Z",
-   "releases_in_window": 0,
-   "fetched": "2026-12-02"
+   "pushed_at": "2026-12-09T21:12:56Z",
+   "latest_release": "v1.0.0",
+   "latest_release_url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+   "latest_release_at": "2026-12-04T22:25:32Z",
+   "releases_in_window": 1,
+   "fetched": "2026-12-09"
   },
   "ollama/ollama": {
    "name": "Ollama",
@@ -1099,16 +1220,16 @@
    "kind": "inference",
    "url": "https://github.com/ollama/ollama",
    "language": "Go",
-   "stars": 188873,
-   "forks": 19340,
-   "open_issues": 4916,
+   "stars": 189746,
+   "forks": 19495,
+   "open_issues": 5053,
    "license": "MIT",
-   "pushed_at": "2026-12-02T18:30:32Z",
-   "latest_release": "v0.40.19",
-   "latest_release_url": "https://github.com/ollama/ollama/releases/tag/v0.40.19",
-   "latest_release_at": "2026-11-26T17:52:02Z",
-   "releases_in_window": 0,
-   "fetched": "2026-12-02"
+   "pushed_at": "2026-12-09T21:04:07Z",
+   "latest_release": "v0.40.21",
+   "latest_release_url": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
+   "latest_release_at": "2026-12-04T03:20:31Z",
+   "releases_in_window": 2,
+   "fetched": "2026-12-09"
   },
   "ggml-org/llama.cpp": {
    "name": "llama.cpp",
@@ -1116,16 +1237,16 @@
    "kind": "inference",
    "url": "https://github.com/ggml-org/llama.cpp",
    "language": "C++",
-   "stars": 137035,
-   "forks": 26406,
-   "open_issues": 2746,
+   "stars": 138411,
+   "forks": 26919,
+   "open_issues": 2972,
    "license": "MIT",
-   "pushed_at": "2026-12-02T18:38:48Z",
-   "latest_release": "b12929",
-   "latest_release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12929",
-   "latest_release_at": "2026-12-02T18:10:40Z",
+   "pushed_at": "2026-12-09T21:11:42Z",
+   "latest_release": "b13121",
+   "latest_release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13121",
+   "latest_release_at": "2026-12-09T21:12:27Z",
    "releases_in_window": 10,
-   "fetched": "2026-12-02"
+   "fetched": "2026-12-09"
   }
  }
 }

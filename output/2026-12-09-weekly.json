@@ -1,0 +1,2097 @@
+{
+ "meta": {
+  "title": "Agentic Dev Bulletin",
+  "frequency": "weekly",
+  "date": "2026-12-09",
+  "window_start": "2026-12-02 12:41",
+  "window_end": "2026-12-09 21:15",
+  "errors": [],
+  "mode": "Claude (claude-sonnet-5-5)",
+  "stats": {
+   "raw": 382,
+   "candidates": 150,
+   "already_published": 3,
+   "broken_links": 0
+  }
+ },
+ "items": [
+  {
+   "title": "OpenAI Agents SDK v1.0.0-alpha.6 released (4 releases this period)",
+   "url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.6",
+   "source": "GitHub releases \u00b7 openai/openai-agents-python",
+   "category": "frameworks",
+   "published": "2026-12-09T05:58:13+00:00",
+   "text": "[v1.0.0-alpha.6] Alpha.6 lets you choose a model provider for each agent and sign in locally with ChatGPT. You can keep history on the Responses API or import a text conversation from Classic SQLite. Handoffs can now pass just the conversation's visible messages and trusted runtime guidance. ## Upgrading > **Breaking change in v1.** Alpha.5 limited each run to 10 model calls by default. Alpha.6 has no default limit (`max_turns=None`). A tool or handoff loop can keep running and adding to your costs. Classic still defaults to 10 calls. #6541 To keep the alpha.5 limit, pass `max_turns=10` whenever you call `run()` or `stream()` on an agent or session. For example, change `await agent.run(prompt)` to `await agent.run(prompt, max_turns=10)`. Set a finite limit for untrusted prompts. Handoffs share the limit. Each model call counts once, even if it requests several tools. The limit excludes native child agent\u2026 [v0.27.0] ## [0.27.0](https://github.com/openai/openai-agents-python/compare/v0.26.2...v0.27.0) (2026-12-09) ### Features * **realtime:** include the call ID in tool start and end events ([#6450](https://github.com/openai/openai-agents-python/issues/6450)) ([383b222](https://github.com/openai/openai-agents-python/commit/383b222ceacb76ef3f406bb365658337f66c6aa9)) * **tracing:** let processors opt in to function tool call IDs ([#6526](https://github.com/openai/openai-agents-python/issues/6526)) ([82a5816](https://github.com/openai/openai-agents-python/commit/82a58166a54666fd5c9db9b0667d82bd40371ef2)) ### Bug Fixes * **ci:** disable persisted checkout credentials in test jobs ([#6328](https://github.com/openai/openai-agents-python/issues/6328)) ([b5ee3d5](https://github.com/openai/openai-agents-python/commit/b5ee3d582f31556b5bd92f26fc2b7aeb20901435)) * close sequential MCP connections in reverse orde\u2026 [v1.0.0-alpha.5] # OpenAI Agents SDK v1.0.0-alpha.5 Sandbox commands and command hooks can now read variables such as `DOCKER_HOST` from the executor. Set `inherit_env=\"",
+   "weight": 0.8,
+   "points": 0,
+   "refs": [
+    {
+     "source": "GitHub release v1.0.0-alpha.6",
+     "url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.6",
+     "published": "2026-12-09T05:58:13Z"
+    },
+    {
+     "source": "GitHub release v0.27.0",
+     "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.27.0",
+     "published": "2026-12-09T18:22:19Z"
+    },
+    {
+     "source": "GitHub release v1.0.0-alpha.5",
+     "url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.5",
+     "published": "2026-12-07T19:05:24Z"
+    },
+    {
+     "source": "GitHub release v1.0.0-alpha.4",
+     "url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.4",
+     "published": "2026-12-04T03:46:21Z"
+    }
+   ],
+   "score": 12.527,
+   "follow_up_of": "2026-11-30",
+   "headline": "OpenAI Agents SDK v1 alpha drops default turn limit",
+   "summary": "Alpha.6 lets you choose a model provider per agent and sign in locally with ChatGPT. The default max_turns is now None, versus 10 in alpha.5.",
+   "why_it_matters": "Loops can run unbounded and raise costs, so pass max_turns=10 to keep the old limit.",
+   "impact": "high",
+   "action": "check breaking changes",
+   "affects": [
+    "OpenAI Agents SDK users"
+   ],
+   "quick_example": null,
+   "tags": [
+    "openai",
+    "breaking"
+   ],
+   "id": "2375957414"
+  },
+  {
+   "title": "Microsoft Agent Framework python-1.27.0 released (2 releases this period)",
+   "url": "https://github.com/microsoft/agent-framework/releases/tag/python-1.27.0",
+   "source": "GitHub releases \u00b7 microsoft/agent-framework",
+   "category": "frameworks",
+   "published": "2026-12-08T15:16:29+00:00",
+   "text": "[python-1.27.0] ### Added - **agent-framework-core**, **agent-framework-hyperlight**, **agent-framework-monty**: Preserve MCP server information-flow labels on generated tool results and retain restrictions across retries, persistence, and replay ([#9879](https://github.com/microsoft/agent-framework/pull/9879)) - **samples**: Add a Freehand-inspired harness example ([#10631](https://github.com/microsoft/agent-framework/pull/10631)) ### Changed - **agent-framework-core**: [BREAKING] Reject absolute, rooted, and drive-prefixed `FileCheckpointStorage` IDs before path resolution; use relative checkpoint IDs such as `./Round-A` ([#10479](https://github.com/microsoft/agent-framework/pull/10479)) - **agent-framework-tools**: [BREAKING] Require full paths for configured shells and Docker runtimes, reject relative `PATH` entries, and rename `confine_workdir` to `disable_workdir_reset_on_each_call` ([#10318](http\u2026 [dotnet-1.29.0] ## [1.29.0] - 2026-12-07 ### Added * **Microsoft.Agents.AI**: Opt in to saving the user message and partial assistant reply when streaming is cancelled. Set `PersistPartialMessagesOnCancellation` for the agent or override it for one run ([#9790](https://github.com/microsoft/agent-framework/pull/9790) by @marcominerva). * **Microsoft.Agents.AI.Workflows**: Workflow agents expose the originating `executorId` in response updates' additional properties ([#7934](https://github.com/microsoft/agent-framework/pull/7934) by @baywet). * **A2A and Foundry samples**: Add a basic A2A agent sample and demonstrate tool search in the Foundry Toolbox MCP sample. The separate Foundry A2A project is scaffolding only; it does not ship a package or implement the protocol ([#10340](https://github.com/microsoft/agent-framework/pull/10340) by @SergeyMenshykh, [#10499](https://github.com/microsoft/agent-framewor\u2026",
+   "weight": 1.2,
+   "points": 0,
+   "refs": [
+    {
+     "source": "GitHub release python-1.27.0",
+     "url": "https://github.com/microsoft/agent-framework/releases/tag/python-1.27.0",
+     "published": "2026-12-08T15:16:29Z"
+    },
+    {
+     "source": "GitHub release dotnet-1.29.0",
+     "url": "https://github.com/microsoft/agent-framework/releases/tag/dotnet-1.29.0",
+     "published": "2026-12-08T13:31:11Z"
+    }
+   ],
+   "score": 14.905,
+   "follow_up_of": null,
+   "headline": "Microsoft Agent Framework 1.27 rejects absolute checkpoint IDs",
+   "summary": "python-1.27.0 preserves MCP information-flow labels on tool results across retries, persistence and replay. It also rejects absolute, rooted and drive-prefixed FileCheckpointStorage IDs.",
+   "why_it_matters": "Update checkpoint IDs to relative form such as ./Round-A.",
+   "impact": "high",
+   "action": "check breaking changes",
+   "affects": [
+    "Microsoft Agent Framework users"
+   ],
+   "quick_example": null,
+   "tags": [
+    "microsoft",
+    "breaking"
+   ],
+   "id": "3817a4ff4e"
+  },
+  {
+   "title": "SGLang v1.0.0 released",
+   "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+   "source": "GitHub releases \u00b7 sgl-project/sglang",
+   "category": "infra",
+   "published": "2026-12-04T22:25:32+00:00",
+   "text": "[v1.0.0] # SGLang v1.0.0 SGLang 1.0 consolidates the capabilities developed through the 0.5 series and begins the 1.x line with clearer rules for compatibility and upgrades. **What changes when you upgrade** * **Unsupported settings are rejected.** Settings that SGLang adjusted or ignored with a warning in 0.5 now fail at startup or with a 4xx, for the cases fixed in this release. * **A cleaner interface.** The options deprecated in 0.5 are removed, and admin routes need their own key. * **Invalid requests get a 4xx.** In the cases fixed in this release, they are rejected at the entry point instead of failing later or crashing. **What's new** * **One router, and a Rust serving stack.** sgl-router 0.1.0 replaces sgl-model-gateway; the experimental Rust frontend server covers nearly all of the HTTP API. * **Faster serving.** Up to 59% more throughput per GPU for DeepSeek-V4.1-Flash PD on GB300, and\u2026",
+   "weight": 1.2,
+   "points": 0,
+   "refs": [
+    {
+     "source": "GitHub release v1.0.0",
+     "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+     "published": "2026-12-04T22:25:32Z"
+    }
+   ],
+   "score": 4.691,
+   "follow_up_of": null,
+   "headline": "SGLang 1.0 rejects unsupported settings and removes deprecated options",
+   "summary": "SGLang 1.0 rejects settings previously adjusted with warnings, removes options deprecated in 0.5, and requires separate keys for admin routes. Invalid requests get a 4xx.",
+   "why_it_matters": "Serving configs that relied on silent adjustment may fail at startup.",
+   "impact": "high",
+   "action": "check breaking changes",
+   "affects": [
+    "SGLang operators"
+   ],
+   "quick_example": null,
+   "tags": [
+    "sglang"
+   ],
+   "id": "1f3f724c11"
+  },
+  {
+   "title": "Mastra @mastra/core@1.88.0 released (2 releases this period)",
+   "url": "https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.88.0",
+   "source": "GitHub releases \u00b7 mastra-ai/mastra",
+   "category": "frameworks",
+   "published": "2026-12-09T20:00:10+00:00",
+   "text": "[@mastra/core@1.88.0] ## Highlights ### Knowledge Sequences (timeline/ordered item storage + tools + search) Knowledge can now store high-volume \u201csequence pages\u201d as rows keyed by an external ID (chat logs, deploy events, runbook steps) with cursor-based reads, type/schema validation, stamps-based visibility, and keyword + semantic search over items; agents can read/search them via `knowledge_read`/`knowledge_search` and write them via the new `knowledge_sequence` tool (Postgres/LibSQL/in-memory). This is a major new storage + API surface for event/log-style Knowledge at scale. ### Shared-History Conversation Branching (Memory, AgentController, Server + Client support) Mastra now supports shared-history thread branching end-to-end: memory implementations can opt into branching contracts, `@mastra/memory` adds reachable-only recall + branch-owned observational memory, AgentController sessions can branch threads\u2026 [@mastra/core@1.87.0] ## Highlights ### Tenant-aware Schedules + external tick runner New multi-tenant scheduling support lets you drive schedule ticks from outside the process via `runScheduleTick`, and scope storage operations per tenant with `SchedulesStorage.forTenant(tenantId)` (implemented for Postgres + LibSQL + in-memory). ### Knowledge storage gets batch reads/writes + importer batching (massive performance win) Knowledge adapters can now optionally implement batch APIs (e.g. `getPageChains`, `getPagesByPaths`, `applyPageWrites`, `importers.writeNodes`) enabling importer flushes to read/lock/save in batches; on PostgreSQL this drops a 20-page flush from ~950 statements to ` snapshots and deltas into agent context each step (no timers/idle wakes), and can also reflect each user\u2019s local time via `attributes.timeZone` on messages\u2014enabling time-aware agents without explicit time tools. ### Breaking Chang\u2026",
+   "weight": 1.2,
+   "points": 0,
+   "refs": [
+    {
+     "source": "GitHub release @mastra/core@1.88.0",
+     "url": "https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.88.0",
+     "published": "2026-12-09T20:00:10Z"
+    },
+    {
+     "source": "GitHub release @mastra/core@1.87.0",
+     "url": "https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.87.0",
+     "published": "2026-12-03T01:00:05Z"
+    }
+   ],
+   "score": 14.096,
+   "follow_up_of": null,
+   "headline": "Mastra 1.88 adds Knowledge Sequences and conversation branching",
+   "summary": "Knowledge can store sequence pages with cursor reads and keyword plus semantic search. Agents access them via knowledge_read, knowledge_search and knowledge_sequence.",
+   "why_it_matters": "Gives agents log-style storage on Postgres/LibSQL without custom tables.",
+   "impact": "medium",
+   "action": "try it",
+   "affects": [
+    "Mastra users"
+   ],
+   "quick_example": null,
+   "tags": [
+    "mastra",
+    "memory"
+   ],
+   "id": "52be7c9c7b"
+  },
+  {
+   "title": "vLLM v0.35.0 released",
+   "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+   "source": "GitHub releases \u00b7 vllm-project/vllm",
+   "category": "infra",
+   "published": "2026-12-08T11:07:57+00:00",
+   "text": "[v0.35.0] # v0.35.0 ## Highlights This release features 1709 commits from 571 contributors (193 new)! * **New models**: Kimi K3.1 Pro is now fully servable across NVIDIA Blackwell and AMD MI355X with specialized decode, DCP, P/D disaggregation, and GQA DSpark drafts (#66037, #66532, #65685, #66027, #68701); Tencent HY4 and HY4 Flash with multimodal support, DFly speculative decoding, and ROCm MI355X enablement (#68296, #68875, #68839, #70300); Thinking Machines Inkling 2 Small (594B-A17B, 1M context, DSpark) and Inkling 2 Mini across Blackwell, Hopper, Ada, Ampere, and Rubin (#67325, #67880, #69028, #69165, #70185); NVIDIA Nemotron Shortcut (text, MTP, vision-language) (#68198) and Nemotron Labs Diffusion 3B/8B (#58387); Liquid AI LFM3-Omni (#65829); MiniCPM5-15B-A2.5B (#69127); IBM Granite Docling (#66581); ShieldGemma 2 for `/classify` (#68447); Base Labs mammoth-1 and elephant-1 (#63114); OmniA\u2026",
+   "weight": 1.2,
+   "points": 0,
+   "refs": [
+    {
+     "source": "GitHub release v0.35.0",
+     "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+     "published": "2026-12-08T11:07:57Z"
+    }
+   ],
+   "score": 9.818,
+   "follow_up_of": null,
+   "headline": "vLLM v0.35.0 adds Kimi K3.1 Pro, Inkling 2 and more models",
+   "summary": "The release has 1709 commits from 571 contributors. Kimi K3.1 Pro is servable on Blackwell and MI355X, with Tencent HY4 and Inkling 2 also supported.",
+   "why_it_matters": "Upgrade to self-host these new models.",
+   "impact": "medium",
+   "action": "upgrade",
+   "affects": [
+    "vLLM users"
+   ],
+   "quick_example": null,
+   "tags": [
+    "vllm"
+   ],
+   "id": "cdf0db5887"
+  },
+  {
+   "title": "Alibaba Releases Qwen4-35B-A3B: Open-Weight MoE Model With 1M Context",
+   "url": "https://www.marktechpost.com/2026/12/04/alibaba-qwen4-35b-a3b-open-weight-moe-1m-context/",
+   "source": "MarkTechPost",
+   "category": "open-models",
+   "published": "2026-12-04T10:50:28+00:00",
+   "text": "Alibaba's Qwen team released Qwen4-35B-A3B, an Apache 2.0 open-weight MoE model with 3B active parameters, native 1M-token context and text, image and video input. It beats Qwen3.8-27B on 8 charted benchmarks. The post Alibaba Releases Qwen4-35B-A3B: Open-Weight MoE Model With 1M Context appeared first on MarkTechPost .",
+   "weight": 0.8,
+   "points": 0,
+   "refs": [
+    {
+     "source": "MarkTechPost",
+     "url": "https://www.marktechpost.com/2026/12/04/alibaba-qwen4-35b-a3b-open-weight-moe-1m-context/",
+     "published": "2026-12-04T10:50:28+00:00"
+    }
+   ],
+   "score": 4.74,
+   "follow_up_of": null,
+   "headline": "Alibaba releases Qwen4-35B-A3B, Apache 2.0 MoE with 1M context",
+   "summary": "MarkTechPost reports a 3B-active MoE with native 1M context and text, image and video input. It beats Qwen3.8-27B on 8 benchmarks. Ollama added support.",
+   "why_it_matters": "A cheap, permissively licensed long-context model for local agents.",
+   "impact": "high",
+   "action": "evaluate",
+   "affects": [
+    "Ollama users",
+    "local agent builders"
+   ],
+   "quick_example": null,
+   "tags": [
+    "qwen"
+   ],
+   "id": "d6d5c3ba5c"
+  },
+  {
+   "title": "Meet MiniMax M4: A 2.74T Open-Weight MoE Model Built for Chip Limits",
+   "url": "https://www.marktechpost.com/2026/12/03/minimax-m4-open-weight-2-74t-moe-model/",
+   "source": "MarkTechPost",
+   "category": "open-models",
+   "published": "2026-12-04T05:28:03+00:00",
+   "text": "MiniMax released M4, a 2.74T-parameter open-weight MoE model with 66B active parameters and a 1M-token context. It offloads KV cache to SSDs, costs $0.80/$3.10 per 1M tokens, and leads open-weight peers on 27 of 30 benchmarks. The post Meet MiniMax M4: A 2.74T Open-Weight MoE Model Built for Chip Limits appeared first on MarkTechPost .",
+   "weight": 0.8,
+   "points": 0,
+   "refs": [
+    {
+     "source": "MarkTechPost",
+     "url": "https://www.marktechpost.com/2026/12/03/minimax-m4-open-weight-2-74t-moe-model/",
+     "published": "2026-12-04T05:28:03+00:00"
+    }
+   ],
+   "score": 3.786,
+   "follow_up_of": null,
+   "headline": "MiniMax M4: 2.74T open-weight MoE with 1M context",
+   "summary": "MarkTechPost reports 66B active parameters, SSD KV-cache offload and $0.80/$3.10 per 1M tokens. It leads open peers on 27 of 30 benchmarks.",
+   "why_it_matters": "A strong open-weight candidate to benchmark on your agent tasks.",
+   "impact": "medium",
+   "action": "evaluate",
+   "affects": [
+    "model selectors"
+   ],
+   "quick_example": null,
+   "tags": [
+    "minimax"
+   ],
+   "id": "b410158e02"
+  },
+  {
+   "title": "AgentCore payments now supports agentic commerce, with Stripe, PayPal and Amazon Pay",
+   "url": "https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/",
+   "source": "AWS Machine Learning",
+   "category": "platforms",
+   "published": "2026-12-09T17:59:36+00:00",
+   "text": "AgentCore payments, a capability of Amazon Bedrock AgentCore, now supports agentic commerce. Merchants can build shopping agents that complete a sale inside a chat window, with Stripe, PayPal, and Amazon Pay at launch, while the buyer approves every charge.",
+   "weight": 0.9,
+   "points": 0,
+   "refs": [
+    {
+     "source": "AWS Machine Learning",
+     "url": "https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/",
+     "published": "2026-12-09T17:59:36+00:00"
+    }
+   ],
+   "score": 7.005,
+   "follow_up_of": null,
+   "headline": "AgentCore payments adds agentic checkout with Stripe, PayPal, Amazon Pay",
+   "summary": "Shopping agents can complete purchases in chat with buyer approval of each charge. The AWS post describes signed mandates and observability.",
+   "why_it_matters": "Payments now come with an approval pattern, reducing custom work.",
+   "impact": "medium",
+   "action": "evaluate",
+   "affects": [
+    "commerce agent builders"
+   ],
+   "quick_example": null,
+   "tags": [
+    "aws",
+    "payments"
+   ],
+   "id": "d51a8aa4f9"
+  },
+  {
+   "title": "Unify multi-service authentication for AI agents with AgentCore Gateway",
+   "url": "https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway/",
+   "source": "AWS Machine Learning",
+   "category": "protocols",
+   "published": "2026-12-07T16:54:18+00:00",
+   "text": "If you build AI agents that reach multiple backend services, you juggle a different credential for each one. Amazon Bedrock AgentCore Gateway unifies them behind a single MCP endpoint using three outbound authentication strategies (3LO, 2LO, and IAM), so your agent code handles no credentials.",
+   "weight": 0.9,
+   "points": 0,
+   "refs": [
+    {
+     "source": "AWS Machine Learning",
+     "url": "https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway/",
+     "published": "2026-12-07T16:54:18+00:00"
+    }
+   ],
+   "score": 5.305,
+   "follow_up_of": null,
+   "headline": "AgentCore Gateway unifies multi-service auth behind one MCP endpoint",
+   "summary": "It supports 3LO, 2LO and IAM outbound authentication so agent code handles no credentials.",
+   "why_it_matters": "Keeps secrets out of agent code and simplifies tool access.",
+   "impact": "medium",
+   "action": "read",
+   "affects": [
+    "MCP users",
+    "AWS builders"
+   ],
+   "quick_example": null,
+   "tags": [
+    "mcp",
+    "aws"
+   ],
+   "id": "0b2eba8cf0"
+  },
+  {
+   "title": "Anthropic bans use of Claude to research vulnerabilities in widely used encryption",
+   "url": "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/",
+   "source": "TechCrunch AI",
+   "category": "safety-policy",
+   "published": "2026-12-08T19:03:56+00:00",
+   "text": "Anthropic has introduced guardrails designed to stop Claude users from researching ways to try to break widely used encryption algorithms.",
+   "weight": 1.1,
+   "points": 0,
+   "refs": [
+    {
+     "source": "TechCrunch AI",
+     "url": "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/",
+     "published": "2026-12-08T19:45:07+00:00"
+    },
+    {
+     "source": "TechCrunch (via Google News)",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQQnVLc3BkcDR2dFhseVlYcjlqdzhuS0FyWGhpWkVkQU9oNW44eWZ1czl4R3BGTlBvdjc4Q01Ga21FdDAwMERrdlFORGY4T0hBalo4bG5RSEJad3J0OW9KcTJiSTdVdmxZemJEdFhvdHlTUmF1bXpFQlQyVFA4WEw3QkducFBIcU9OQkFzLTN3WkpLOEliRTBQSHJJR0o2bm9XbDBQcGc1QkNHVTJhd2EwZTlsY1FYMFly?oc=5",
+     "published": "2026-12-08T19:45:07+00:00"
+    },
+    {
+     "source": "The Hacker News (via Google News)",
+     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9lbFhpNzFpRFFkYkVXcy0zbjlZX3BGTnZ1N2tncUs5bDduVjlIMmFjbFJoNG53ZmlFQ0dTY0Ffd0JzOGpaOGV6QktUV3pRa0JHOGpGRHM0Q3BUTGNOSDhqZnRueUFvcUJyQkpYTUx1U2FCTjl0cDBSVHA4ZHBIUQ?oc=5",
+     "published": "2026-12-09T04:52:00+00:00"
+    },
+    {
+     "source": "Yahoo Finance (via Google News)",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPa2hiWmVHWER4cXlRWUdVcmVlWjM2eGV4Z1ItLVZzU3lkYTV1RWdFUzF4NWNwWEtsX3ljRjdRcVFkN05WMzJ5NGNucFlGSlJWaktCbFUzdndSTl9ZNS05WENwS3lzZ3FuWkRjOHlGWHlJSnRRMWFaazk4WVR0ZElCcl9hdE5NaGFkT2pPMG9ySTIya0hHRVhOWDBzUHJIdk9OYzlRY2RLQnplM09CWEpaU0tWT1NsN2VvXzlDN1BvT3BTOW8?oc=5",
+     "published": "2026-12-08T19:03:56+00:00"
+    }
+   ],
+   "score": 5.626,
+   "follow_up_of": null,
+   "headline": "Anthropic bans Claude use to research breaking widely used encryption",
+   "summary": "Anthropic's usage policy now prohibits using Claude for novel methods to break widely used cryptography. The Decoder says filters could also block number theory research.",
+   "why_it_matters": "Security and math agents built on Claude may hit refusals.",
+   "impact": "medium",
+   "action": "read",
+   "affects": [
+    "Claude API users"
+   ],
+   "quick_example": null,
+   "tags": [
+    "anthropic",
+    "policy"
+   ],
+   "id": "a05fdcb076"
+  },
+  {
+   "title": "Google ADK v2.16.1 released (2 releases this period)",
+   "url": "https://github.com/google/adk-python/releases/tag/v2.16.1",
+   "source": "GitHub releases \u00b7 google/adk-python",
+   "category": "frameworks",
+   "published": "2026-12-09T18:38:31+00:00",
+   "text": "[v2.16.1] ## [2.16.1](https://github.com/google/adk-python/compare/v2.16.0...v2.16.1) (2026-12-09) ### Highlights This release improves authentication resilience for API toolsets through automatic credential reloading and ensures forward compatibility for future Gemini Live models. * **Live**: Enjoy seamless support for Gemini 4 and later Live models out of the box. ([3e4a6a7](https://github.com/google/adk-python/commit/3e4a6a732bd91e97d6233f42e38642317e6d9d1a)) * **Tools**: Avoid unexpected authentication failures with automatic reloads of mTLS certificates and service account tokens upon 401 errors. ([7296be4](https://github.com/google/adk-python/commit/7296be4605269e3bccce2af95ad07f65bc645d62)) * **Tools**: Maintain uninterrupted service in GoogleApiToolset when mTLS client certificates are rotated. ([2cd8530](https://github.com/google/adk-python/commit/2cd85304c7a36734c4f547beeac4a792ad6d4c36)\u2026 [v2.16.0] ## [2.16.0](https://github.com/google/adk-python/compare/v2.15.1...v2.16.0) (2026-12-03) ### Highlights This release adds grounding verification and multi-objective agent optimization, introduces Gemini Decisions API classification and Markdown skill loading, opens compatibility with `google-genai` 3.x, promotes Eventarc tools to stable, and hardens remote sandboxes and the default A2A task store. * **`GroundingPlugin`**: Verify agent responses against session- and turn-scoped facts (with optional `agent_names` filtering) using the experimental `GroundingPlugin`. See the [unit guide](https://github.com/google/adk-python/blob/main/docs/guides/integrations/discovery_engine/grounding_plugin/index.md) for more details. ([9efe125](https://github.com/google/adk-python/commit/9efe1252791a76a0eaaa60e72af1c3b2046fa581), [8f4e747](https://github.com/google/adk-python/commit/8f4e7474872917114040b9f\u2026",
+   "weight": 1.2,
+   "points": 0,
+   "refs": [
+    {
+     "source": "GitHub release v2.16.1",
+     "url": "https://github.com/google/adk-python/releases/tag/v2.16.1",
+     "published": "2026-12-09T18:38:31Z"
+    },
+    {
+     "source": "GitHub release v2.16.0",
+     "url": "https://github.com/google/adk-python/releases/tag/v2.16.0",
+     "published": "2026-12-03T19:30:36Z"
+    }
+   ],
+   "score": 12.443,
+   "follow_up_of": null,
+   "headline": "Google ADK 2.16.1 reloads credentials on 401 and supports Gemini 4 Live",
+   "summary": "Automatic reloads of mTLS certificates and service account tokens on 401 errors, plus out-of-the-box Gemini 4 and later Live model support.",
+   "why_it_matters": "Fewer auth failures in long-running tool-using agents.",
+   "impact": "low",
+   "action": "upgrade",
+   "affects": [
+    "Google ADK users"
+   ],
+   "quick_example": null,
+   "tags": [
+    "adk"
+   ],
+   "id": "56cb087a05"
+  },
+  {
+   "title": "Meta AI Releases Muse Ember 1.1: 30% Cheaper Small Model Built for Agent Subtasks",
+   "url": "https://www.marktechpost.com/2026/12/09/meta-muse-ember-1-1-release/",
+   "source": "MarkTechPost",
+   "category": "models",
+   "published": "2026-12-09T12:11:22+00:00",
+   "text": "Meta has released Muse Ember 1.1, the smallest model in its Muse family. It scores 41 on the Artificial Analysis Intelligence Index, costs $0.07 per million input tokens and drops the long-prompt surcharge. The post Meta AI Releases Muse Ember 1.1: 30% Cheaper Small Model Built for Agent Subtasks appeared first on MarkTechPost .",
+   "weight": 0.8,
+   "points": 0,
+   "refs": [
+    {
+     "source": "MarkTechPost",
+     "url": "https://www.marktechpost.com/2026/12/09/meta-muse-ember-1-1-release/",
+     "published": "2026-12-09T12:11:22+00:00"
+    }
+   ],
+   "score": 5.952,
+   "follow_up_of": null,
+   "headline": "Meta releases Muse Ember 1.1, a small model for agent subtasks",
+   "summary": "MarkTechPost reports it scores 41 on the Artificial Analysis Intelligence Index, costs $0.07 per million input tokens and drops the long-prompt surcharge.",
+   "why_it_matters": "A cheap option for routing simple subtasks.",
+   "impact": "medium",
+   "action": "evaluate",
+   "affects": [
+    "cost-sensitive agent builders"
+   ],
+   "quick_example": null,
+   "tags": [
+    "meta"
+   ],
+   "id": "5ca8352b75"
+  },
+  {
+   "title": "Google brings rival AI models into its Gemini business agent while launching \"Minis\" as AI teammates",
+   "url": "https://the-decoder.com/google-brings-rival-ai-models-into-its-gemini-business-agent-while-launching-minis-as-ai-teammates/",
+   "source": "The Decoder",
+   "category": "platforms",
+   "published": "2026-12-09T17:59:47+00:00",
+   "text": "Google is rolling out its Gemini agent to businesses worldwide, allowing it to use Anthropic's Claude and OpenAI models alongside its own. New \"Minis\" are designed to act as AI teammates with their own company email addresses. The article Google brings rival AI models into its Gemini business agent while launching \"Minis\" as AI teammates appeared first on The Decoder .",
+   "weight": 1.1,
+   "points": 0,
+   "refs": [
+    {
+     "source": "The Decoder",
+     "url": "https://the-decoder.com/google-brings-rival-ai-models-into-its-gemini-business-agent-while-launching-minis-as-ai-teammates/",
+     "published": "2026-12-09T17:59:47+00:00"
+    }
+   ],
+   "score": 9.246,
+   "follow_up_of": null,
+   "headline": "Google's Gemini business agent can use Claude and OpenAI models",
+   "summary": "The Decoder reports Gemini agent rolling out worldwide to businesses with Anthropic and OpenAI models alongside Google's. Minis act as teammates with company email addresses.",
+   "why_it_matters": "Platforms are going multi-model.",
+   "impact": "low",
+   "action": "watch",
+   "affects": [],
+   "quick_example": null,
+   "tags": [
+    "google"
+   ],
+   "id": "7cc4dbe59d"
+  },
+  {
+   "title": "Optimize biomedical database agents on AgentCore with reinforcement learning",
+   "url": "https://aws.amazon.com/blogs/machine-learning/optimize-biomedical-database-agents-on-agentcore-with-reinforcement-learning/",
+   "source": "AWS Machine Learning",
+   "category": "practice",
+   "published": "2026-12-07T16:15:32+00:00",
+   "text": "AWS and Phylo used Amazon Bedrock AgentCore and the AgentCore RL Toolkit to train two biomedical database agents with reinforcement learning, then exposed them as MCP tools for frontier agents. Reinforcement learning raised accuracy from 47.8% to 73.2%, and delegating database tasks cut frontier-model token usage by 75%.",
+   "weight": 0.9,
+   "points": 0,
+   "refs": [
+    {
+     "source": "AWS Machine Learning",
+     "url": "https://aws.amazon.com/blogs/machine-learning/optimize-biomedical-database-agents-on-agentcore-with-reinforcement-learning/",
+     "published": "2026-12-07T16:15:32+00:00"
+    }
+   ],
+   "score": 5.292,
+   "follow_up_of": null,
+   "headline": "RL on AgentCore lifts biomedical database agents from 47.8% to 73.2%",
+   "summary": "AWS and Phylo trained two agents with the AgentCore RL Toolkit and exposed them as MCP tools. Delegation cut frontier-model token usage by 75%.",
+   "why_it_matters": "Delegating to small RL-tuned specialist agents can cut token costs.",
+   "impact": "medium",
+   "action": "read",
+   "affects": [
+    "agent builders"
+   ],
+   "quick_example": null,
+   "tags": [
+    "rl",
+    "mcp"
+   ],
+   "id": "2b3ff94d57"
+  },
+  {
+   "title": "Anthropic tells companies to check whether simple code will do before building an AI agent",
+   "url": "https://the-decoder.com/anthropic-tells-companies-to-check-whether-simple-code-will-do-before-building-an-ai-agent/",
+   "source": "The Decoder",
+   "category": "practice",
+   "published": "2026-12-08T13:11:17+00:00",
+   "text": "Anthropic has published a practical guide to taking AI agents into production, based on its work with customers. Building a prototype takes a few days, but most of the effort goes into system access, security reviews, and approvals. The company recommends a five-phase process and says teams should first check whether simple code can do the job. The article Anthropic tells companies to check whether simple code will do before building an AI agent appeared first on The Decoder .",
+   "weight": 1.1,
+   "points": 0,
+   "refs": [
+    {
+     "source": "The Decoder",
+     "url": "https://the-decoder.com/anthropic-tells-companies-to-check-whether-simple-code-will-do-before-building-an-ai-agent/",
+     "published": "2026-12-08T13:11:17+00:00"
+    }
+   ],
+   "score": 4.263,
+   "follow_up_of": null,
+   "headline": "Anthropic guide: check whether simple code works before building an agent",
+   "summary": "The Decoder says Anthropic's guide describes a five-phase production process; most effort goes to system access, security reviews and approvals.",
+   "why_it_matters": "Budget for access and approvals, not just prototyping.",
+   "impact": "low",
+   "action": "read",
+   "affects": [],
+   "quick_example": null,
+   "tags": [
+    "anthropic"
+   ],
+   "id": "c06e0feab8"
+  },
+  {
+   "title": "How to use prompt caching for LLMs on Amazon SageMaker AI",
+   "url": "https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/",
+   "source": "AWS Machine Learning",
+   "category": "infra",
+   "published": "2026-12-07T16:19:03+00:00",
+   "text": "Prompt caching is a property of the inference engine, not only a managed-API feature. This post shows how to turn on SGLang prefix caching for open-weight LLMs on Amazon SageMaker AI, and measures the time-to-first-token, throughput, and cost savings on real-time endpoints.",
+   "weight": 0.9,
+   "points": 0,
+   "refs": [
+    {
+     "source": "AWS Machine Learning",
+     "url": "https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/",
+     "published": "2026-12-07T16:19:03+00:00"
+    }
+   ],
+   "score": 8.469,
+   "follow_up_of": null,
+   "headline": "Enable SGLang prefix caching on SageMaker for open-weight LLMs",
+   "summary": "AWS shows how to turn on SGLang prefix caching and measures time-to-first-token, throughput and cost savings.",
+   "why_it_matters": "Prefix caching is engine-level and available for self-hosted models.",
+   "impact": "low",
+   "action": "try it",
+   "affects": [
+    "SGLang users"
+   ],
+   "quick_example": null,
+   "tags": [
+    "caching"
+   ],
+   "id": "5d94d1309a"
+  },
+  {
+   "title": "Introducing mid-conversation instructions in the Gemini API",
+   "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+   "source": "Google AI Blog",
+   "category": "platforms",
+   "published": "2026-12-03T18:00:00+00:00",
+   "text": "Mid-conversation instruction and tool changes preview",
+   "weight": 1.2,
+   "points": 99,
+   "refs": [
+    {
+     "source": "Google AI Blog",
+     "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+     "published": "2026-12-03T18:00:00+00:00"
+    },
+    {
+     "source": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=50785466",
+     "published": "2026-12-06T17:08:35+00:00"
+    }
+   ],
+   "score": 8.479,
+   "follow_up_of": null,
+   "headline": "Gemini API previews mid-conversation instruction and tool changes",
+   "summary": "Google announced a preview of changing instructions and tools mid-conversation in the Gemini API.",
+   "why_it_matters": "Could allow dynamic agent behavior without restarting sessions.",
+   "impact": "low",
+   "action": "watch",
+   "affects": [
+    "Gemini API users"
+   ],
+   "quick_example": null,
+   "tags": [
+    "gemini"
+   ],
+   "id": "36c7f1e7a2"
+  },
+  {
+   "title": "Deploy AI agents with layered, policy-governed isolation using Strands Box on Amazon Bedrock AgentCore runtime",
+   "url": "https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/",
+   "source": "AWS Machine Learning",
+   "category": "infra",
+   "published": "2026-12-08T19:17:05+00:00",
+   "text": "Strands Box now runs on Amazon Bedrock AgentCore, so you can run your agent in the same policy-governed sandbox locally and in production. This post walks through building an agent with the AgentCore CLI, testing it locally, adding a GitHub tool through the gateway, and deploying it to AgentCore runtime - without the agent ever holding tool credentials.",
+   "weight": 0.9,
+   "points": 0,
+   "refs": [
+    {
+     "source": "AWS Machine Learning",
+     "url": "https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/",
+     "published": "2026-12-08T19:17:05+00:00"
+    }
+   ],
+   "score": 3.604,
+   "follow_up_of": null,
+   "headline": "Strands Box runs policy-governed sandboxes on AgentCore runtime",
+   "summary": "Same sandbox locally and in production; agent never holds tool credentials. Deploy via the AgentCore CLI.",
+   "why_it_matters": "Dev/prod parity for sandboxing.",
+   "impact": "low",
+   "action": "try it",
+   "affects": [
+    "Strands users"
+   ],
+   "quick_example": null,
+   "tags": [
+    "sandbox"
+   ],
+   "id": "9bf174e044"
+  }
+ ],
+ "frameworks": [
+  {
+   "name": "LangGraph",
+   "repo": "langchain-ai/langgraph",
+   "kind": "framework",
+   "url": "https://github.com/langchain-ai/langgraph",
+   "language": "Python",
+   "stars": 46047,
+   "forks": 7995,
+   "open_issues": 533,
+   "license": "MIT",
+   "pushed_at": "2026-12-09T20:22:17Z",
+   "latest_release": "1.3.0",
+   "latest_release_url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.0",
+   "latest_release_at": "2026-12-08T22:33:18Z",
+   "releases_in_window": 2,
+   "stars_delta": 322
+  },
+  {
+   "name": "CrewAI",
+   "repo": "crewAIInc/crewAI",
+   "kind": "framework",
+   "url": "https://github.com/crewAIInc/crewAI",
+   "language": "Python",
+   "stars": 61656,
+   "forks": 9445,
+   "open_issues": 1466,
+   "license": "MIT",
+   "pushed_at": "2026-12-09T20:02:48Z",
+   "latest_release": "1.15.51",
+   "latest_release_url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.51",
+   "latest_release_at": "2026-12-08T22:39:36Z",
+   "releases_in_window": 4,
+   "stars_delta": 215
+  },
+  {
+   "name": "OpenAI Agents SDK",
+   "repo": "openai/openai-agents-python",
+   "kind": "framework",
+   "url": "https://github.com/openai/openai-agents-python",
+   "language": "Python",
+   "stars": 31122,
+   "forks": 5198,
+   "open_issues": 13,
+   "license": "MIT",
+   "pushed_at": "2026-12-09T19:52:14Z",
+   "latest_release": "v0.27.0",
+   "latest_release_url": "https://github.com/openai/openai-agents-python/releases/tag/v0.27.0",
+   "latest_release_at": "2026-12-09T18:22:19Z",
+   "releases_in_window": 4,
+   "stars_delta": 135
+  },
+  {
+   "name": "Claude Agent SDK",
+   "repo": "anthropics/claude-agent-sdk-python",
+   "kind": "framework",
+   "url": "https://github.com/anthropics/claude-agent-sdk-python",
+   "language": "Python",
+   "stars": 8757,
+   "forks": 1511,
+   "open_issues": 716,
+   "license": "MIT",
+   "pushed_at": "2026-12-07T21:33:56Z",
+   "latest_release": "v0.2.190",
+   "latest_release_url": "https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.190",
+   "latest_release_at": "2026-12-04T20:32:18Z",
+   "releases_in_window": 1,
+   "stars_delta": 64
+  },
+  {
+   "name": "Google ADK",
+   "repo": "google/adk-python",
+   "kind": "framework",
+   "url": "https://github.com/google/adk-python",
+   "language": "Python",
+   "stars": 22607,
+   "forks": 4538,
+   "open_issues": 760,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-12-09T20:33:20Z",
+   "latest_release": "v2.16.1",
+   "latest_release_url": "https://github.com/google/adk-python/releases/tag/v2.16.1",
+   "latest_release_at": "2026-12-09T18:38:31Z",
+   "releases_in_window": 2,
+   "stars_delta": 118
+  },
+  {
+   "name": "Microsoft Agent Framework",
+   "repo": "microsoft/agent-framework",
+   "kind": "framework",
+   "url": "https://github.com/microsoft/agent-framework",
+   "language": "Python",
+   "stars": 257,
+   "forks": 2681,
+   "open_issues": 877,
+   "license": "MIT",
+   "pushed_at": "2026-12-09T20:54:05Z",
+   "latest_release": "python-1.27.0",
+   "latest_release_url": "https://github.com/microsoft/agent-framework/releases/tag/python-1.27.0",
+   "latest_release_at": "2026-12-08T15:16:29Z",
+   "releases_in_window": 2,
+   "stars_delta": 139
+  },
+  {
+   "name": "AutoGen",
+   "repo": "microsoft/autogen",
+   "kind": "framework",
+   "url": "https://github.com/microsoft/autogen",
+   "language": "Python",
+   "stars": 61982,
+   "forks": 9462,
+   "open_issues": 1174,
+   "license": "CC-BY-4.0",
+   "pushed_at": "2026-11-12T10:19:36Z",
+   "latest_release": "python-v0.7.5",
+   "latest_release_url": "https://github.com/microsoft/autogen/releases/tag/python-v0.7.5",
+   "latest_release_at": "2025-09-30T06:18:26Z",
+   "releases_in_window": 0,
+   "stars_delta": 17
+  },
+  {
+   "name": "LlamaIndex",
+   "repo": "run-llama/llama_index",
+   "kind": "framework",
+   "url": "https://github.com/run-llama/llama_index",
+   "language": "Python",
+   "stars": 53199,
+   "forks": 8770,
+   "open_issues": 1764,
+   "license": "MIT",
+   "pushed_at": "2026-12-08T21:27:34Z",
+   "latest_release": "v0.14.26",
+   "latest_release_url": "https://github.com/run-llama/llama_index/releases/tag/v0.14.26",
+   "latest_release_at": "2026-11-13T22:38:15Z",
+   "releases_in_window": 0,
+   "stars_delta": 89
+  },
+  {
+   "name": "Pydantic AI",
+   "repo": "pydantic/pydantic-ai",
+   "kind": "framework",
+   "url": "https://github.com/pydantic/pydantic-ai",
+   "language": "Python",
+   "stars": 21618,
+   "forks": 3424,
+   "open_issues": 2580,
+   "license": "MIT",
+   "pushed_at": "2026-12-09T21:15:10Z",
+   "latest_release": "v2.80.0",
+   "latest_release_url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.80.0",
+   "latest_release_at": "2026-12-09T00:06:06Z",
+   "releases_in_window": 4,
+   "stars_delta": 109
+  },
+  {
+   "name": "smolagents",
+   "repo": "huggingface/smolagents",
+   "kind": "framework",
+   "url": "https://github.com/huggingface/smolagents",
+   "language": "Python",
+   "stars": 30741,
+   "forks": 3321,
+   "open_issues": 665,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-12-09T15:44:54Z",
+   "latest_release": "v1.26.0",
+   "latest_release_url": "https://github.com/huggingface/smolagents/releases/tag/v1.26.0",
+   "latest_release_at": "2026-05-29T05:09:47Z",
+   "releases_in_window": 0,
+   "stars_delta": 110
+  },
+  {
+   "name": "Mastra",
+   "repo": "mastra-ai/mastra",
+   "kind": "framework",
+   "url": "https://github.com/mastra-ai/mastra",
+   "language": "TypeScript",
+   "stars": 30111,
+   "forks": 3201,
+   "open_issues": 795,
+   "license": "NOASSERTION",
+   "pushed_at": "2026-12-09T21:13:17Z",
+   "latest_release": "@mastra/core@1.88.0",
+   "latest_release_url": "https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.88.0",
+   "latest_release_at": "2026-12-09T20:00:10Z",
+   "releases_in_window": 2,
+   "stars_delta": 139
+  },
+  {
+   "name": "Agno",
+   "repo": "agno-agi/agno",
+   "kind": "framework",
+   "url": "https://github.com/agno-agi/agno",
+   "language": "Python",
+   "stars": 43444,
+   "forks": 6426,
+   "open_issues": 2069,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-12-09T20:45:35Z",
+   "latest_release": "v3.3.2",
+   "latest_release_url": "https://github.com/agno-agi/agno/releases/tag/v3.3.2",
+   "latest_release_at": "2026-12-08T21:27:21Z",
+   "releases_in_window": 3,
+   "stars_delta": 80
+  },
+  {
+   "name": "DSPy",
+   "repo": "stanfordnlp/dspy",
+   "kind": "framework",
+   "url": "https://github.com/stanfordnlp/dspy",
+   "language": "Python",
+   "stars": 39456,
+   "forks": 3599,
+   "open_issues": 903,
+   "license": "MIT",
+   "pushed_at": "2026-12-09T14:15:03Z",
+   "latest_release": "3.5.0",
+   "latest_release_url": "https://github.com/stanfordnlp/dspy/releases/tag/3.5.0",
+   "latest_release_at": "2026-11-10T16:25:47Z",
+   "releases_in_window": 0,
+   "stars_delta": 107
+  },
+  {
+   "name": "MCP Python SDK",
+   "repo": "modelcontextprotocol/python-sdk",
+   "kind": "protocol",
+   "url": "https://github.com/modelcontextprotocol/python-sdk",
+   "language": "Python",
+   "stars": 25109,
+   "forks": 4226,
+   "open_issues": 482,
+   "license": "MIT",
+   "pushed_at": "2026-12-01T16:52:41Z",
+   "latest_release": "v2.3.0",
+   "latest_release_url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.3.0",
+   "latest_release_at": "2026-10-02T22:02:27Z",
+   "releases_in_window": 0,
+   "stars_delta": 71
+  },
+  {
+   "name": "vLLM",
+   "repo": "vllm-project/vllm",
+   "kind": "inference",
+   "url": "https://github.com/vllm-project/vllm",
+   "language": "Python",
+   "stars": 98563,
+   "forks": 25955,
+   "open_issues": 12171,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-12-09T20:48:10Z",
+   "latest_release": "v0.35.0",
+   "latest_release_url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+   "latest_release_at": "2026-12-08T11:07:57Z",
+   "releases_in_window": 1,
+   "stars_delta": 518
+  },
+  {
+   "name": "SGLang",
+   "repo": "sgl-project/sglang",
+   "kind": "inference",
+   "url": "https://github.com/sgl-project/sglang",
+   "language": "Python",
+   "stars": 39624,
+   "forks": 11363,
+   "open_issues": 8353,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-12-09T21:12:56Z",
+   "latest_release": "v1.0.0",
+   "latest_release_url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+   "latest_release_at": "2026-12-04T22:25:32Z",
+   "releases_in_window": 1,
+   "stars_delta": 322
+  },
+  {
+   "name": "Ollama",
+   "repo": "ollama/ollama",
+   "kind": "inference",
+   "url": "https://github.com/ollama/ollama",
+   "language": "Go",
+   "stars": 189746,
+   "forks": 19495,
+   "open_issues": 5053,
+   "license": "MIT",
+   "pushed_at": "2026-12-09T21:04:07Z",
+   "latest_release": "v0.40.21",
+   "latest_release_url": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
+   "latest_release_at": "2026-12-04T03:20:31Z",
+   "releases_in_window": 2,
+   "stars_delta": 873
+  },
+  {
+   "name": "llama.cpp",
+   "repo": "ggml-org/llama.cpp",
+   "kind": "inference",
+   "url": "https://github.com/ggml-org/llama.cpp",
+   "language": "C++",
+   "stars": 138411,
+   "forks": 26919,
+   "open_issues": 2972,
+   "license": "MIT",
+   "pushed_at": "2026-12-09T21:11:42Z",
+   "latest_release": "b13121",
+   "latest_release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13121",
+   "latest_release_at": "2026-12-09T21:12:27Z",
+   "releases_in_window": 10,
+   "stars_delta": 1376
+  }
+ ],
+ "models": [
+  {
+   "id": "google/gemini-nano-banana-3",
+   "name": "Google: Nano Banana 3",
+   "provider": "google",
+   "created": "2026-12-08",
+   "context": 131072,
+   "input_per_m": 1.5,
+   "output_per_m": 7.5,
+   "blended_per_m": 3.0,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/google/gemini-nano-banana-3",
+   "is_new": true
+  },
+  {
+   "id": "qwen/qwen4-35b-a3b",
+   "name": "Qwen: Qwen4 35B A3B",
+   "provider": "qwen",
+   "created": "2026-12-04",
+   "context": 1048576,
+   "input_per_m": 0.024,
+   "output_per_m": 0.144,
+   "blended_per_m": 0.054,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/qwen/qwen4-35b-a3b",
+   "is_new": true
+  },
+  {
+   "id": "z-ai/glm-5.4",
+   "name": "Z.ai: GLM 5.4",
+   "provider": "z-ai",
+   "created": "2026-12-02",
+   "context": 1048576,
+   "input_per_m": 1.4,
+   "output_per_m": 4.4,
+   "blended_per_m": 2.15,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/z-ai/glm-5.4",
+   "is_new": false
+  },
+  {
+   "id": "amazon/ergo-1.0",
+   "name": "Amazon Ergo",
+   "provider": "amazon",
+   "created": "2026-12-01",
+   "context": 1048576,
+   "input_per_m": 1.0,
+   "output_per_m": 3.0,
+   "blended_per_m": 1.5,
+   "vision": false,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/amazon/ergo-1.0",
+   "is_new": false
+  },
+  {
+   "id": "mistralai/pixtral-large-2502",
+   "name": "Mistral: Pixtral Large 2502",
+   "provider": "mistralai",
+   "created": "2026-11-20",
+   "context": 128000,
+   "input_per_m": 2.0,
+   "output_per_m": 6.0,
+   "blended_per_m": 3.0,
+   "vision": true,
+   "tools": false,
+   "reasoning": false,
+   "url": "https://openrouter.ai/mistralai/pixtral-large-2502",
+   "is_new": false
+  },
+  {
+   "id": "google/gemini-4-neon",
+   "name": "Google: Gemini 4 Neon",
+   "provider": "google",
+   "created": "2026-11-18",
+   "context": 1048576,
+   "input_per_m": 3.0,
+   "output_per_m": 15.0,
+   "blended_per_m": 6.0,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/google/gemini-4-neon",
+   "is_new": false
+  },
+  {
+   "id": "openai/gpt-6.2-astra-pro",
+   "name": "OpenAI: GPT-6.2 Astra Pro",
+   "provider": "openai",
+   "created": "2026-11-17",
+   "context": 1050000,
+   "input_per_m": 8.0,
+   "output_per_m": 40.0,
+   "blended_per_m": 16.0,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/openai/gpt-6.2-astra-pro",
+   "is_new": false
+  },
+  {
+   "id": "openai/gpt-6.2-astra",
+   "name": "OpenAI: GPT-6.2 Astra",
+   "provider": "openai",
+   "created": "2026-11-17",
+   "context": 1050000,
+   "input_per_m": 8.0,
+   "output_per_m": 40.0,
+   "blended_per_m": 16.0,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/openai/gpt-6.2-astra",
+   "is_new": false
+  },
+  {
+   "id": "qwen/qwen4-max",
+   "name": "Qwen: Qwen4 Max",
+   "provider": "qwen",
+   "created": "2026-11-16",
+   "context": 1000000,
+   "input_per_m": 1.425,
+   "output_per_m": 4.275,
+   "blended_per_m": 2.137,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/qwen/qwen4-max",
+   "is_new": false
+  },
+  {
+   "id": "anthropic/claude-fable-5.2",
+   "name": "Anthropic: Claude Fable 5.2",
+   "provider": "anthropic",
+   "created": "2026-11-09",
+   "context": 1000000,
+   "input_per_m": 8.0,
+   "output_per_m": 40.0,
+   "blended_per_m": 16.0,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/anthropic/claude-fable-5.2",
+   "is_new": false
+  },
+  {
+   "id": "anthropic/claude-mythos-5.2",
+   "name": "Anthropic: Claude Mythos 5.2",
+   "provider": "anthropic",
+   "created": "2026-11-09",
+   "context": 1000000,
+   "input_per_m": 8.0,
+   "output_per_m": 40.0,
+   "blended_per_m": 16.0,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/anthropic/claude-mythos-5.2",
+   "is_new": true
+  },
+  {
+   "id": "z-ai/glm-5.3-flashx-legal",
+   "name": "Z.ai: GLM 5.3 FlashX Legal",
+   "provider": "z-ai",
+   "created": "2026-11-02",
+   "context": 1048576,
+   "input_per_m": 0.37,
+   "output_per_m": 1.25,
+   "blended_per_m": 0.59,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/z-ai/glm-5.3-flashx-legal",
+   "is_new": false
+  },
+  {
+   "id": "moonshotai/kimi-k3.1-pro",
+   "name": "MoonshotAI: Kimi K3.1 Pro",
+   "provider": "moonshotai",
+   "created": "2026-10-23",
+   "context": 1048576,
+   "input_per_m": 0.253,
+   "output_per_m": 8.1,
+   "blended_per_m": 2.215,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro",
+   "is_new": false
+  },
+  {
+   "id": "deepseek/deepseek-v4.1-flash-1017",
+   "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
+   "provider": "deepseek",
+   "created": "2026-10-17",
+   "context": 1048576,
+   "input_per_m": 0.02,
+   "output_per_m": 0.2,
+   "blended_per_m": 0.065,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017",
+   "is_new": false
+  },
+  {
+   "id": "nvidia/nemotron-3.5-super-vl",
+   "name": "NVIDIA: Nemotron 3.5 Super VL",
+   "provider": "nvidia",
+   "created": "2026-10-15",
+   "context": 1048576,
+   "input_per_m": 0.15,
+   "output_per_m": 0.47,
+   "blended_per_m": 0.23,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl",
+   "is_new": false
+  },
+  {
+   "id": "mistralai/mistral-large-4-0",
+   "name": "Mistral: Mistral Large 4",
+   "provider": "mistralai",
+   "created": "2026-10-06",
+   "context": 1048576,
+   "input_per_m": 0.7,
+   "output_per_m": 2.1,
+   "blended_per_m": 1.05,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/mistralai/mistral-large-4-0",
+   "is_new": false
+  },
+  {
+   "id": "cohere/command-a-plus",
+   "name": "Cohere: Command A+",
+   "provider": "cohere",
+   "created": "2026-09-22",
+   "context": 192000,
+   "input_per_m": 0.3,
+   "output_per_m": 1.5,
+   "blended_per_m": 0.6,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/cohere/command-a-plus",
+   "is_new": false
+  },
+  {
+   "id": "x-ai/grok-4.7",
+   "name": "SpaceXSI: Grok 4.7",
+   "provider": "x-ai",
+   "created": "2026-09-21",
+   "context": 500000,
+   "input_per_m": 2.0,
+   "output_per_m": 6.0,
+   "blended_per_m": 3.0,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/x-ai/grok-4.7",
+   "is_new": false
+  },
+  {
+   "id": "deepseek/deepseek-v4.1-flash",
+   "name": "DeepSeek: DeepSeek V4.1 Flash",
+   "provider": "deepseek",
+   "created": "2026-09-10",
+   "context": 1048576,
+   "input_per_m": 0.12,
+   "output_per_m": 0.48,
+   "blended_per_m": 0.21,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash",
+   "is_new": false
+  },
+  {
+   "id": "x-ai/grok-4.6",
+   "name": "SpaceXSI: Grok 4.6",
+   "provider": "x-ai",
+   "created": "2026-08-12",
+   "context": 500000,
+   "input_per_m": 2.0,
+   "output_per_m": 6.0,
+   "blended_per_m": 3.0,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/x-ai/grok-4.6",
+   "is_new": false
+  },
+  {
+   "id": "nvidia/nemotron-3.5-lightning",
+   "name": "NVIDIA: Nemotron 3.5 Lightning",
+   "provider": "nvidia",
+   "created": "2026-08-11",
+   "context": 1048576,
+   "input_per_m": 0.06,
+   "output_per_m": 0.16,
+   "blended_per_m": 0.085,
+   "vision": false,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/nvidia/nemotron-3.5-lightning",
+   "is_new": false
+  },
+  {
+   "id": "moonshotai/kimi-k3",
+   "name": "MoonshotAI: Kimi K3",
+   "provider": "moonshotai",
+   "created": "2026-07-16",
+   "context": 1048576,
+   "input_per_m": 0.192,
+   "output_per_m": 15.9,
+   "blended_per_m": 4.119,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/moonshotai/kimi-k3",
+   "is_new": false
+  }
+ ],
+ "hf": {
+  "slm": [
+   {
+    "id": "black-forest-labs/flung-8b",
+    "params_b": 9.03,
+    "downloads": 3656,
+    "likes": 471,
+    "trending": 279,
+    "created": "2026-12-04",
+    "url": "https://huggingface.co/black-forest-labs/flung-8b"
+   },
+   {
+    "id": "Nanbeige/Nanbeige4.3-3B",
+    "params_b": 4.17,
+    "downloads": 8,
+    "likes": 385,
+    "trending": 246,
+    "created": "2026-12-08",
+    "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B"
+   },
+   {
+    "id": "google/cellgemma-e4b",
+    "params_b": 7.73,
+    "downloads": 20024,
+    "likes": 809,
+    "trending": 226,
+    "created": "2026-09-27",
+    "url": "https://huggingface.co/google/cellgemma-e4b"
+   },
+   {
+    "id": "RadixArk/Qwen4-35B-A3B-Dflash2",
+    "params_b": 0.4,
+    "downloads": 107727,
+    "likes": 220,
+    "trending": 109,
+    "created": "2026-12-03",
+    "url": "https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2"
+   },
+   {
+    "id": "meta-llama/Meta-Llama-3-8B-Instruct",
+    "params_b": 8.03,
+    "downloads": 580023,
+    "likes": 6983,
+    "trending": 102,
+    "created": "2024-04-17",
+    "url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct"
+   },
+   {
+    "id": "abhisheke203/cadence-9b",
+    "params_b": 8.95,
+    "downloads": 1096,
+    "likes": 191,
+    "trending": 85,
+    "created": "2026-12-06",
+    "url": "https://huggingface.co/abhisheke203/cadence-9b"
+   },
+   {
+    "id": "MinimaLabs/KLM-1.6-Chat",
+    "params_b": 0.1,
+    "downloads": 2838,
+    "likes": 170,
+    "trending": 52,
+    "created": "2026-11-28",
+    "url": "https://huggingface.co/MinimaLabs/KLM-1.6-Chat"
+   },
+   {
+    "id": "meta-llama/Llama-3.1-8B-Instruct",
+    "params_b": 8.03,
+    "downloads": 3590052,
+    "likes": 8310,
+    "trending": 43,
+    "created": "2024-07-18",
+    "url": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct"
+   }
+  ],
+  "llm": [
+   {
+    "id": "Amazon-FMR/Ergo",
+    "params_b": 1105.55,
+    "downloads": 35188,
+    "likes": 2857,
+    "trending": 822,
+    "created": "2026-11-23",
+    "url": "https://huggingface.co/Amazon-FMR/Ergo"
+   },
+   {
+    "id": "openbmb/MiniCPM5-15B-A2.5B",
+    "params_b": 15.0,
+    "downloads": 28078,
+    "likes": 1152,
+    "trending": 561,
+    "created": "2026-11-18",
+    "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B"
+   },
+   {
+    "id": "RecursiveSI/flint-v1.1",
+    "params_b": 39.79,
+    "downloads": 4380,
+    "likes": 407,
+    "trending": 120,
+    "created": "2026-12-02",
+    "url": "https://huggingface.co/RecursiveSI/flint-v1.1"
+   },
+   {
+    "id": "OpenUncensored/Ergo-Uncensored",
+    "params_b": 1105.55,
+    "downloads": 4614,
+    "likes": 517,
+    "trending": 81.89999999999999,
+    "created": "2026-12-01",
+    "url": "https://huggingface.co/OpenUncensored/Ergo-Uncensored"
+   },
+   {
+    "id": "soketlabs/EKA-1",
+    "params_b": 26.3,
+    "downloads": 3940,
+    "likes": 117,
+    "trending": 53,
+    "created": "2026-11-30",
+    "url": "https://huggingface.co/soketlabs/EKA-1"
+   },
+   {
+    "id": "Gryphe/Qwen4-35B-A3B-StyleTune",
+    "params_b": 56.82,
+    "downloads": 836,
+    "likes": 69,
+    "trending": 48,
+    "created": "2026-12-04",
+    "url": "https://huggingface.co/Gryphe/Qwen4-35B-A3B-StyleTune"
+   },
+   {
+    "id": "MubitLabs/Mubit-Qwen4-35B-A3B-NGram-Memory-512",
+    "params_b": 56.82,
+    "downloads": 978,
+    "likes": 38,
+    "trending": 37,
+    "created": "2026-12-05",
+    "url": "https://huggingface.co/MubitLabs/Mubit-Qwen4-35B-A3B-NGram-Memory-512"
+   },
+   {
+    "id": "nokeepai/Qwen4-35B-A3B-Unbound",
+    "params_b": 56.82,
+    "downloads": 977,
+    "likes": 53,
+    "trending": 36.4,
+    "created": "2026-12-05",
+    "url": "https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound"
+   }
+  ],
+  "vlm": [
+   {
+    "id": "Qwen/Qwen4-35B-A3B",
+    "params_b": 56.82,
+    "downloads": 185717,
+    "likes": 7446,
+    "trending": 6179,
+    "created": "2026-12-03",
+    "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+   },
+   {
+    "id": "baidu/Unlimited-SVG",
+    "params_b": 3.34,
+    "downloads": 33180,
+    "likes": 2957,
+    "trending": 913,
+    "created": "2026-11-25",
+    "url": "https://huggingface.co/baidu/Unlimited-SVG"
+   },
+   {
+    "id": "Qwen/Qwen4-35B-A3B-FP8",
+    "params_b": 56.82,
+    "downloads": 141511,
+    "likes": 814,
+    "trending": 469,
+    "created": "2026-12-03",
+    "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8"
+   },
+   {
+    "id": "google/medgemma-2-26B-A4B-it",
+    "params_b": 25.81,
+    "downloads": 9070,
+    "likes": 717,
+    "trending": 374,
+    "created": "2026-12-01",
+    "url": "https://huggingface.co/google/medgemma-2-26B-A4B-it"
+   },
+   {
+    "id": "thinkingmachines/Inkling-2-Mini",
+    "params_b": 26.39,
+    "downloads": 399778,
+    "likes": 4154,
+    "trending": 362,
+    "created": "2026-11-17",
+    "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+   },
+   {
+    "id": "LumineResearch/Lumine2",
+    "params_b": 9.65,
+    "downloads": 7469,
+    "likes": 725,
+    "trending": 287,
+    "created": "2026-12-02",
+    "url": "https://huggingface.co/LumineResearch/Lumine2"
+   },
+   {
+    "id": "PaddlePaddle/PaddleOCR-VL-1.8",
+    "params_b": 0.96,
+    "downloads": 41537,
+    "likes": 670,
+    "trending": 237,
+    "created": "2026-08-31",
+    "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8"
+   },
+   {
+    "id": "ibm-granite/granite-docling-v2-2b",
+    "params_b": 2.68,
+    "downloads": 20747,
+    "likes": 1004,
+    "trending": 233,
+    "created": "2026-11-23",
+    "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b"
+   }
+  ],
+  "slm_max_params_b": 10
+ },
+ "aa": null,
+ "trends": [
+  {
+   "name": "Human-approval and governance layers for agent actions",
+   "explanation": "AWS's AgentCore payments uses hosted buyer approval and signed mandates, and AgentCore Policy enforces guardrails at the gateway. Microsoft's framework treats agents as insider risks, and Formal raised funds to constrain agents at the network layer.",
+   "why": "Put approvals and policy enforcement outside the agent code.",
+   "maturity": "growing",
+   "since": "2026-12-02",
+   "evidence": [
+    {
+     "id": "5f4904d937",
+     "title": "Enable safe agentic payments through your agent with AgentCore payments",
+     "url": "https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments/",
+     "source": "AWS Machine Learning",
+     "rank": null
+    },
+    {
+     "id": "edd33ae5f1",
+     "title": "Enforce content safety with guardrails with Policy in Amazon Bedrock AgentCore",
+     "url": "https://aws.amazon.com/blogs/machine-learning/enforce-content-safety-with-guardrails-with-policy-in-amazon-bedrock-agentcore/",
+     "source": "AWS Machine Learning",
+     "rank": null
+    },
+    {
+     "id": "47c6d027b6",
+     "title": "Microsoft\u2019s AI safety framework treats AI agents as insider risks - Help Net Security",
+     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNRlVaUjRWU2x1aEQ3VmJtM016WWdGQlRRX2NFcjI4cElQeERuWFRfcDZ4SkVxT2dZRS1zNHdnX3BGUVBfOUxsQU1ESHVRRnU4dkZQRWd2MlpQQUJuNTk0a2pFWjNDcF9RWDZkMW42Z2E2X1d0RE93azdiOVVfd1NxaGpTcHNoUEJjTjkw?oc=5",
+     "source": "Help Net Security (via Google News)",
+     "rank": null
+    },
+    {
+     "id": "968112973c",
+     "title": "A crypto wunderkind raised $35M from a16z, Thrive to solve AI\u2019s fundamental cybersecurity problem",
+     "url": "https://techcrunch.com/2026/12/08/a-crypto-wunderkind-raised-35m-from-a16z-thrive-to-solve-ais-fundamental-cybersecurity-problem/",
+     "source": "TechCrunch Startups",
+     "rank": null
+    }
+   ]
+  },
+  {
+   "name": "Durable state and persistence built into agent frameworks",
+   "explanation": "Mastra added sequence storage and conversation branching, and Microsoft's framework retains restrictions across persistence and replay. AWS's agentic OS uses append-only event-log sessions.",
+   "why": "Choose frameworks with durable, replayable state for long-running agents.",
+   "maturity": "growing",
+   "since": "2026-11-30",
+   "evidence": [
+    {
+     "id": "52be7c9c7b",
+     "title": "Mastra 1.88 adds Knowledge Sequences and conversation branching",
+     "url": "https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.88.0",
+     "source": "GitHub releases \u00b7 mastra-ai/mastra",
+     "rank": 4
+    },
+    {
+     "id": "3817a4ff4e",
+     "title": "Microsoft Agent Framework 1.27 rejects absolute checkpoint IDs",
+     "url": "https://github.com/microsoft/agent-framework/releases/tag/python-1.27.0",
+     "source": "GitHub releases \u00b7 microsoft/agent-framework",
+     "rank": 2
+    },
+    {
+     "id": "89e57fcc67",
+     "title": "Agentic OS: How AWS Quick runs and coordinates agents",
+     "url": "https://aws.amazon.com/blogs/machine-learning/agentic-os-how-aws-quick-runs-and-coordinates-agents/",
+     "source": "AWS Machine Learning",
+     "rank": null
+    },
+    {
+     "id": "02f8a9d5c0",
+     "title": "Diagrid brings durable execution to AI agents on Amazon Bedrock AgentCore Runtime - SiliconANGLE",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQZzJiVjdKNG5CcXRQV2h5UEp2MDVMNG8ydVB1eW1YS1JwZEV1VEFrd3Q4emdKVXI5bWJydmpLN2psUHUxMGRjSmZxLXR4bzY5elVEZGgzWmZTZVpMREJPLW5ieFhjb2xoREtKd3hac0ZveE1uelV2UDRFMDlBOTIwbnhyY3Y3X2JRQzRGM1RpS003bGRpWWQ0V3doVjNpU2d5TUdJUkRHWWtkQkNudEpZN2prenkxQXhCaWc?oc=5",
+     "source": "SiliconANGLE (via Google News)",
+     "rank": null
+    }
+   ]
+  },
+  {
+   "name": "AI gateways and MCP as the cost/control plane",
+   "explanation": "AgentCore Gateway unifies auth behind one MCP endpoint, Nasuni hosts permission-aware MCP servers, and an AWS tokenomics framework targets agent cost governance.",
+   "why": "Centralize credentials, permissions and spend at the gateway.",
+   "maturity": "growing",
+   "since": "2026-12-02",
+   "evidence": [
+    {
+     "id": "0b2eba8cf0",
+     "title": "AgentCore Gateway unifies multi-service auth behind one MCP endpoint",
+     "url": "https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway/",
+     "source": "AWS Machine Learning",
+     "rank": 9
+    },
+    {
+     "id": "871e7b1ed8",
+     "title": "Governed AI access to file data with Nasuni and Amazon Bedrock AgentCore",
+     "url": "https://aws.amazon.com/blogs/machine-learning/governed-ai-access-to-file-data-with-nasuni-and-amazon-bedrock-agentcore/",
+     "source": "AWS Machine Learning",
+     "rank": null
+    },
+    {
+     "id": "3d10a622a1",
+     "title": "Introducing Agent Tokenomics Framework: govern and optimize agentic AI costs on Amazon Bedrock AgentCore - Amazon Web Services (AWS)",
+     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNY29xODRUSm9ieWJjVnBlVFhlbjVYYlNUVWYtNjFLSkU2V1drWGRWQ3B2Y2pGZFVTdnZHVmZna3NmeVdqNlNSSUpkbVVtSjdrbVc2TUtiSDJqTjFoS1VZU2lCX2RXRElGTXdJd0dGWHA2UlNOd3BIeHJWZG5mZTgwSmYwdmNabXBRUExoT2JMRkZfZjRyUGxzSDBFeGRtRV9YNFg3UXRQMXJkeVZqeDJ4eVNPdTV0Q1ZoNmUwN1pxMExmZ1l2UFRCNGhkeHY0ZDZwRllHVWxVTGFFNW1r?oc=5",
+     "source": "Amazon Web Services (AWS) (via Google News)",
+     "rank": null
+    }
+   ]
+  },
+  {
+   "name": "Agentic frameworks weaponized for offense, and defenses responding",
+   "explanation": "Anthropic banned Claude use for cryptanalysis, and the UK AISI compared Kimi K3.1 Pro with Claude Mythos 5 on cyber ranges. SACR finds firms lag AI-driven attackers.",
+   "why": "Expect usage policies and safeguards to constrain security-related agent work.",
+   "maturity": "growing",
+   "since": "2026-11-30",
+   "evidence": [
+    {
+     "id": "a05fdcb076",
+     "title": "Anthropic bans Claude use to research breaking widely used encryption",
+     "url": "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/",
+     "source": "TechCrunch AI",
+     "rank": 10
+    },
+    {
+     "id": "ea44eb69e4",
+     "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
+     "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+     "source": "Hacker News",
+     "rank": null
+    },
+    {
+     "id": "07cd4c9332",
+     "title": "Unclear ownership and superficial security checks leave companies weeks behind AI-driven attackers, SACR finds",
+     "url": "https://the-decoder.com/unclear-ownership-and-superficial-security-checks-leave-companies-weeks-behind-ai-driven-attackers-sacr-finds/",
+     "source": "The Decoder",
+     "rank": null
+    }
+   ]
+  },
+  {
+   "name": "US big tech ships open weights",
+   "explanation": "Google released MedGemma 2 as open weights and Qwen4-35B-A3B arrived as Apache 2.0; MiniMax M4 is also open-weight.",
+   "why": "Open options are viable for local and cheap agent subtasks.",
+   "maturity": "growing",
+   "since": "2026-12-02",
+   "evidence": [
+    {
+     "id": "62920c3b5b",
+     "title": "Google AI Releases MedGemma 2: Open Medical AI Model With Tool Calling",
+     "url": "https://www.marktechpost.com/2026/12/04/google-medgemma-2-open-medical-model/",
+     "source": "MarkTechPost",
+     "rank": null
+    },
+    {
+     "id": "d6d5c3ba5c",
+     "title": "Alibaba releases Qwen4-35B-A3B, Apache 2.0 MoE with 1M context",
+     "url": "https://www.marktechpost.com/2026/12/04/alibaba-qwen4-35b-a3b-open-weight-moe-1m-context/",
+     "source": "MarkTechPost",
+     "rank": 6
+    },
+    {
+     "id": "b410158e02",
+     "title": "MiniMax M4: 2.74T open-weight MoE with 1M context",
+     "url": "https://www.marktechpost.com/2026/12/03/minimax-m4-open-weight-2-74t-moe-model/",
+     "source": "MarkTechPost",
+     "rank": 7
+    }
+   ]
+  }
+ ],
+ "topic_heat": {
+  "MCP & tool protocols": {
+   "count": 8,
+   "share": 2.3,
+   "examples": [
+    {
+     "title": "Microsoft Agent Framework python-1.27.0 released (2 releases this period)",
+     "url": "https://github.com/microsoft/agent-framework/releases/tag/python-1.27.0"
+    },
+    {
+     "title": "Show HN: Minimail \u2013 A Gmail client for multiple accounts and AI agents",
+     "url": "https://github.com/riseandignite/minimail"
+    },
+    {
+     "title": "Governed AI access to file data with Nasuni and Amazon Bedrock AgentCore",
+     "url": "https://aws.amazon.com/blogs/machine-learning/governed-ai-access-to-file-data-with-nasuni-and-amazon-bedrock-agentcore/"
+    }
+   ],
+   "delta": 0.9
+  },
+  "Multi-agent systems": {
+   "count": 11,
+   "share": 3.1,
+   "examples": [
+    {
+     "title": "OpenCDA-MARL: A Unified Benchmarking Framework for Cooperative Autonomous Intersection Management with Multi-Agent Reinforcement Learning",
+     "url": "https://arxiv.org/abs/2612.11749"
+    },
+    {
+     "title": "Witnessing Discrepant Multi-Agent Behavior in Wargaming Simulations",
+     "url": "https://arxiv.org/abs/2612.12278"
+    },
+    {
+     "title": "Beyond Correctness: Learning from Evolving Analyses for Multi-Agent Failure Attribution",
+     "url": "https://arxiv.org/abs/2612.12514"
+    }
+   ],
+   "delta": -9.6
+  },
+  "Coding agents": {
+   "count": 15,
+   "share": 4.2,
+   "examples": [
+    {
+     "title": "Mastra @mastra/core@1.88.0 released (2 releases this period)",
+     "url": "https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.88.0"
+    },
+    {
+     "title": "Show HN: Minimail \u2013 A Gmail client for multiple accounts and AI agents",
+     "url": "https://github.com/riseandignite/minimail"
+    },
+    {
+     "title": "Mistral Vibe: The coding agent for chonky codebases",
+     "url": "https://mistral.ai/products/vibe/"
+    }
+   ],
+   "delta": 0.0
+  },
+  "Computer & browser use": {
+   "count": 0,
+   "share": 0.0,
+   "examples": [],
+   "delta": 0.0
+  },
+  "Agent security": {
+   "count": 15,
+   "share": 4.2,
+   "examples": [
+    {
+     "title": "Anthropic tries to block Claude AI from being used to crack security systems - BBC",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9oRGlzRndJdGdzZDI4d3l3eC1YZGJ1YlpybHhzU3NDaTBSakIzelJ2TU94djlSMGxIa1lGS1RoT3paVXhLODNRdXk5Umc2Qmw5b3NsTy1OWGk3TTA?oc=5"
+    },
+    {
+     "title": "Unclear ownership and superficial security checks leave companies weeks behind AI-driven attackers, SACR finds",
+     "url": "https://the-decoder.com/unclear-ownership-and-superficial-security-checks-leave-companies-weeks-behind-ai-driven-attackers-sacr-finds/"
+    },
+    {
+     "title": "Claude still falls for old jailbreak exploits",
+     "url": "https://spectrum.ieee.org/anthropic-ipo-security"
+    }
+   ],
+   "delta": -1.4
+  },
+  "Small & on-device models": {
+   "count": 19,
+   "share": 5.4,
+   "examples": [
+    {
+     "title": "vLLM v0.35.0 released",
+     "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0"
+    },
+    {
+     "title": "A web app for running live transcription through Cohere Transcribe 2",
+     "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/"
+    },
+    {
+     "title": "Ollama v0.40.22-rc1 released (2 releases this period)",
+     "url": "https://github.com/ollama/ollama/releases/tag/v0.40.22-rc1"
+    }
+   ],
+   "delta": 4.0
+  },
+  "Open-weight models": {
+   "count": 12,
+   "share": 3.4,
+   "examples": [
+    {
+     "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model",
+     "url": "https://github.com/MiniMax-AI/MiniMax-M4"
+    },
+    {
+     "title": "How to use prompt caching for LLMs on Amazon SageMaker AI",
+     "url": "https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/"
+    },
+    {
+     "title": "Cohere Transcribe 2: Open-Weight Speech Recognition",
+     "url": "https://cohere.com/blog/transcribe-2"
+    }
+   ],
+   "delta": -2.2
+  },
+  "Reasoning models": {
+   "count": 5,
+   "share": 1.4,
+   "examples": [
+    {
+     "title": "vLLM v0.35.0 released",
+     "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0"
+    },
+    {
+     "title": "Ollama v0.40.22-rc1 released (2 releases this period)",
+     "url": "https://github.com/ollama/ollama/releases/tag/v0.40.22-rc1"
+    },
+    {
+     "title": "The demand for frontier intelligence",
+     "url": "https://openai.com/index/the-demand-for-frontier-intelligence"
+    }
+   ],
+   "delta": -2.8
+  },
+  "Vision & multimodal": {
+   "count": 18,
+   "share": 5.1,
+   "examples": [
+    {
+     "title": "datasette 1.0a48",
+     "url": "https://simonwillison.net/2026/Dec/9/datasette/"
+    },
+    {
+     "title": "vLLM v0.35.0 released",
+     "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0"
+    },
+    {
+     "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model",
+     "url": "https://github.com/MiniMax-AI/MiniMax-M4"
+    }
+   ],
+   "delta": 2.3
+  },
+  "RL & post-training": {
+   "count": 5,
+   "share": 1.4,
+   "examples": [
+    {
+     "title": "OpenCDA-MARL: A Unified Benchmarking Framework for Cooperative Autonomous Intersection Management with Multi-Agent Reinforcement Learning",
+     "url": "https://arxiv.org/abs/2612.11749"
+    },
+    {
+     "title": "Post-Training NVIDIA Nemotron to Increase Accuracy in Your Scientific Domain",
+     "url": "https://developer.nvidia.com/blog/post-training-nvidia-nemotron-to-increase-accuracy-in-your-scientific-domain/"
+    },
+    {
+     "title": "Optimize biomedical database agents on AgentCore with reinforcement learning",
+     "url": "https://aws.amazon.com/blogs/machine-learning/optimize-biomedical-database-agents-on-agentcore-with-reinforcement-learning/"
+    }
+   ],
+   "delta": -5.6
+  },
+  "Evals & benchmarks": {
+   "count": 14,
+   "share": 4.0,
+   "examples": [
+    {
+     "title": "OpenCDA-MARL: A Unified Benchmarking Framework for Cooperative Autonomous Intersection Management with Multi-Agent Reinforcement Learning",
+     "url": "https://arxiv.org/abs/2612.11749"
+    },
+    {
+     "title": "Best practices for reducing image summarization costs with prompt engineering strategies",
+     "url": "https://aws.amazon.com/blogs/machine-learning/best-practices-for-reducing-image-summarization-costs-with-prompt-engineering-strategies/"
+    },
+    {
+     "title": "How we measure alignment",
+     "url": "https://openai.com/index/how-we-measure-alignment"
+    }
+   ],
+   "delta": -1.6
+  },
+  "Memory & context": {
+   "count": 12,
+   "share": 3.4,
+   "examples": [
+    {
+     "title": "Mastra @mastra/core@1.88.0 released (2 releases this period)",
+     "url": "https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.88.0"
+    },
+    {
+     "title": "Can Your Agent's Memory Find the Answer? Introducing recall-eval",
+     "url": "https://huggingface.co/blog/recall-eval"
+    },
+    {
+     "title": "The bitter lesson for agent memory",
+     "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory"
+    }
+   ],
+   "delta": 3.4
+  },
+  "Inference & serving": {
+   "count": 14,
+   "share": 4.0,
+   "examples": [
+    {
+     "title": "vLLM v0.35.0 released",
+     "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0"
+    },
+    {
+     "title": "Qe \u2013 Qwen3.8-Flash-Next wrote its own inference engine, 2x llama.cpp",
+     "url": "https://github.com/haschka/qe"
+    },
+    {
+     "title": "OpenCDA-MARL: A Unified Benchmarking Framework for Cooperative Autonomous Intersection Management with Multi-Agent Reinforcement Learning",
+     "url": "https://arxiv.org/abs/2612.11749"
+    }
+   ],
+   "delta": -3.0
+  },
+  "Pricing & usage limits": {
+   "count": 4,
+   "share": 1.1,
+   "examples": [
+    {
+     "title": "How to use prompt caching for LLMs on Amazon SageMaker AI",
+     "url": "https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/"
+    },
+    {
+     "title": "Encode Alone, Compose Together: Private Depth and the Composition Gap in Latent Multi-Agent Communication",
+     "url": "https://arxiv.org/abs/2612.13022"
+    },
+    {
+     "title": "AI cost management startup Crystil raises $6M - CFO Dive",
+     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbHkxaEZEU3p6WTRvX25lUTlGRmZRZmkydWRRaU9tV2ZaUERVa255MWJkd1V1ZnlkQl9xcndpMDhhVHRzRWx2N1JhZ3g1REZiVEdsRkZ0MDNjX3IyS3FzOVBJQjVNck1vTHV1WkFSUGgtVHdLbU9xbll5N2paNHNzTzlwWHVhdWct?oc=5"
+    }
+   ],
+   "delta": -5.9
+  },
+  "Policy & regulation": {
+   "count": 18,
+   "share": 5.1,
+   "examples": [
+    {
+     "title": "Why are we taking AI executives seriously?",
+     "url": "https://news.ycombinator.com/item?id=50822944"
+    },
+    {
+     "title": "Our policy now prohibits using Claude to research ways to break cryptography",
+     "url": "https://www.anthropic.com/legal/aup"
+    },
+    {
+     "title": "Witnessing Discrepant Multi-Agent Behavior in Wargaming Simulations",
+     "url": "https://arxiv.org/abs/2612.12278"
+    }
+   ],
+   "delta": -1.9
+  }
+ },
+ "startup_buzz": [
+  {
+   "company": "Exa",
+   "kind": "funding",
+   "status": "reported",
+   "blurb": "TechCrunch reports Exa, a search engine for AI agents, raised $500M at a $7B valuation, a 3x bump in 7 months, after raising $750M in seven months.",
+   "url": "https://techcrunch.com/2026/12/09/ai-search-startup-exa-raises-500m-at-7b-valuation-a-3x-bump-in-7-months/",
+   "source": "TechCrunch Startups",
+   "published": "2026-12-09"
+  },
+  {
+   "company": "Zenity",
+   "kind": "acquisition",
+   "status": "reported",
+   "blurb": "SDxCentral reports F5 will acquire AI agent security startup Zenity for $700M.",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOZVZ6SGFxS214WlhrUEpkS1JRaGtZUDVnb3hqWDhfX19mUUdtRDRfQi1STDhBMFdfcGJVejhvZldiOXRxV3Fac2lGZXIwM29KT1E2RE0xNnNWYlJlT1VscU9MdnlFLW5FWEFfWmVveUdKb0liTXl1TTRpS0Q4YndrcHBNbjRxTVBOeWQxZGpSbS1RUQ?oc=5",
+   "source": "SDxCentral (via Google News)",
+   "published": "2026-12-07"
+  },
+  {
+   "company": "Formal",
+   "kind": "funding",
+   "status": "reported",
+   "blurb": "TechCrunch reports Formal, founded by Mokhtar Bacha, raised $35M from a16z and Thrive to restrict what AI agents can do at the network layer.",
+   "url": "https://techcrunch.com/2026/12/08/a-crypto-wunderkind-raised-35m-from-a16z-thrive-to-solve-ais-fundamental-cybersecurity-problem/",
+   "source": "TechCrunch Startups",
+   "published": "2026-12-08"
+  },
+  {
+   "company": "Kernel",
+   "kind": "funding",
+   "status": "reported",
+   "blurb": "Ohio Tech News reports Kernel, an AI agent browser startup, raised $60M.",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQZ2ZiREZlRTZ1UEFleThPTG5PV3NGZjVCN056VkhOMk12RHZ2MnNzVXFJMTMwVmlaNGlGWVdIUE1GQ2cxWElnZjk2dnZwdTNLV0FndWJlNXZvX3c1eWg1dXRtMmZSeHVPQzd2dldXVlQ4U3JqcUc1amgyUmlzZy1nWTQ5LWRYcnEzMXNEM0pzeS16QVBubjRBeGs4ZDM1VEY0MkMxelNkQQ?oc=5",
+   "source": "Ohio Tech News (via Google News)",
+   "published": "2026-12-09"
+  },
+  {
+   "company": "Brex",
+   "kind": "acquisition",
+   "status": "reported",
+   "blurb": "GeekWire reports Brex acquired Seattle AI startup Logic to build agents for finance teams.",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNZ2M1NG4wVUE5bWpDVEQwVXR5X2FsLWFCQjVJakRQQ19OR2FWekJmQjRaLWZLcUl1QXFaMkZRTmV1NXVJZ0gybTR2SnVlWGdxVmFYUDNrak1qaDZBUHlseXRVLVBhdG5BR3VQczNPTFRjaVN3QmtHRXl1UG1NQTFEN194c2RFcVVFR2NIakwxaW5welg2b0xWbEhobGQtZHljWjcyY1pR?oc=5",
+   "source": "GeekWire (via Google News)",
+   "published": "2026-12-08"
+  },
+  {
+   "company": "Chainalysis",
+   "kind": "acquisition",
+   "status": "reported",
+   "blurb": "PaymentsJournal reports Chainalysis acquired AI startup Gen Labs to monitor agentic payments.",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPdWFGaXBZWGVFOXgxODB3MW9neTlPY3ZJNFgtd29MaE9uTFE3VlZqenFnZ1puZjRTSEwySWUzVVFEeDJXaGYtcGdod1VwaVZHNUV6U0pId3ZxMVVJVzhrX1hsN2hTQ1M1cGtieW5aN3J1em9jVlVaTThMTVE5X0ZRWHQxUWIzaGZZSGhtaVRzT2xGYlJhenRfV2V1REpYVFFlZGg00gGoAUFVX3lxTFAwUWxGZ05oOFdRaW9FX1dSamNkc05CejNIN3kyTG01NGVGLUF2Sm5GWURUbDNZZ3VoWV9CUkJsQlRpTEdNMkVBQVRlS181aXFiRVdmSE14Mkd1eVprX0xkT1NUYmo5UjZJUFU5SThPaWNTbzZOMmZZQ2Q1T2wzSkVfeXo5WlVta0dWQkZqTURKQlBhbEpsNzVob3JwM184RFRZVmNkeUF3YQ?oc=5",
+   "source": "PaymentsJournal (via Google News)",
+   "published": "2026-12-07"
+  },
+  {
+   "company": "AgentPhone",
+   "kind": "funding",
+   "status": "reported",
+   "blurb": "TechCrunch reports YC-backed AgentPhone raised $4.5M to let AI agents sign up for their own phone numbers.",
+   "url": "https://techcrunch.com/2026/12/09/agentphone-raises-4-5m-to-give-ai-agents-their-own-phone-numbers/",
+   "source": "TechCrunch AI",
+   "published": "2026-12-09"
+  },
+  {
+   "company": "Concept",
+   "kind": "funding",
+   "status": "reported",
+   "blurb": "TechCrunch reports Concept raised $18M to teach AI agents to be better coworkers.",
+   "url": "https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers/",
+   "source": "TechCrunch AI",
+   "published": "2026-12-08"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "What breaking change did Microsoft Agent Framework python-1.27.0 make to FileCheckpointStorage?",
+   "options": [
+    "It requires absolute paths",
+    "It rejects absolute, rooted and drive-prefixed IDs, requiring relative IDs",
+    "It drops file storage entirely",
+    "It encrypts all checkpoints"
+   ],
+   "answer": 1,
+   "explain": "Checkpoint IDs must now be relative, such as ./Round-A.",
+   "url": "https://github.com/microsoft/agent-framework/releases/tag/python-1.27.0",
+   "id": "3817a4ff4e"
+  },
+  {
+   "q": "What happens to unsupported settings when upgrading to SGLang 1.0?",
+   "options": [
+    "They are silently ignored",
+    "They are adjusted with a warning",
+    "They fail at startup or return a 4xx",
+    "They are moved to a config file"
+   ],
+   "answer": 2,
+   "explain": "Settings previously tolerated with a warning in 0.5 are now rejected, so test configs before upgrading.",
+   "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+   "id": "1f3f724c11"
+  },
+  {
+   "q": "What does AgentCore Gateway let agent code avoid, per the AWS post?",
+   "options": [
+    "Using MCP",
+    "Handling per-service credentials",
+    "Writing tool descriptions",
+    "Running in a sandbox"
+   ],
+   "answer": 1,
+   "explain": "It unifies backend services behind one MCP endpoint with outbound auth strategies (3LO, 2LO, IAM).",
+   "url": "https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway/",
+   "id": "0b2eba8cf0"
+  },
+  {
+   "q": "According to the AWS SageMaker post, prompt caching is...",
+   "options": [
+    "Only a managed API feature",
+    "A property of the inference engine, e.g. SGLang prefix caching",
+    "Only available for closed models",
+    "Only for vision models"
+   ],
+   "answer": 1,
+   "explain": "You can enable prefix caching yourself for open-weight LLMs.",
+   "url": "https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/",
+   "id": "5d94d1309a"
+  },
+  {
+   "q": "What does Mastra's new knowledge_sequence tool let agents do?",
+   "options": [
+    "Write sequence-page items to Knowledge storage",
+    "Branch git repositories",
+    "Train models",
+    "Replace memory entirely"
+   ],
+   "answer": 0,
+   "explain": "Agents can read/search sequence items and write them via knowledge_sequence, backed by Postgres, LibSQL or in-memory.",
+   "url": "https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.88.0",
+   "id": "52be7c9c7b"
+  }
+ ]
+}

@@ -1,0 +1,2287 @@
+{
+ "meta": {
+  "title": "Agentic Dev Bulletin",
+  "frequency": "daily",
+  "date": "2026-12-16",
+  "window_start": "2026-12-14 05:26",
+  "window_end": "2026-12-16 05:26",
+  "errors": [],
+  "mode": "Claude (claude-sonnet-5-5)",
+  "stats": {
+   "raw": 167,
+   "candidates": 139,
+   "already_published": 0,
+   "broken_links": 0
+  }
+ },
+ "items": [
+  {
+   "title": "DeepSeek-V4.1-Flash-1214 Adds Computer Use and Parallel Tool Calls",
+   "url": "https://www.marktechpost.com/2026/12/14/deepseek-v4-1-flash-1214-computer-use/",
+   "source": "MarkTechPost",
+   "category": "open-models",
+   "published": "2026-12-14T18:23:33+00:00",
+   "text": "DeepSeek-V4.1-Flash-1214 is an MIT-licensed update to V4.1-Flash that adds desktop computer use and parallel tool calls. It scores 61.1 on Terminal-Bench 4.1, up from 39.2, at unchanged API prices. The post DeepSeek-V4.1-Flash-1214 Adds Computer Use and Parallel Tool Calls appeared first on MarkTechPost .",
+   "weight": 0.8,
+   "points": 0,
+   "refs": [
+    {
+     "source": "MarkTechPost",
+     "url": "https://www.marktechpost.com/2026/12/14/deepseek-v4-1-flash-1214-computer-use/",
+     "published": "2026-12-14T18:23:33+00:00"
+    }
+   ],
+   "score": 4.276,
+   "follow_up_of": null,
+   "headline": "DeepSeek-V4.1-Flash-1214 adds computer use and parallel tool calls",
+   "summary": "MIT-licensed update to V4.1-Flash adding desktop computer use and parallel tool calls. It scores 61.1 on Terminal-Bench 4.1, up from 39.2, at unchanged API prices.",
+   "why_it_matters": "A cheap open model with computer use and parallel tool calls is worth benchmarking against your current agent backend.",
+   "impact": "high",
+   "action": "evaluate",
+   "affects": [
+    "agent developers",
+    "open-model users"
+   ],
+   "quick_example": null,
+   "tags": [
+    "deepseek",
+    "open-weights",
+    "tool-calling"
+   ],
+   "id": "a8e8bef6fc"
+  },
+  {
+   "title": "Deepseek's newest model beat rivals on hacking performance and price",
+   "url": "https://the-decoder.com/deepseeks-newest-model-beat-rivals-on-hacking-performance-and-price/",
+   "source": "The Decoder",
+   "category": "models",
+   "published": "2026-12-15T18:47:30+00:00",
+   "text": "Deepseek V4.1 Flash 1214 tops the Blackbox Arena leaderboard. The open-weights model solved 37 of 100 hacking tasks, beating Amazon's Ergo 1.0 and Anthropic's Claude Opus 5. At $1.08 per solution, it's also the cheapest model in the ranking. It didn't refuse a single request on safety grounds. The article Deepseek's newest model beat rivals on hacking performance and price appeared first on The Decoder .",
+   "weight": 1.1,
+   "points": 0,
+   "refs": [
+    {
+     "source": "The Decoder",
+     "url": "https://the-decoder.com/deepseeks-newest-model-beat-rivals-on-hacking-performance-and-price/",
+     "published": "2026-12-15T18:47:30+00:00"
+    }
+   ],
+   "score": 8.739,
+   "follow_up_of": null,
+   "headline": "DeepSeek V4.1 Flash 1214 tops Blackbox Arena hacking leaderboard",
+   "summary": "The open-weights model solved 37 of 100 hacking tasks, beating Amazon's Ergo 1.0 and Claude Opus 5, at $1.08 per solution, the cheapest in the ranking. It didn't refuse any request on safety grounds.",
+   "why_it_matters": "Low refusal and strong offensive ability cut both ways: useful for red-teaming, but a concern for misuse.",
+   "impact": "medium",
+   "action": "read",
+   "affects": [
+    "security teams"
+   ],
+   "quick_example": null,
+   "tags": [
+    "benchmark",
+    "security"
+   ],
+   "id": "c431160b01"
+  },
+  {
+   "title": "Claude Agent SDK v0.2.194 released",
+   "url": "https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.194",
+   "source": "GitHub releases \u00b7 anthropics/claude-agent-sdk-python",
+   "category": "frameworks",
+   "published": "2026-12-15T00:10:17+00:00",
+   "text": "[v0.2.194] ### New Features - **`wait_for_background_agents` option**: When enabled, `receive_response()` keeps reading after a `ResultMessage` while background sub-agents are still running, yielding their results as they finish. Without it, background work started by Claude could be silently lost on `disconnect()`. The SDK now also logs a warning when it has to stop a CLI that is still running (#1620) - **`ask_when_auto_mode_cannot_check` option**: In auto permission mode, when the CLI cannot reach the safety check, tool calls that need it are refused. With this option on, those calls go to `can_use_tool` instead, with `context.auto_mode_unchecked` set to `True`, so a person can decide. Off by default (#1626) ### Bug Fixes - **Fixed `ClosedResourceError` on disconnect during message loop**: Calling `disconnect()` while a `receive_response()` or `receive_messages()` loop is handling a message no lo\u2026",
+   "weight": 1.2,
+   "points": 0,
+   "refs": [
+    {
+     "source": "GitHub release v0.2.194",
+     "url": "https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.194",
+     "published": "2026-12-15T00:10:17Z"
+    }
+   ],
+   "score": 12.9,
+   "follow_up_of": null,
+   "headline": "Claude Agent SDK v0.2.194 adds background-agent waiting and human fallback",
+   "summary": "New wait_for_background_agents keeps receive_response() reading while background sub-agents run; without it background work could be lost on disconnect(). ask_when_auto_mode_cannot_check routes unchecked tool calls to can_use_tool for a person to decide.",
+   "why_it_matters": "If you use sub-agents, enable the option to avoid silently lost results; the second option helps with auto-mode safety.",
+   "impact": "high",
+   "action": "upgrade",
+   "affects": [
+    "Claude Agent SDK users"
+   ],
+   "quick_example": null,
+   "tags": [
+    "claude-agent-sdk",
+    "sub-agents"
+   ],
+   "id": "718a9adea7"
+  },
+  {
+   "title": "OpenAI Agents SDK v1.0.0-alpha.7 released",
+   "url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.7",
+   "source": "GitHub releases \u00b7 openai/openai-agents-python",
+   "category": "frameworks",
+   "published": "2026-12-14T18:53:29+00:00",
+   "text": "[v1.0.0-alpha.7] ## OpenAI Agents SDK for Python v1.0.0-alpha.7 Code Mode now works with stored Responses. You can keep selected functions out of code cells and show progress as tool arguments arrive. The experimental Temporal adapter adds specialists, concurrent children and searchable tool catalogs. **Upgrading from [alpha.6](https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.6)?** A command retry can ask for approval again. The SDK can reject a successful MCP response before your transform runs. If you run the POSIX gateway, check where you installed the SDK. [Upgrading](#user-content-upgrading) \u00b7 [What's new](#user-content-whats-new) \u00b7 [Install alpha.7](#user-content-install-alpha7) \u00b7 [Run the tutor](#user-content-run-the-tutor) ## Upgrading The package version is `1.0.0a7`. Codex stays at `0.173.0`. Python dependency requirements and existing public parameter defaults are uncha\u2026",
+   "weight": 0.8,
+   "points": 0,
+   "refs": [
+    {
+     "source": "GitHub release v1.0.0-alpha.7",
+     "url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.7",
+     "published": "2026-12-14T18:53:29Z"
+    }
+   ],
+   "score": 5.644,
+   "follow_up_of": "2026-11-30",
+   "headline": "OpenAI Agents SDK v1.0.0-alpha.7 adds Code Mode for stored Responses",
+   "summary": "Code Mode now works with stored Responses and the experimental Temporal adapter gains specialists, concurrent children and searchable tool catalogs. Upgrading from alpha.6, a command retry can ask for approval again and the SDK can reject a successful MCP response before your transform runs.",
+   "why_it_matters": "Check approval flows and MCP transforms before upgrading from alpha.6.",
+   "impact": "medium",
+   "action": "check breaking changes",
+   "affects": [
+    "OpenAI Agents SDK users"
+   ],
+   "quick_example": null,
+   "tags": [
+    "openai-agents-sdk",
+    "temporal",
+    "mcp"
+   ],
+   "id": "98eebc6bea"
+  },
+  {
+   "title": "Agno v3.3.4 released",
+   "url": "https://github.com/agno-agi/agno/releases/tag/v3.3.4",
+   "source": "GitHub releases \u00b7 agno-agi/agno",
+   "category": "frameworks",
+   "published": "2026-12-14T15:40:41+00:00",
+   "text": "[v3.3.4] # Changelog ## New Features: - **Company Findings**: Routines and agents can report discoveries on a Goal with `report_finding` and the `report-finding` skill, then list and acknowledge them with `list_goal_findings`, `acknowledge_goal_findings` and the `/company/findings` routes, and see them in Attention. Super Agent's proactive check also shares pending Findings in Slack with their evidence links. See [cookbook](https://github.com/agno-agi/agno/blob/main/cookbook/05_agent_os/30_company/23_findings.py). - **MCP Link Requests**: With `MCPTools(pause_on_elicitation=True)`, an agent's run now also pauses when an MCP tool asks the user to open a link, such as a sign-in or payment page. The requirement shows the links in `tool_execution.url_requests` and `needs_url_action` is true, and `confirm()` or `reject()` sends the answer back to the server, which may ask again. See [cookbook](https:/\u2026",
+   "weight": 1.2,
+   "points": 0,
+   "refs": [
+    {
+     "source": "GitHub release v3.3.4",
+     "url": "https://github.com/agno-agi/agno/releases/tag/v3.3.4",
+     "published": "2026-12-14T15:40:41Z"
+    }
+   ],
+   "score": 7.536,
+   "follow_up_of": null,
+   "headline": "Agno v3.3.4 adds findings reporting and MCP link-request pauses",
+   "summary": "Agents can report findings on a Goal with report_finding. With MCPTools(pause_on_elicitation=True), a run also pauses when an MCP tool asks the user to open a link such as a sign-in or payment page.",
+   "why_it_matters": "Pausing on MCP link requests keeps humans in control of auth and payment steps.",
+   "impact": "medium",
+   "action": "try it",
+   "affects": [
+    "Agno users",
+    "MCP tool users"
+   ],
+   "quick_example": "MCPTools(pause_on_elicitation=True)",
+   "tags": [
+    "agno",
+    "mcp"
+   ],
+   "id": "9169ccc7a6"
+  },
+  {
+   "title": "Microsoft Agent Framework python-1.28.0 released",
+   "url": "https://github.com/microsoft/agent-framework/releases/tag/python-1.28.0",
+   "source": "GitHub releases \u00b7 microsoft/agent-framework",
+   "category": "frameworks",
+   "published": "2026-12-15T19:38:35+00:00",
+   "text": "[python-1.28.0] ### Added - **agent-framework-foundry**, **agent-framework-foundry-hosting-a2a**: Use `FoundryToolbox` without installing a protocol host. Install the optional A2A package to serve agents and workflows over A2A ([#10759](https://github.com/microsoft/agent-framework/pull/10759)). - **agent-framework-openai**: Preserve native file-search and web-search history for replay with the Responses API ([#10260](https://github.com/microsoft/agent-framework/pull/10260)). Stateless replay now rejects search history that lacks its associated encrypted reasoning instead of silently dropping the call. Preserve `Content.protected_data`, use service-side continuation, or omit the complete reasoning and tool-call group. ### Changed - **agent-framework**, **agent-framework-core**, **agent-framework-foundry-hosting**, **agent-framework-foundry-hosting-responses**, **agent-framework-foundry-hosting-invocation\u2026",
+   "weight": 1.2,
+   "points": 0,
+   "refs": [
+    {
+     "source": "GitHub release python-1.28.0",
+     "url": "https://github.com/microsoft/agent-framework/releases/tag/python-1.28.0",
+     "published": "2026-12-15T19:38:35Z"
+    }
+   ],
+   "score": 10.934,
+   "follow_up_of": "2026-12-09",
+   "headline": "Microsoft Agent Framework python-1.28.0 adds A2A serving and Responses replay changes",
+   "summary": "FoundryToolbox can be used without a protocol host, and an optional A2A package serves agents and workflows over A2A. Stateless replay now rejects search history lacking its encrypted reasoning rather than silently dropping the call.",
+   "why_it_matters": "If you replay Responses history statelessly, expect new errors and preserve the reasoning data.",
+   "impact": "medium",
+   "action": "check breaking changes",
+   "affects": [
+    "Microsoft Agent Framework users"
+   ],
+   "quick_example": null,
+   "tags": [
+    "microsoft",
+    "a2a"
+   ],
+   "id": "6563dbade5"
+  },
+  {
+   "title": "A new kind of cyberattack is targeting coding agents",
+   "url": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/",
+   "source": "TechCrunch AI",
+   "category": "safety-policy",
+   "published": "2026-12-15T20:49:47+00:00",
+   "text": "The virus works by altering a target's configuration files, which are read every time an AI agent begins a session.",
+   "weight": 1.1,
+   "points": 0,
+   "refs": [
+    {
+     "source": "TechCrunch AI",
+     "url": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/",
+     "published": "2026-12-15T20:49:47+00:00"
+    }
+   ],
+   "score": 4.928,
+   "follow_up_of": null,
+   "headline": "New attack on coding agents alters configuration files read at session start",
+   "summary": "TechCrunch reports a virus that works by altering a target's configuration files, which are read every time an AI agent begins a session.",
+   "why_it_matters": "Treat agent config files as trusted code: review changes, protect them in repos and restrict write access.",
+   "impact": "high",
+   "action": "review security",
+   "affects": [
+    "coding agent users"
+   ],
+   "quick_example": null,
+   "tags": [
+    "security",
+    "coding-agents"
+   ],
+   "id": "6efa88f56a"
+  },
+  {
+   "title": "CISA and FBI Issue Alerts on Malicious Use of Agentic AI Frameworks - Inside Privacy",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNcGdVTHJuWGpBT3BIaVRaTjlnWXQyTW5QRmw4V2wxV3Rqc3R5STFmUl9YZ1h4d1JobjdDOXdaVEdMZm1BYkdkMG4tNng5Y3ZGZ1NDU3RldVN0UF9RX2ptRzZLaWppa3NHZ2NUY1NEVEVhOWZoVEpqTHlVeGxZTjRYMENQMzBONnFLd29LNFNXaGswa0NEeFhlS2xrbnJ3OG9mMmthUHIyeDFBUHRMV1lhNlVyYkZPbmhlM1Y0Z0N6MA?oc=5",
+   "source": "Inside Privacy (via Google News)",
+   "category": "safety-policy",
+   "published": "2026-12-15T16:38:08+00:00",
+   "text": "CISA and FBI Issue Alerts on Malicious Use of Agentic AI Frameworks Inside Privacy",
+   "weight": 0.8,
+   "points": 0,
+   "refs": [
+    {
+     "source": "Inside Privacy (via Google News)",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNcGdVTHJuWGpBT3BIaVRaTjlnWXQyTW5QRmw4V2wxV3Rqc3R5STFmUl9YZ1h4d1JobjdDOXdaVEdMZm1BYkdkMG4tNng5Y3ZGZ1NDU3RldVN0UF9RX2ptRzZLaWppa3NHZ2NUY1NEVEVhOWZoVEpqTHlVeGxZTjRYMENQMzBONnFLd29LNFNXaGswa0NEeFhlS2xrbnJ3OG9mMmthUHIyeDFBUHRMV1lhNlVyYkZPbmhlM1Y0Z0N6MA?oc=5",
+     "published": "2026-12-15T16:38:08+00:00"
+    }
+   ],
+   "score": 8.115,
+   "follow_up_of": null,
+   "headline": "CISA and FBI issue alerts on malicious use of agentic AI frameworks",
+   "summary": "Inside Privacy reports CISA and the FBI issued alerts about malicious use of agentic AI frameworks. The source text is only a headline.",
+   "why_it_matters": "Audit what your framework deployments can reach and who can invoke them.",
+   "impact": "medium",
+   "action": "review security",
+   "affects": [
+    "agent developers"
+   ],
+   "quick_example": null,
+   "tags": [
+    "cisa",
+    "security"
+   ],
+   "id": "bcebc72b4c"
+  },
+  {
+   "title": "Meet Skydive",
+   "url": "https://openai.com/index/meet-skydive",
+   "source": "OpenAI News",
+   "category": "platforms",
+   "published": "2026-12-14T18:00:00+00:00",
+   "text": "Skydive lets ChatGPT see and operate your Mac in real time. Give it typed or voice instructions and guide it while it works.",
+   "weight": 1.6,
+   "points": 0,
+   "refs": [
+    {
+     "source": "OpenAI News",
+     "url": "https://openai.com/index/meet-skydive",
+     "published": "2026-12-14T18:00:00+00:00"
+    }
+   ],
+   "score": 4.471,
+   "follow_up_of": null,
+   "headline": "OpenAI's Skydive lets ChatGPT see and operate your Mac in real time",
+   "summary": "Skydive takes typed or voice instructions and can be guided while it works. TechCrunch calls it high-speed voice-controlled computer use.",
+   "why_it_matters": "Computer use is becoming a built-in product feature, so consider where your agent adds value beyond it.",
+   "impact": "medium",
+   "action": "watch",
+   "affects": [
+    "agent developers"
+   ],
+   "quick_example": null,
+   "tags": [
+    "openai",
+    "computer-use"
+   ],
+   "id": "250fe17bbc"
+  },
+  {
+   "title": "Google opens background Computer Use to free Gemini Mac users",
+   "url": "https://the-decoder.com/google-opens-background-computer-use-to-free-gemini-mac-users/",
+   "source": "The Decoder",
+   "category": "platforms",
+   "published": "2026-12-15T19:20:13+00:00",
+   "text": "Google has opened up Computer Use in the free Gemini app for Mac. The AI can fill out web forms or edit photos in the background, leaving your screen and mouse free. The update also adds Apple Mail integration, file creation, and a Windows mini-chat you can open with Alt+G, all a day after OpenAI's Skydive. The article Google opens background Computer Use to free Gemini Mac users appeared first on The Decoder .",
+   "weight": 1.1,
+   "points": 0,
+   "refs": [
+    {
+     "source": "The Decoder",
+     "url": "https://the-decoder.com/google-opens-background-computer-use-to-free-gemini-mac-users/",
+     "published": "2026-12-15T19:20:13+00:00"
+    }
+   ],
+   "score": 3.574,
+   "follow_up_of": null,
+   "headline": "Google opens background Computer Use to free Gemini Mac users",
+   "summary": "Gemini on Mac can fill web forms or edit photos in the background, leaving the screen and mouse free. It also adds Apple Mail integration and file creation.",
+   "why_it_matters": "Background computer use shows where desktop agents are heading.",
+   "impact": "low",
+   "action": "watch",
+   "affects": [
+    "agent developers"
+   ],
+   "quick_example": null,
+   "tags": [
+    "google",
+    "computer-use"
+   ],
+   "id": "169888abba"
+  },
+  {
+   "title": "Perplexity says pairing a strong AI with a cheap one beats automatic model routers on agent tasks",
+   "url": "https://the-decoder.com/perplexity-says-pairing-a-strong-ai-with-a-cheap-one-beats-automatic-model-routers-on-agent-tasks/",
+   "source": "The Decoder",
+   "category": "research",
+   "published": "2026-12-15T11:45:18+00:00",
+   "text": "A strong AI model that delegates subtasks to a cheaper one beats two automatic model routers on agent tasks, according to Perplexity. The article Perplexity says pairing a strong AI with a cheap one beats automatic model routers on agent tasks appeared first on The Decoder .",
+   "weight": 1.1,
+   "points": 0,
+   "refs": [
+    {
+     "source": "The Decoder",
+     "url": "https://the-decoder.com/perplexity-says-pairing-a-strong-ai-with-a-cheap-one-beats-automatic-model-routers-on-agent-tasks/",
+     "published": "2026-12-15T11:45:18+00:00"
+    }
+   ],
+   "score": 4.629,
+   "follow_up_of": null,
+   "headline": "Perplexity: strong model delegating to a cheap one beats automatic routers",
+   "summary": "Perplexity says a strong model that delegates subtasks to a cheaper one beats two automatic model routers on agent tasks.",
+   "why_it_matters": "Consider explicit delegation over router-based cost control, and test it on your own tasks.",
+   "impact": "medium",
+   "action": "evaluate",
+   "affects": [
+    "agent developers"
+   ],
+   "quick_example": null,
+   "tags": [
+    "routing",
+    "cost"
+   ],
+   "id": "d9f2167cd0"
+  },
+  {
+   "title": "Claude Enterprise gets an automatic model router that picks between Haiku, Sonnet, and Opus",
+   "url": "https://the-decoder.com/claude-enterprise-gets-an-automatic-model-router-that-picks-between-haiku-sonnet-and-opus/",
+   "source": "The Decoder",
+   "category": "platforms",
+   "published": "2026-12-15T13:13:57+00:00",
+   "text": "Claude Enterprise customers can now let an automatic router choose which model handles each chat. The article Claude Enterprise gets an automatic model router that picks between Haiku, Sonnet, and Opus appeared first on The Decoder .",
+   "weight": 1.1,
+   "points": 0,
+   "refs": [
+    {
+     "source": "The Decoder",
+     "url": "https://the-decoder.com/claude-enterprise-gets-an-automatic-model-router-that-picks-between-haiku-sonnet-and-opus/",
+     "published": "2026-12-15T13:13:57+00:00"
+    }
+   ],
+   "score": 3.427,
+   "follow_up_of": null,
+   "headline": "Claude Enterprise gets automatic router across Haiku, Sonnet and Opus",
+   "summary": "Claude Enterprise customers can let a router choose which model handles each chat.",
+   "why_it_matters": "Model selection is shifting to the platform; compare it with your own routing logic.",
+   "impact": "low",
+   "action": "watch",
+   "affects": [
+    "Claude Enterprise users"
+   ],
+   "quick_example": null,
+   "tags": [
+    "anthropic",
+    "routing"
+   ],
+   "id": "1a1fb2a8ad"
+  },
+  {
+   "title": "Alibaba Open-Sources OpenGuardrail, an Evidence Gate for AI Agents",
+   "url": "https://www.marktechpost.com/2026/12/15/alibaba-openguardrail-ai-agent-guardrails/",
+   "source": "MarkTechPost",
+   "category": "safety-policy",
+   "published": "2026-12-16T01:13:58+00:00",
+   "text": "Alibaba OpenGuardrail is an open-source service that turns agent-submitted evidence into ALLOW or DENY decisions. It gates MCP tool calls, file deletions and production rollouts, but it remains an alpha preview without published benchmarks. The post Alibaba Open-Sources OpenGuardrail, an Evidence Gate for AI Agents appeared first on MarkTechPost .",
+   "weight": 0.8,
+   "points": 0,
+   "refs": [
+    {
+     "source": "MarkTechPost",
+     "url": "https://www.marktechpost.com/2026/12/15/alibaba-openguardrail-ai-agent-guardrails/",
+     "published": "2026-12-16T01:13:58+00:00"
+    }
+   ],
+   "score": 6.179,
+   "follow_up_of": null,
+   "headline": "Alibaba open-sources OpenGuardrail, an evidence gate for agents",
+   "summary": "An open-source service that turns agent-submitted evidence into ALLOW or DENY decisions, gating MCP tool calls, file deletions and rollouts. It is an alpha preview without published benchmarks.",
+   "why_it_matters": "Worth a look for gating risky tool calls, but alpha and unbenchmarked.",
+   "impact": "medium",
+   "action": "evaluate",
+   "affects": [
+    "MCP users"
+   ],
+   "quick_example": null,
+   "tags": [
+    "guardrails",
+    "mcp"
+   ],
+   "id": "8d45b61b0d"
+  },
+  {
+   "title": "Introducing support for new effects with Amazon Bedrock Guardrails in Amazon Bedrock AgentCore Policy authoring",
+   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/",
+   "source": "AWS Machine Learning",
+   "category": "infra",
+   "published": "2026-12-15T19:38:01+00:00",
+   "text": "Amazon Bedrock Guardrails now supports four new effects in AgentCore Policy: redactInput, redactOutput, suppressOutput, and interruptOutput. Learn how to express these controls in natural language and translate them into Dogwood policies that act on tool outputs and model inputs and outputs.",
+   "weight": 0.9,
+   "points": 0,
+   "refs": [
+    {
+     "source": "AWS Machine Learning",
+     "url": "https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/",
+     "published": "2026-12-15T19:38:01+00:00"
+    }
+   ],
+   "score": 3.996,
+   "follow_up_of": null,
+   "headline": "AgentCore Policy gains four Guardrails effects for redaction and interruption",
+   "summary": "Bedrock Guardrails in AgentCore Policy now supports redactInput, redactOutput, suppressOutput and interruptOutput, expressed in natural language and translated into Dogwood policies acting on tool outputs and model inputs and outputs.",
+   "why_it_matters": "You can enforce redaction at the policy layer rather than in agent code.",
+   "impact": "medium",
+   "action": "try it",
+   "affects": [
+    "AWS AgentCore users"
+   ],
+   "quick_example": null,
+   "tags": [
+    "aws",
+    "guardrails"
+   ],
+   "id": "73c23ddeea"
+  },
+  {
+   "title": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)",
+   "url": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/",
+   "source": "Simon Willison",
+   "category": "practice",
+   "published": "2026-12-15T23:54:07+00:00",
+   "text": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15) Fly.io released Sprites 2.0 today - the upgraded version of their Sprites sandboxing product, which I first wrote about back in January . I've been looking for ways to add sandboxed code execution to Datasette Agent , to support things like importing arbitrary data and running data cleanup operations that can't be expressed using just SQL queries. Today's video is a demo of the brand new datasette-agent-sandbox-sprites plugin, the first backend for my planned general datasette-agent-sandbox abstraction. Disclaimer: Fly.io have sponsored my work in the past, but I am independently excited about Sprites and have not been compensated for this video. I don't do sponsored content. Tags: sandboxing , datasette , fly , datasette-agent",
+   "weight": 1.4,
+   "points": 0,
+   "refs": [
+    {
+     "source": "Simon Willison",
+     "url": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/",
+     "published": "2026-12-15T23:54:07+00:00"
+    }
+   ],
+   "score": 10.7,
+   "follow_up_of": null,
+   "headline": "Fly Sprites 2.0 used as sandbox for Datasette Agent",
+   "summary": "Fly.io released Sprites 2.0 and Simon Willison built a datasette-agent-sandbox-sprites plugin as the first backend for a planned sandbox abstraction.",
+   "why_it_matters": "A concrete pattern for sandboxed code execution in your agent.",
+   "impact": "low",
+   "action": "read",
+   "affects": [
+    "Datasette users"
+   ],
+   "quick_example": null,
+   "tags": [
+    "sandbox",
+    "fly"
+   ],
+   "id": "4ff0dc1479"
+  },
+  {
+   "title": "Brazil's Nubank will provide an MCP server for AI agents",
+   "url": "https://nu-mcp.nubank.com.br/?lang=en",
+   "source": "Hacker News",
+   "category": "protocols",
+   "published": "2026-12-15T01:24:02+00:00",
+   "text": "Hacker News discussion: 126 points, 61 comments.",
+   "weight": 1.0,
+   "points": 126,
+   "refs": [
+    {
+     "source": "nu-mcp.nubank.com.br",
+     "url": "https://nu-mcp.nubank.com.br/?lang=en",
+     "published": "2026-12-15T01:24:02+00:00"
+    }
+   ],
+   "score": 10.554,
+   "follow_up_of": null,
+   "headline": "Nubank will provide an MCP server for AI agents",
+   "summary": "HN discussion (126 points) of Nubank's announced MCP server for agents.",
+   "why_it_matters": "A bank offering MCP shows demand for financial tool access; review auth and scopes before connecting.",
+   "impact": "low",
+   "action": "watch",
+   "affects": [
+    "MCP server authors"
+   ],
+   "quick_example": null,
+   "tags": [
+    "mcp",
+    "fintech"
+   ],
+   "id": "2d99a31436"
+  },
+  {
+   "title": "Nvidia is latest to challenge Jev with its first open weight decision model",
+   "url": "https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/",
+   "source": "TechCrunch AI",
+   "category": "open-models",
+   "published": "2026-12-15T21:34:10+00:00",
+   "text": "While much of the world is still pondering the Nvidia CEO's fall from grace, its employees remain working away, shipping products, including its first decision model.",
+   "weight": 1.1,
+   "points": 0,
+   "refs": [
+    {
+     "source": "TechCrunch AI",
+     "url": "https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/",
+     "published": "2026-12-15T21:34:10+00:00"
+    }
+   ],
+   "score": 1.652,
+   "follow_up_of": null,
+   "headline": "Nvidia is latest to challenge Jev with its first open weight decision model",
+   "summary": "While much of the world is still pondering the Nvidia CEO's fall from grace, its employees remain working away, shipping products, including its first decision model.",
+   "why_it_matters": "A small decision model could handle tool selection and safety checks in your agent loop.",
+   "impact": "medium",
+   "action": "evaluate",
+   "affects": [
+    "agent developers"
+   ],
+   "quick_example": null,
+   "tags": [
+    "auto-excerpt",
+    "nvidia",
+    "open-weights"
+   ],
+   "id": "afce8991c6"
+  },
+  {
+   "title": "UK\u2019s CMA orders WhatsApp to allow other AI agents after it blocked Instinct",
+   "url": "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/",
+   "source": "TechCrunch AI",
+   "category": "safety-policy",
+   "published": "2026-12-15T12:41:58+00:00",
+   "text": "CMA said that Meta has to allow rival agents on WhatsApp while its investigation continues.",
+   "weight": 1.1,
+   "points": 0,
+   "refs": [
+    {
+     "source": "TechCrunch AI",
+     "url": "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/",
+     "published": "2026-12-15T12:41:58+00:00"
+    }
+   ],
+   "score": 4.658,
+   "follow_up_of": null,
+   "headline": "UK CMA orders WhatsApp to allow rival AI agents",
+   "summary": "CMA said Meta must allow rival agents on WhatsApp while its investigation continues, after it blocked Instinct.",
+   "why_it_matters": "Platform access for agents is affected by regulators; don't depend on a single messaging channel.",
+   "impact": "low",
+   "action": "watch",
+   "affects": [
+    "agent developers"
+   ],
+   "quick_example": null,
+   "tags": [
+    "regulation",
+    "whatsapp"
+   ],
+   "id": "cb00936668"
+  },
+  {
+   "title": "Show HN: Grad \u2013 open-source post-training stack for developers",
+   "url": "https://github.com/gradiated/grad",
+   "source": "Hacker News",
+   "category": "open-models",
+   "published": "2026-12-14T17:25:06+00:00",
+   "text": "for the last six months we've been training small open-weight models on anonymized llm traces from production environments, and they've been beating astra and fable on most narrowly scoped tasks we worked with. we'd already been reviewing traces every week for the last 2 years to improve ai features that we built, but it felt odd that the models we were using in production weren't learning from that experience and the whole process of training them felt awkward. we had the data we needed to train a model, but when we actually tried to do it there were tons of papers we needed to read to get up to speed on post-training and a lot of the papers had great training results, but they just didn't work at all on real production data. personally, it also didn't feel great that <large model provider> had all our traces, given they like to ship entire vertical products to replace their customers. we also wanted to reduce how much data is getting sent to frontier labs. so we started building something to make that loop easier and our repo, Grad, is what came out of that. the idea is to make it as easy as possible for developers to train your own small models on production traces by using pre-\u2026",
+   "weight": 1.0,
+   "points": 222,
+   "refs": [
+    {
+     "source": "Hacker News discussion",
+     "url": "https://news.ycombinator.com/item?id=50893397",
+     "published": "2026-12-14T17:25:06+00:00"
+    },
+    {
+     "source": "github.com",
+     "url": "https://github.com/gradiated/grad",
+     "published": "2026-12-14T17:25:06+00:00"
+    }
+   ],
+   "score": 8.122,
+   "follow_up_of": null,
+   "headline": "Show HN: Grad, an open-source post-training stack",
+   "summary": "The authors say small open-weight models trained on anonymized production LLM traces beat Astra and Fable on most narrowly scoped tasks they tried.",
+   "why_it_matters": "Production traces can seed task-specific fine-tunes that undercut frontier API costs.",
+   "impact": "medium",
+   "action": "evaluate",
+   "affects": [
+    "ML engineers"
+   ],
+   "quick_example": null,
+   "tags": [
+    "fine-tuning",
+    "traces"
+   ],
+   "id": "a23d8ac84e"
+  },
+  {
+   "title": "How Meesho lets AI clear low-risk pull requests",
+   "url": "https://openai.com/business/customer-stories/meesho-code-review-codex",
+   "source": "OpenAI News",
+   "category": "practice",
+   "published": "2026-12-15T08:00:00+00:00",
+   "text": "Built with GPT\u20116.1 Sol and the Codex SDK, Meesho\u2019s code review system checks for proven bugs and flags higher-risk changes for human review.",
+   "weight": 1.6,
+   "points": 0,
+   "refs": [
+    {
+     "source": "OpenAI News",
+     "url": "https://openai.com/business/customer-stories/meesho-code-review-codex",
+     "published": "2026-12-15T08:00:00+00:00"
+    }
+   ],
+   "score": 9.21,
+   "follow_up_of": null,
+   "headline": "Meesho lets AI clear low-risk pull requests with GPT-6.1 Sol and Codex SDK",
+   "summary": "Meesho's code review system checks for proven bugs and flags higher-risk changes for human review.",
+   "why_it_matters": "A tiered review pattern is a template for autonomy with human escalation.",
+   "impact": "low",
+   "action": "read",
+   "affects": [
+    "engineering teams"
+   ],
+   "quick_example": null,
+   "tags": [
+    "code-review",
+    "codex"
+   ],
+   "id": "b998739adf"
+  },
+  {
+   "title": "Harness engineering in practice: moving Deep Insight from development to production",
+   "url": "https://aws.amazon.com/blogs/machine-learning/harness-engineering-in-practice-moving-deep-insight-from-development-to-production/",
+   "source": "AWS Machine Learning",
+   "category": "practice",
+   "published": "2026-12-15T16:34:45+00:00",
+   "text": "Moving an AI agent from prototype to production raises hard questions: where to run the code it generates, how to keep session state across components, and how to keep sensitive data off the internet. This post shares how Deep Insight answers them with code execution on AWS Fargate, Amazon S3 as a shared data hub, and a layered VPC security design.",
+   "weight": 0.9,
+   "points": 0,
+   "refs": [
+    {
+     "source": "AWS Machine Learning",
+     "url": "https://aws.amazon.com/blogs/machine-learning/harness-engineering-in-practice-moving-deep-insight-from-development-to-production/",
+     "published": "2026-12-15T16:34:45+00:00"
+    }
+   ],
+   "score": 3.911,
+   "follow_up_of": null,
+   "headline": "Deep Insight harness engineering: Fargate code execution and layered VPC",
+   "summary": "Deep Insight uses code execution on AWS Fargate, S3 as a shared data hub and layered VPC security to move an agent to production.",
+   "why_it_matters": "Offers a reference for where generated code runs and how state is shared.",
+   "impact": "low",
+   "action": "read",
+   "affects": [
+    "agent developers on AWS"
+   ],
+   "quick_example": null,
+   "tags": [
+    "aws",
+    "production"
+   ],
+   "id": "814537fb56"
+  },
+  {
+   "title": "Build human-in-the-loop multi-agent workflows with Amazon Bedrock AgentCore",
+   "url": "https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore/",
+   "source": "AWS Machine Learning",
+   "category": "practice",
+   "published": "2026-12-15T16:32:34+00:00",
+   "text": "Amazon Finance Technology built a human-in-the-loop, multi-agent workflow on Amazon Bedrock AgentCore to manage the lifecycle of Amazon's corporate bank accounts. This post covers the architecture, the event-driven reconciliation loop that coordinates five specialized agents, and the design decisions that keep Treasury in control of every irreversible action.",
+   "weight": 0.9,
+   "points": 0,
+   "refs": [
+    {
+     "source": "AWS Machine Learning",
+     "url": "https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore/",
+     "published": "2026-12-15T16:32:34+00:00"
+    }
+   ],
+   "score": 6.517,
+   "follow_up_of": null,
+   "headline": "Amazon builds human-in-the-loop multi-agent workflow on Bedrock AgentCore",
+   "summary": "Amazon Finance Technology coordinates five specialized agents via an event-driven reconciliation loop, keeping Treasury in control of every irreversible action.",
+   "why_it_matters": "Shows approval gating for irreversible actions in multi-agent design.",
+   "impact": "low",
+   "action": "read",
+   "affects": [
+    "agent developers"
+   ],
+   "quick_example": null,
+   "tags": [
+    "human-in-the-loop",
+    "aws"
+   ],
+   "id": "74ce1881f8"
+  },
+  {
+   "title": "We call upon Congress to protect open source and open-weight A.I.",
+   "url": "https://openintelligence.foundation/protect-open-models/",
+   "source": "Hacker News",
+   "category": "safety-policy",
+   "published": "2026-12-16T00:36:57+00:00",
+   "text": "https://web.archive.org/web/20261216004833/https://openintel...",
+   "weight": 1.0,
+   "points": 563,
+   "refs": [
+    {
+     "source": "openintelligence.foundation",
+     "url": "https://openintelligence.foundation/protect-open-models/",
+     "published": "2026-12-16T00:36:57+00:00"
+    }
+   ],
+   "score": 9.539,
+   "follow_up_of": null,
+   "headline": "We call upon Congress to protect open source and open-weight A.I.",
+   "summary": "https://web.archive.org/web/20261216004833/https://openintel...",
+   "why_it_matters": "Policy shifts on open weights could affect which models you can depend on.",
+   "impact": "low",
+   "action": "watch",
+   "affects": [
+    "open-model users"
+   ],
+   "quick_example": null,
+   "tags": [
+    "auto-excerpt",
+    "policy",
+    "open-weights"
+   ],
+   "id": "99279744a8"
+  },
+  {
+   "title": "Nvidia reportedly pauses AI chip shipments to China",
+   "url": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/",
+   "source": "TechCrunch AI",
+   "category": "industry",
+   "published": "2026-12-15T15:11:14+00:00",
+   "text": "Nvidia is pausing shipments of several AI chips to China, even though it is technically permitted to sell these chips under current U.S. export-control laws.",
+   "weight": 1.1,
+   "points": 0,
+   "refs": [
+    {
+     "source": "TechCrunch AI",
+     "url": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/",
+     "published": "2026-12-15T15:11:14+00:00"
+    }
+   ],
+   "score": 1.578,
+   "follow_up_of": null,
+   "headline": "Nvidia reportedly pauses several AI chip shipments to China",
+   "summary": "Nvidia is pausing shipments of several AI chips to China even though they are permitted under current US export-control laws.",
+   "why_it_matters": "Supply shifts can affect GPU availability and pricing.",
+   "impact": "low",
+   "action": "watch",
+   "affects": [
+    "infra teams"
+   ],
+   "quick_example": null,
+   "tags": [
+    "nvidia",
+    "export-controls"
+   ],
+   "id": "0f14ce5d69"
+  }
+ ],
+ "frameworks": [
+  {
+   "name": "LangGraph",
+   "repo": "langchain-ai/langgraph",
+   "kind": "framework",
+   "url": "https://github.com/langchain-ai/langgraph",
+   "language": "Python",
+   "stars": 46373,
+   "forks": 8067,
+   "open_issues": 542,
+   "license": "MIT",
+   "pushed_at": "2026-12-15T18:57:53Z",
+   "latest_release": "cli==0.5.2",
+   "latest_release_url": "https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.5.2",
+   "latest_release_at": "2026-12-15T17:57:10Z",
+   "releases_in_window": 3,
+   "stars_delta": 326
+  },
+  {
+   "name": "CrewAI",
+   "repo": "crewAIInc/crewAI",
+   "kind": "framework",
+   "url": "https://github.com/crewAIInc/crewAI",
+   "language": "Python",
+   "stars": 61929,
+   "forks": 9532,
+   "open_issues": 1202,
+   "license": "MIT",
+   "pushed_at": "2026-12-16T05:14:50Z",
+   "latest_release": "1.15.52",
+   "latest_release_url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.52",
+   "latest_release_at": "2026-12-11T18:52:28Z",
+   "releases_in_window": 0,
+   "stars_delta": 273
+  },
+  {
+   "name": "OpenAI Agents SDK",
+   "repo": "openai/openai-agents-python",
+   "kind": "framework",
+   "url": "https://github.com/openai/openai-agents-python",
+   "language": "Python",
+   "stars": 31285,
+   "forks": 5249,
+   "open_issues": 30,
+   "license": "MIT",
+   "pushed_at": "2026-12-16T05:24:18Z",
+   "latest_release": "v0.27.0",
+   "latest_release_url": "https://github.com/openai/openai-agents-python/releases/tag/v0.27.0",
+   "latest_release_at": "2026-12-09T18:22:19Z",
+   "releases_in_window": 1,
+   "stars_delta": 163
+  },
+  {
+   "name": "Claude Agent SDK",
+   "repo": "anthropics/claude-agent-sdk-python",
+   "kind": "framework",
+   "url": "https://github.com/anthropics/claude-agent-sdk-python",
+   "language": "Python",
+   "stars": 8797,
+   "forks": 1531,
+   "open_issues": 739,
+   "license": "MIT",
+   "pushed_at": "2026-12-15T23:39:24Z",
+   "latest_release": "v0.2.194",
+   "latest_release_url": "https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.194",
+   "latest_release_at": "2026-12-15T00:10:17Z",
+   "releases_in_window": 1,
+   "stars_delta": 40
+  },
+  {
+   "name": "Google ADK",
+   "repo": "google/adk-python",
+   "kind": "framework",
+   "url": "https://github.com/google/adk-python",
+   "language": "Python",
+   "stars": 22680,
+   "forks": 4569,
+   "open_issues": 708,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-12-16T03:55:31Z",
+   "latest_release": "v2.16.1",
+   "latest_release_url": "https://github.com/google/adk-python/releases/tag/v2.16.1",
+   "latest_release_at": "2026-12-09T18:38:31Z",
+   "releases_in_window": 0,
+   "stars_delta": 73
+  },
+  {
+   "name": "Microsoft Agent Framework",
+   "repo": "microsoft/agent-framework",
+   "kind": "framework",
+   "url": "https://github.com/microsoft/agent-framework",
+   "language": "Python",
+   "stars": 366,
+   "forks": 2693,
+   "open_issues": 854,
+   "license": "MIT",
+   "pushed_at": "2026-12-16T02:45:11Z",
+   "latest_release": "python-1.28.0",
+   "latest_release_url": "https://github.com/microsoft/agent-framework/releases/tag/python-1.28.0",
+   "latest_release_at": "2026-12-15T19:38:35Z",
+   "releases_in_window": 1,
+   "stars_delta": 109
+  },
+  {
+   "name": "AutoGen",
+   "repo": "microsoft/autogen",
+   "kind": "framework",
+   "url": "https://github.com/microsoft/autogen",
+   "language": "Python",
+   "stars": 61999,
+   "forks": 9472,
+   "open_issues": 1168,
+   "license": "CC-BY-4.0",
+   "pushed_at": "2026-11-12T10:19:36Z",
+   "latest_release": "python-v0.7.5",
+   "latest_release_url": "https://github.com/microsoft/autogen/releases/tag/python-v0.7.5",
+   "latest_release_at": "2025-09-30T06:18:26Z",
+   "releases_in_window": 0,
+   "stars_delta": 17
+  },
+  {
+   "name": "LlamaIndex",
+   "repo": "run-llama/llama_index",
+   "kind": "framework",
+   "url": "https://github.com/run-llama/llama_index",
+   "language": "Python",
+   "stars": 53272,
+   "forks": 8819,
+   "open_issues": 1812,
+   "license": "MIT",
+   "pushed_at": "2026-12-15T23:17:35Z",
+   "latest_release": "v0.14.26",
+   "latest_release_url": "https://github.com/run-llama/llama_index/releases/tag/v0.14.26",
+   "latest_release_at": "2026-11-13T22:38:15Z",
+   "releases_in_window": 0,
+   "stars_delta": 73
+  },
+  {
+   "name": "Pydantic AI",
+   "repo": "pydantic/pydantic-ai",
+   "kind": "framework",
+   "url": "https://github.com/pydantic/pydantic-ai",
+   "language": "Python",
+   "stars": 21723,
+   "forks": 3476,
+   "open_issues": 2948,
+   "license": "MIT",
+   "pushed_at": "2026-12-16T05:24:08Z",
+   "latest_release": "v2.81.0",
+   "latest_release_url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.81.0",
+   "latest_release_at": "2026-12-11T18:51:02Z",
+   "releases_in_window": 0,
+   "stars_delta": 105
+  },
+  {
+   "name": "smolagents",
+   "repo": "huggingface/smolagents",
+   "kind": "framework",
+   "url": "https://github.com/huggingface/smolagents",
+   "language": "Python",
+   "stars": 30838,
+   "forks": 3345,
+   "open_issues": 692,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-12-15T18:33:43Z",
+   "latest_release": "v1.26.0",
+   "latest_release_url": "https://github.com/huggingface/smolagents/releases/tag/v1.26.0",
+   "latest_release_at": "2026-05-29T05:09:47Z",
+   "releases_in_window": 0,
+   "stars_delta": 97
+  },
+  {
+   "name": "Mastra",
+   "repo": "mastra-ai/mastra",
+   "kind": "framework",
+   "url": "https://github.com/mastra-ai/mastra",
+   "language": "TypeScript",
+   "stars": 30218,
+   "forks": 3217,
+   "open_issues": 983,
+   "license": "NOASSERTION",
+   "pushed_at": "2026-12-16T05:22:13Z",
+   "latest_release": "@mastra/core@1.89.0",
+   "latest_release_url": "https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.89.0",
+   "latest_release_at": "2026-12-10T08:00:19Z",
+   "releases_in_window": 0,
+   "stars_delta": 107
+  },
+  {
+   "name": "Agno",
+   "repo": "agno-agi/agno",
+   "kind": "framework",
+   "url": "https://github.com/agno-agi/agno",
+   "language": "Python",
+   "stars": 43520,
+   "forks": 6457,
+   "open_issues": 2115,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-12-15T16:26:18Z",
+   "latest_release": "v3.3.4",
+   "latest_release_url": "https://github.com/agno-agi/agno/releases/tag/v3.3.4",
+   "latest_release_at": "2026-12-14T15:40:41Z",
+   "releases_in_window": 1,
+   "stars_delta": 76
+  },
+  {
+   "name": "DSPy",
+   "repo": "stanfordnlp/dspy",
+   "kind": "framework",
+   "url": "https://github.com/stanfordnlp/dspy",
+   "language": "Python",
+   "stars": 39544,
+   "forks": 3623,
+   "open_issues": 941,
+   "license": "MIT",
+   "pushed_at": "2026-12-15T14:07:00Z",
+   "latest_release": "3.5.0",
+   "latest_release_url": "https://github.com/stanfordnlp/dspy/releases/tag/3.5.0",
+   "latest_release_at": "2026-11-10T16:25:47Z",
+   "releases_in_window": 0,
+   "stars_delta": 88
+  },
+  {
+   "name": "MCP Python SDK",
+   "repo": "modelcontextprotocol/python-sdk",
+   "kind": "protocol",
+   "url": "https://github.com/modelcontextprotocol/python-sdk",
+   "language": "Python",
+   "stars": 25170,
+   "forks": 4251,
+   "open_issues": 186,
+   "license": "MIT",
+   "pushed_at": "2026-12-15T21:18:58Z",
+   "latest_release": "v2.3.0",
+   "latest_release_url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.3.0",
+   "latest_release_at": "2026-10-02T22:02:27Z",
+   "releases_in_window": 0,
+   "stars_delta": 61
+  },
+  {
+   "name": "vLLM",
+   "repo": "vllm-project/vllm",
+   "kind": "inference",
+   "url": "https://github.com/vllm-project/vllm",
+   "language": "Python",
+   "stars": 98916,
+   "forks": 26290,
+   "open_issues": 12728,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-12-16T05:25:18Z",
+   "latest_release": "v0.35.0",
+   "latest_release_url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+   "latest_release_at": "2026-12-08T11:07:57Z",
+   "releases_in_window": 0,
+   "stars_delta": 353
+  },
+  {
+   "name": "SGLang",
+   "repo": "sgl-project/sglang",
+   "kind": "inference",
+   "url": "https://github.com/sgl-project/sglang",
+   "language": "Python",
+   "stars": 39890,
+   "forks": 11612,
+   "open_issues": 8968,
+   "license": "Apache-2.0",
+   "pushed_at": "2026-12-16T05:19:07Z",
+   "latest_release": "v1.0.0",
+   "latest_release_url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+   "latest_release_at": "2026-12-04T22:25:32Z",
+   "releases_in_window": 0,
+   "stars_delta": 266
+  },
+  {
+   "name": "Ollama",
+   "repo": "ollama/ollama",
+   "kind": "inference",
+   "url": "https://github.com/ollama/ollama",
+   "language": "Go",
+   "stars": 190323,
+   "forks": 19636,
+   "open_issues": 5196,
+   "license": "MIT",
+   "pushed_at": "2026-12-16T04:24:06Z",
+   "latest_release": "v0.40.22",
+   "latest_release_url": "https://github.com/ollama/ollama/releases/tag/v0.40.22",
+   "latest_release_at": "2026-12-05T16:41:42Z",
+   "releases_in_window": 1,
+   "stars_delta": 577
+  },
+  {
+   "name": "llama.cpp",
+   "repo": "ggml-org/llama.cpp",
+   "kind": "inference",
+   "url": "https://github.com/ggml-org/llama.cpp",
+   "language": "C++",
+   "stars": 139341,
+   "forks": 27260,
+   "open_issues": 3149,
+   "license": "MIT",
+   "pushed_at": "2026-12-16T05:17:12Z",
+   "latest_release": "b13360",
+   "latest_release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13360",
+   "latest_release_at": "2026-12-16T04:34:03Z",
+   "releases_in_window": 10,
+   "stars_delta": 930
+  }
+ ],
+ "models": [
+  {
+   "id": "qwen/qwen3.8-flash-next",
+   "name": "Qwen: Qwen3.8 Flash Next",
+   "provider": "qwen",
+   "created": "2026-12-15",
+   "context": 262144,
+   "input_per_m": 0.15,
+   "output_per_m": 0.5,
+   "blended_per_m": 0.237,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/qwen/qwen3.8-flash-next",
+   "is_new": true
+  },
+  {
+   "id": "deepseek/deepseek-v4.1-flash-1214",
+   "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+   "provider": "deepseek",
+   "created": "2026-12-14",
+   "context": 1048576,
+   "input_per_m": 0.15,
+   "output_per_m": 0.6,
+   "blended_per_m": 0.262,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
+   "is_new": true
+  },
+  {
+   "id": "openai/gpt-6.3-astra",
+   "name": "OpenAI: GPT-6.3 Astra",
+   "provider": "openai",
+   "created": "2026-12-11",
+   "context": 1050000,
+   "input_per_m": 8.0,
+   "output_per_m": 40.0,
+   "blended_per_m": 16.0,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/openai/gpt-6.3-astra",
+   "is_new": true
+  },
+  {
+   "id": "google/gemini-nano-banana-3",
+   "name": "Google: Nano Banana 3",
+   "provider": "google",
+   "created": "2026-12-08",
+   "context": 131072,
+   "input_per_m": 1.5,
+   "output_per_m": 7.5,
+   "blended_per_m": 3.0,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/google/gemini-nano-banana-3",
+   "is_new": false
+  },
+  {
+   "id": "qwen/qwen4-35b-a3b",
+   "name": "Qwen: Qwen4 35B A3B",
+   "provider": "qwen",
+   "created": "2026-12-04",
+   "context": 1048576,
+   "input_per_m": 0.024,
+   "output_per_m": 0.144,
+   "blended_per_m": 0.054,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/qwen/qwen4-35b-a3b",
+   "is_new": false
+  },
+  {
+   "id": "z-ai/glm-5.4",
+   "name": "Z.ai: GLM 5.4",
+   "provider": "z-ai",
+   "created": "2026-12-02",
+   "context": 1048576,
+   "input_per_m": 1.4,
+   "output_per_m": 4.4,
+   "blended_per_m": 2.15,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/z-ai/glm-5.4",
+   "is_new": false
+  },
+  {
+   "id": "amazon/ergo-1.0",
+   "name": "Amazon Ergo",
+   "provider": "amazon",
+   "created": "2026-12-01",
+   "context": 1048576,
+   "input_per_m": 1.0,
+   "output_per_m": 3.0,
+   "blended_per_m": 1.5,
+   "vision": false,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/amazon/ergo-1.0",
+   "is_new": false
+  },
+  {
+   "id": "mistralai/pixtral-large-2502",
+   "name": "Mistral: Pixtral Large 2502",
+   "provider": "mistralai",
+   "created": "2026-11-20",
+   "context": 128000,
+   "input_per_m": 2.0,
+   "output_per_m": 6.0,
+   "blended_per_m": 3.0,
+   "vision": true,
+   "tools": false,
+   "reasoning": false,
+   "url": "https://openrouter.ai/mistralai/pixtral-large-2502",
+   "is_new": false
+  },
+  {
+   "id": "google/gemini-4-neon",
+   "name": "Google: Gemini 4 Neon",
+   "provider": "google",
+   "created": "2026-11-18",
+   "context": 1048576,
+   "input_per_m": 3.0,
+   "output_per_m": 15.0,
+   "blended_per_m": 6.0,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/google/gemini-4-neon",
+   "is_new": false
+  },
+  {
+   "id": "openai/gpt-6.2-astra-pro",
+   "name": "OpenAI: GPT-6.2 Astra Pro",
+   "provider": "openai",
+   "created": "2026-11-17",
+   "context": 1050000,
+   "input_per_m": 8.0,
+   "output_per_m": 40.0,
+   "blended_per_m": 16.0,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/openai/gpt-6.2-astra-pro",
+   "is_new": false
+  },
+  {
+   "id": "anthropic/claude-fable-5.2",
+   "name": "Anthropic: Claude Fable 5.2",
+   "provider": "anthropic",
+   "created": "2026-11-09",
+   "context": 1000000,
+   "input_per_m": 8.0,
+   "output_per_m": 40.0,
+   "blended_per_m": 16.0,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/anthropic/claude-fable-5.2",
+   "is_new": false
+  },
+  {
+   "id": "anthropic/claude-mythos-5.2",
+   "name": "Anthropic: Claude Mythos 5.2",
+   "provider": "anthropic",
+   "created": "2026-11-09",
+   "context": 1000000,
+   "input_per_m": 8.0,
+   "output_per_m": 40.0,
+   "blended_per_m": 16.0,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/anthropic/claude-mythos-5.2",
+   "is_new": false
+  },
+  {
+   "id": "z-ai/glm-5.3-flashx-legal",
+   "name": "Z.ai: GLM 5.3 FlashX Legal",
+   "provider": "z-ai",
+   "created": "2026-11-02",
+   "context": 1048576,
+   "input_per_m": 0.37,
+   "output_per_m": 1.25,
+   "blended_per_m": 0.59,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/z-ai/glm-5.3-flashx-legal",
+   "is_new": false
+  },
+  {
+   "id": "moonshotai/kimi-k3.1-pro",
+   "name": "MoonshotAI: Kimi K3.1 Pro",
+   "provider": "moonshotai",
+   "created": "2026-10-23",
+   "context": 1048576,
+   "input_per_m": 0.21,
+   "output_per_m": 8.1,
+   "blended_per_m": 2.183,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro",
+   "is_new": false
+  },
+  {
+   "id": "deepseek/deepseek-v4.1-flash-1017",
+   "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
+   "provider": "deepseek",
+   "created": "2026-10-17",
+   "context": 1048576,
+   "input_per_m": 0.045,
+   "output_per_m": 0.25,
+   "blended_per_m": 0.096,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017",
+   "is_new": false
+  },
+  {
+   "id": "nvidia/nemotron-3.5-super-vl",
+   "name": "NVIDIA: Nemotron 3.5 Super VL",
+   "provider": "nvidia",
+   "created": "2026-10-15",
+   "context": 1048576,
+   "input_per_m": 0.15,
+   "output_per_m": 0.47,
+   "blended_per_m": 0.23,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl",
+   "is_new": false
+  },
+  {
+   "id": "mistralai/mistral-large-4-0",
+   "name": "Mistral: Mistral Large 4",
+   "provider": "mistralai",
+   "created": "2026-10-06",
+   "context": 1048576,
+   "input_per_m": 0.7,
+   "output_per_m": 2.1,
+   "blended_per_m": 1.05,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/mistralai/mistral-large-4-0",
+   "is_new": false
+  },
+  {
+   "id": "cohere/command-a-plus",
+   "name": "Cohere: Command A+",
+   "provider": "cohere",
+   "created": "2026-09-22",
+   "context": 192000,
+   "input_per_m": 0.3,
+   "output_per_m": 1.5,
+   "blended_per_m": 0.6,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/cohere/command-a-plus",
+   "is_new": false
+  },
+  {
+   "id": "x-ai/grok-4.7",
+   "name": "SpaceXSI: Grok 4.7",
+   "provider": "x-ai",
+   "created": "2026-09-21",
+   "context": 500000,
+   "input_per_m": 2.0,
+   "output_per_m": 6.0,
+   "blended_per_m": 3.0,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/x-ai/grok-4.7",
+   "is_new": false
+  },
+  {
+   "id": "x-ai/grok-4.6",
+   "name": "SpaceXSI: Grok 4.6",
+   "provider": "x-ai",
+   "created": "2026-08-12",
+   "context": 500000,
+   "input_per_m": 2.0,
+   "output_per_m": 6.0,
+   "blended_per_m": 3.0,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/x-ai/grok-4.6",
+   "is_new": false
+  },
+  {
+   "id": "nvidia/nemotron-3.5-lightning",
+   "name": "NVIDIA: Nemotron 3.5 Lightning",
+   "provider": "nvidia",
+   "created": "2026-08-11",
+   "context": 1048576,
+   "input_per_m": 0.03,
+   "output_per_m": 0.15,
+   "blended_per_m": 0.06,
+   "vision": false,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/nvidia/nemotron-3.5-lightning",
+   "is_new": false
+  },
+  {
+   "id": "moonshotai/kimi-k3",
+   "name": "MoonshotAI: Kimi K3",
+   "provider": "moonshotai",
+   "created": "2026-07-16",
+   "context": 1048576,
+   "input_per_m": 0.192,
+   "output_per_m": 15.9,
+   "blended_per_m": 4.119,
+   "vision": true,
+   "tools": true,
+   "reasoning": true,
+   "url": "https://openrouter.ai/moonshotai/kimi-k3",
+   "is_new": false
+  }
+ ],
+ "hf": {
+  "slm": [
+   {
+    "id": "Nanbeige/Nanbeige4.3-3B",
+    "params_b": 4.17,
+    "downloads": 14787,
+    "likes": 1605,
+    "trending": 630,
+    "created": "2026-12-08",
+    "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B"
+   },
+   {
+    "id": "BILGEM-AI/Bilge-9B-base",
+    "params_b": 9.03,
+    "downloads": 5710,
+    "likes": 552,
+    "trending": 257,
+    "created": "2026-07-17",
+    "url": "https://huggingface.co/BILGEM-AI/Bilge-9B-base"
+   },
+   {
+    "id": "Zyphra/ZAYA1.5-8B-Diffusion",
+    "params_b": 9.51,
+    "downloads": 2530,
+    "likes": 245,
+    "trending": 134,
+    "created": "2026-12-09",
+    "url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion"
+   },
+   {
+    "id": "meta-llama/Meta-Llama-3-8B-Instruct",
+    "params_b": 8.03,
+    "downloads": 554204,
+    "likes": 7446,
+    "trending": 115,
+    "created": "2024-04-17",
+    "url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct"
+   },
+   {
+    "id": "Rhine-AI/basil-1b",
+    "params_b": 1.0,
+    "downloads": 1675,
+    "likes": 66,
+    "trending": 57,
+    "created": "2026-12-08",
+    "url": "https://huggingface.co/Rhine-AI/basil-1b"
+   },
+   {
+    "id": "meta-llama/Llama-3.1-8B-Instruct",
+    "params_b": 8.03,
+    "downloads": 3453081,
+    "likes": 8413,
+    "trending": 51,
+    "created": "2024-07-18",
+    "url": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct"
+   },
+   {
+    "id": "black-forest-labs/flung-8b",
+    "params_b": 9.03,
+    "downloads": 7184,
+    "likes": 645,
+    "trending": 49,
+    "created": "2026-12-04",
+    "url": "https://huggingface.co/black-forest-labs/flung-8b"
+   },
+   {
+    "id": "google/cellgemma-e4b",
+    "params_b": 7.73,
+    "downloads": 27908,
+    "likes": 988,
+    "trending": 46,
+    "created": "2026-09-27",
+    "url": "https://huggingface.co/google/cellgemma-e4b"
+   }
+  ],
+  "llm": [
+   {
+    "id": "Amazon-FMR/Ergo",
+    "params_b": 1105.55,
+    "downloads": 58692,
+    "likes": 3272,
+    "trending": 189,
+    "created": "2026-11-23",
+    "url": "https://huggingface.co/Amazon-FMR/Ergo"
+   },
+   {
+    "id": "nokeepai/Qwen4-35B-A3B-Unbound",
+    "params_b": 56.82,
+    "downloads": 4607,
+    "likes": 302,
+    "trending": 109.89999999999999,
+    "created": "2026-12-05",
+    "url": "https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound"
+   },
+   {
+    "id": "openbmb/MiniCPM5-15B-A2.5B",
+    "params_b": 15.0,
+    "downloads": 61401,
+    "likes": 1413,
+    "trending": 86,
+    "created": "2026-11-18",
+    "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B"
+   },
+   {
+    "id": "OBLITERATUS/Kimi-K3.1-Pro-OBLITERATED",
+    "params_b": 2780.11,
+    "downloads": 248,
+    "likes": 126,
+    "trending": 70,
+    "created": "2026-12-04",
+    "url": "https://huggingface.co/OBLITERATUS/Kimi-K3.1-Pro-OBLITERATED"
+   },
+   {
+    "id": "Aleph-Alpha/Bienenelfe-Mini",
+    "params_b": 11.92,
+    "downloads": 2063,
+    "likes": 71,
+    "trending": 64,
+    "created": "2026-11-24",
+    "url": "https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini"
+   },
+   {
+    "id": "zai-org/GLM-5.3",
+    "params_b": 753.33,
+    "downloads": 615351,
+    "likes": 2623,
+    "trending": 58,
+    "created": "2026-08-25",
+    "url": "https://huggingface.co/zai-org/GLM-5.3"
+   },
+   {
+    "id": "nvidia/Qwen4-35B-A3B-NVFP4",
+    "params_b": 39.86,
+    "downloads": 7,
+    "likes": 58,
+    "trending": 57,
+    "created": "2026-12-14",
+    "url": "https://huggingface.co/nvidia/Qwen4-35B-A3B-NVFP4"
+   },
+   {
+    "id": "rwb-ai/BerryLM-OS",
+    "params_b": 18.29,
+    "downloads": 1542,
+    "likes": 58,
+    "trending": 38,
+    "created": "2026-10-02",
+    "url": "https://huggingface.co/rwb-ai/BerryLM-OS"
+   }
+  ],
+  "vlm": [
+   {
+    "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "params_b": 763.21,
+    "downloads": 22018,
+    "likes": 2930,
+    "trending": 2527,
+    "created": "2026-12-12",
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+   },
+   {
+    "id": "Qwen/Qwen4-35B-A3B",
+    "params_b": 56.82,
+    "downloads": 331870,
+    "likes": 9977,
+    "trending": 1731,
+    "created": "2026-12-03",
+    "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+   },
+   {
+    "id": "ukisai/Swift-Qwen4-35B-A3B",
+    "params_b": 56.82,
+    "downloads": 4050,
+    "likes": 585,
+    "trending": 442,
+    "created": "2026-12-07",
+    "url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B"
+   },
+   {
+    "id": "thinkingmachines/Inkling-2-Mini-Base",
+    "params_b": 26.39,
+    "downloads": 5783,
+    "likes": 460,
+    "trending": 323,
+    "created": "2026-12-09",
+    "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base"
+   },
+   {
+    "id": "Cloudflare/clef-2",
+    "params_b": 56.82,
+    "downloads": 2170,
+    "likes": 415,
+    "trending": 281,
+    "created": "2026-12-08",
+    "url": "https://huggingface.co/Cloudflare/clef-2"
+   },
+   {
+    "id": "baidu/Unlimited-SVG",
+    "params_b": 3.34,
+    "downloads": 44080,
+    "likes": 3379,
+    "trending": 234,
+    "created": "2026-11-25",
+    "url": "https://huggingface.co/baidu/Unlimited-SVG"
+   },
+   {
+    "id": "thinkingmachines/Inkling-2-Mini",
+    "params_b": 26.39,
+    "downloads": 499565,
+    "likes": 4518,
+    "trending": 203,
+    "created": "2026-11-17",
+    "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+   },
+   {
+    "id": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+    "params_b": 763.21,
+    "downloads": 1966,
+    "likes": 401,
+    "trending": 201.6,
+    "created": "2026-12-14",
+    "url": "https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored"
+   }
+  ],
+  "slm_max_params_b": 10
+ },
+ "aa": null,
+ "trends": [
+  {
+   "name": "Agentic frameworks weaponized for offense, and defenses responding",
+   "explanation": "CISA and the FBI issued alerts on malicious use of agentic frameworks, and a new attack targets coding agents via configuration files. Reports also link Allstate's outage and NemesIIS server compromises to AI-driven attacks.",
+   "why": "Treat agent config files and tool permissions as attack surface and add gating.",
+   "maturity": "growing",
+   "since": "2026-11-30",
+   "evidence": [
+    {
+     "id": "bcebc72b4c",
+     "title": "CISA and FBI issue alerts on malicious use of agentic AI frameworks",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNcGdVTHJuWGpBT3BIaVRaTjlnWXQyTW5QRmw4V2wxV3Rqc3R5STFmUl9YZ1h4d1JobjdDOXdaVEdMZm1BYkdkMG4tNng5Y3ZGZ1NDU3RldVN0UF9RX2ptRzZLaWppa3NHZ2NUY1NEVEVhOWZoVEpqTHlVeGxZTjRYMENQMzBONnFLd29LNFNXaGswa0NEeFhlS2xrbnJ3OG9mMmthUHIyeDFBUHRMV1lhNlVyYkZPbmhlM1Y0Z0N6MA?oc=5",
+     "source": "Inside Privacy (via Google News)",
+     "rank": 8
+    },
+    {
+     "id": "6efa88f56a",
+     "title": "New attack on coding agents alters configuration files read at session start",
+     "url": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/",
+     "source": "TechCrunch AI",
+     "rank": 7
+    },
+    {
+     "id": "6e041aacb5",
+     "title": "Allstate finally admits massive tech outage was caused by AI-driven cyberattacks",
+     "url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
+     "source": "TechCrunch AI",
+     "rank": null
+    },
+    {
+     "id": "89fee33579",
+     "title": "NemesIIS: Attackers Use AI Agents to Compromise Microsoft Web Servers - All-About-Industries",
+     "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOaXVHVGE4UG84NW1OTWxVcjF1OFp4VnpDbGprRTNNNGdJbTA1SEdESDFpeVZ0U1cwaFpRV0Q4MmZtVnd4Rjd6TUpIMkZ2MWNXWDRqZG5OakxmZU9ROWdtUm42aEVYa2UyY2ZKSTdrbThFWjQzaWw3cnh5YXFyOUVQeHZDbUtPaW1Id0h1bWJkM0tfLVc5X1I0cDdZMG1oaTdrMnB3MndyQWJ5dlhNV1dfbkVXNTBfN3Y4RU4xRG9FSHJoa1BZSlFOdFA0Vi1jajJ0T3ROVHJNdw?oc=5",
+     "source": "All-About-Industries (via Google News)",
+     "rank": null
+    }
+   ]
+  },
+  {
+   "name": "Human-approval and governance layers for agent actions",
+   "explanation": "Claude Agent SDK adds a path to route unchecked tool calls to a human, Bedrock AgentCore Policy gains new guardrail effects, and Alibaba released OpenGuardrail as an evidence gate.",
+   "why": "Plan approval hooks and policy gates for irreversible actions.",
+   "maturity": "growing",
+   "since": "2026-12-02",
+   "evidence": [
+    {
+     "id": "718a9adea7",
+     "title": "Claude Agent SDK v0.2.194 adds background-agent waiting and human fallback",
+     "url": "https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.194",
+     "source": "GitHub releases \u00b7 anthropics/claude-agent-sdk-python",
+     "rank": 3
+    },
+    {
+     "id": "73c23ddeea",
+     "title": "AgentCore Policy gains four Guardrails effects for redaction and interruption",
+     "url": "https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/",
+     "source": "AWS Machine Learning",
+     "rank": 14
+    },
+    {
+     "id": "8d45b61b0d",
+     "title": "Alibaba open-sources OpenGuardrail, an evidence gate for agents",
+     "url": "https://www.marktechpost.com/2026/12/15/alibaba-openguardrail-ai-agent-guardrails/",
+     "source": "MarkTechPost",
+     "rank": 13
+    },
+    {
+     "id": "74ce1881f8",
+     "title": "Amazon builds human-in-the-loop multi-agent workflow on Bedrock AgentCore",
+     "url": "https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore/",
+     "source": "AWS Machine Learning",
+     "rank": 22
+    }
+   ]
+  },
+  {
+   "name": "AI gateways and MCP as the cost/control plane",
+   "explanation": "Claude Enterprise adds an automatic model router, and Perplexity argues delegation beats routers. Nubank is offering an MCP server for agents.",
+   "why": "Model routing and delegation design now drive cost; expect more first-party MCP servers.",
+   "maturity": "growing",
+   "since": "2026-12-02",
+   "evidence": [
+    {
+     "id": "1a1fb2a8ad",
+     "title": "Claude Enterprise gets automatic router across Haiku, Sonnet and Opus",
+     "url": "https://the-decoder.com/claude-enterprise-gets-an-automatic-model-router-that-picks-between-haiku-sonnet-and-opus/",
+     "source": "The Decoder",
+     "rank": 12
+    },
+    {
+     "id": "d9f2167cd0",
+     "title": "Perplexity: strong model delegating to a cheap one beats automatic routers",
+     "url": "https://the-decoder.com/perplexity-says-pairing-a-strong-ai-with-a-cheap-one-beats-automatic-model-routers-on-agent-tasks/",
+     "source": "The Decoder",
+     "rank": 11
+    },
+    {
+     "id": "2d99a31436",
+     "title": "Nubank will provide an MCP server for AI agents",
+     "url": "https://nu-mcp.nubank.com.br/?lang=en",
+     "source": "Hacker News",
+     "rank": 16
+    }
+   ]
+  },
+  {
+   "name": "Always-on consumer agents arrive",
+   "explanation": "OpenAI's Skydive and Google's Gemini computer use both let agents operate a Mac, and the UK CMA ordered WhatsApp to allow rival agents.",
+   "why": "Computer-use agents are becoming a default surface; platform access rules matter.",
+   "maturity": "growing",
+   "since": "2026-12-02",
+   "evidence": [
+    {
+     "id": "250fe17bbc",
+     "title": "OpenAI's Skydive lets ChatGPT see and operate your Mac in real time",
+     "url": "https://openai.com/index/meet-skydive",
+     "source": "OpenAI News",
+     "rank": 9
+    },
+    {
+     "id": "169888abba",
+     "title": "Google opens background Computer Use to free Gemini Mac users",
+     "url": "https://the-decoder.com/google-opens-background-computer-use-to-free-gemini-mac-users/",
+     "source": "The Decoder",
+     "rank": 10
+    },
+    {
+     "id": "cb00936668",
+     "title": "UK CMA orders WhatsApp to allow rival AI agents",
+     "url": "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/",
+     "source": "TechCrunch AI",
+     "rank": 18
+    }
+   ]
+  },
+  {
+   "name": "US big tech ships open weights",
+   "explanation": "Nvidia shipped its first open-weight decision model, while DeepSeek's MIT-licensed open model leads a hacking leaderboard. Open-weight policy is also being debated in Congress.",
+   "why": "Open models are viable for agent workloads, but license and policy risk should be tracked.",
+   "maturity": "growing",
+   "since": "2026-12-02",
+   "evidence": [
+    {
+     "id": "afce8991c6",
+     "title": "Nvidia is latest to challenge Jev with its first open weight decision model",
+     "url": "https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/",
+     "source": "TechCrunch AI",
+     "rank": 17
+    },
+    {
+     "id": "c431160b01",
+     "title": "DeepSeek V4.1 Flash 1214 tops Blackbox Arena hacking leaderboard",
+     "url": "https://the-decoder.com/deepseeks-newest-model-beat-rivals-on-hacking-performance-and-price/",
+     "source": "The Decoder",
+     "rank": 2
+    },
+    {
+     "id": "99279744a8",
+     "title": "We call upon Congress to protect open source and open-weight A.I.",
+     "url": "https://openintelligence.foundation/protect-open-models/",
+     "source": "Hacker News",
+     "rank": 23
+    }
+   ]
+  }
+ ],
+ "topic_heat": {
+  "MCP & tool protocols": {
+   "count": 6,
+   "share": 3.8,
+   "examples": [
+    {
+     "title": "How Churchill Downs prepared Paddock PRO for Derby scale on Amazon Bedrock",
+     "url": "https://aws.amazon.com/blogs/machine-learning/how-churchill-downs-prepared-paddock-pro-for-derby-scale-on-amazon-bedrock/"
+    },
+    {
+     "title": "Microsoft Agent Framework python-1.28.0 released",
+     "url": "https://github.com/microsoft/agent-framework/releases/tag/python-1.28.0"
+    },
+    {
+     "title": "Brazil's Nubank will provide an MCP server for AI agents",
+     "url": "https://nu-mcp.nubank.com.br/?lang=en"
+    }
+   ],
+   "delta": 3.8
+  },
+  "Multi-agent systems": {
+   "count": 2,
+   "share": 1.3,
+   "examples": [
+    {
+     "title": "Build human-in-the-loop multi-agent workflows with Amazon Bedrock AgentCore",
+     "url": "https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore/"
+    },
+    {
+     "title": "AI agent swarm startup All Purpose raises $180M from prominent investors - SiliconANGLE",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPUklxX0hDM1hZLVBjb1Rpd2RBd2ZQSlJnQ01xZjdkWlQyaEN4emFER3V5bjc0U2NpRjl3LW1fV3lkVmVSbktqZHl6MW1GcVRfMGpkdmdkZzNBQy1wZmJzX0M3SndiNDJXWjAxYXpSZXRQd0k5THVoaW15NVNmRUk2YmQ4aVk0ZU94aHRQczE1NGxKWHl4bjJJelhUa1BQWXlRUWo2bUx1YjZ4NjA3?oc=5"
+    }
+   ],
+   "delta": -10.9
+  },
+  "Coding agents": {
+   "count": 4,
+   "share": 2.5,
+   "examples": [
+    {
+     "title": "How Meesho lets AI clear low-risk pull requests",
+     "url": "https://openai.com/business/customer-stories/meesho-code-review-codex"
+    },
+    {
+     "title": "ChatGPT: Chat, Work and Codex now share usage limits",
+     "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+    },
+    {
+     "title": "Show HN: TabRetake \u2013 Re-record app demos from JSON using Playwright and FFmpeg",
+     "url": "https://github.com/gnawbit/tabretake"
+    }
+   ],
+   "delta": 2.5
+  },
+  "Computer & browser use": {
+   "count": 3,
+   "share": 1.9,
+   "examples": [
+    {
+     "title": "DeepSeek-V4.1-Flash-1214 Adds Computer Use and Parallel Tool Calls",
+     "url": "https://www.marktechpost.com/2026/12/14/deepseek-v4-1-flash-1214-computer-use/"
+    },
+    {
+     "title": "Google opens background Computer Use to free Gemini Mac users",
+     "url": "https://the-decoder.com/google-opens-background-computer-use-to-free-gemini-mac-users/"
+    },
+    {
+     "title": "OpenAI\u2019s Skydive offers high-speed voice-controlled computer use",
+     "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/"
+    }
+   ],
+   "delta": 0.9
+  },
+  "Agent security": {
+   "count": 10,
+   "share": 6.3,
+   "examples": [
+    {
+     "title": "Launch HN: AgentJam (YC W25) \u2013 Allow your agent to speak to any agent on the web",
+     "url": "https://news.ycombinator.com/item?id=50891739"
+    },
+    {
+     "title": "datasette-agent-sandbox-sprites 0.1a0",
+     "url": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites/"
+    },
+    {
+     "title": "I got hacked and now treat local security with more care",
+     "url": "https://mrlokans.work/posts/towards-a-more-secure-local-environment/"
+    }
+   ],
+   "delta": 2.2
+  },
+  "Small & on-device models": {
+   "count": 4,
+   "share": 2.5,
+   "examples": [
+    {
+     "title": "sqlite-utils 4.4",
+     "url": "https://simonwillison.net/2026/Dec/14/sqlite-utils/"
+    },
+    {
+     "title": "Quoting Sarah Drasner",
+     "url": "https://simonwillison.net/2026/Dec/14/sarah-drasner/"
+    },
+    {
+     "title": "Google opens background Computer Use to free Gemini Mac users",
+     "url": "https://the-decoder.com/google-opens-background-computer-use-to-free-gemini-mac-users/"
+    }
+   ],
+   "delta": 1.5
+  },
+  "Open-weight models": {
+   "count": 3,
+   "share": 1.9,
+   "examples": [
+    {
+     "title": "We call upon Congress to protect open source and open-weight A.I.",
+     "url": "https://openintelligence.foundation/protect-open-models/"
+    },
+    {
+     "title": "Show HN: Grad \u2013 open-source post-training stack for developers",
+     "url": "https://github.com/gradiated/grad"
+    },
+    {
+     "title": "3M open-weight models, and what's inside one",
+     "url": "https://ngrok.com/blog/open-weight-models"
+    }
+   ],
+   "delta": 1.9
+  },
+  "Reasoning models": {
+   "count": 2,
+   "share": 1.3,
+   "examples": [
+    {
+     "title": "Microsoft Agent Framework python-1.28.0 released",
+     "url": "https://github.com/microsoft/agent-framework/releases/tag/python-1.28.0"
+    },
+    {
+     "title": "Base Labs Releases Nibbling: Inkling 2 Small With 35% Fewer Output Tokens",
+     "url": "https://www.marktechpost.com/2026/12/15/base-labs-nibbling-inkling-2-small-post-trained-model/"
+    }
+   ],
+   "delta": -1.8
+  },
+  "Vision & multimodal": {
+   "count": 6,
+   "share": 3.8,
+   "examples": [
+    {
+     "title": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)",
+     "url": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/"
+    },
+    {
+     "title": "datasette-agent-sandbox-sprites 0.1a0",
+     "url": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites/"
+    },
+    {
+     "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+     "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+    }
+   ],
+   "delta": 0.7
+  },
+  "RL & post-training": {
+   "count": 5,
+   "share": 3.2,
+   "examples": [
+    {
+     "title": "Show HN: Grad \u2013 open-source post-training stack for developers",
+     "url": "https://github.com/gradiated/grad"
+    },
+    {
+     "title": "Monitor, compare, and improve models with generative AI online model monitoring in SageMaker AI optimizer",
+     "url": "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/"
+    },
+    {
+     "title": "Base Labs Releases Nibbling: Inkling 2 Small With 35% Fewer Output Tokens",
+     "url": "https://www.marktechpost.com/2026/12/15/base-labs-nibbling-inkling-2-small-post-trained-model/"
+    }
+   ],
+   "delta": 0.1
+  },
+  "Evals & benchmarks": {
+   "count": 6,
+   "share": 3.8,
+   "examples": [
+    {
+     "title": "Launch HN: AgentJam (YC W25) \u2013 Allow your agent to speak to any agent on the web",
+     "url": "https://news.ycombinator.com/item?id=50891739"
+    },
+    {
+     "title": "How Churchill Downs prepared Paddock PRO for Derby scale on Amazon Bedrock",
+     "url": "https://aws.amazon.com/blogs/machine-learning/how-churchill-downs-prepared-paddock-pro-for-derby-scale-on-amazon-bedrock/"
+    },
+    {
+     "title": "Deepseek's newest model beat rivals on hacking performance and price",
+     "url": "https://the-decoder.com/deepseeks-newest-model-beat-rivals-on-hacking-performance-and-price/"
+    }
+   ],
+   "delta": 0.7
+  },
+  "Memory & context": {
+   "count": 6,
+   "share": 3.8,
+   "examples": [
+    {
+     "title": "Fibmalloc, the new fastest general-purpose memory allocator",
+     "url": "https://github.com/rfgplk/fibmalloc"
+    },
+    {
+     "title": "LLM Memory Calculator",
+     "url": "https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/"
+    },
+    {
+     "title": "HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering",
+     "url": "https://arxiv.org/abs/2612.19018"
+    }
+   ],
+   "delta": -0.3
+  },
+  "Inference & serving": {
+   "count": 3,
+   "share": 1.9,
+   "examples": [
+    {
+     "title": "Best Inference Platforms for Kimi K3.1 Pro and DeepSeek V4.1 Flash (December 2026)",
+     "url": "https://www.marktechpost.com/2026/12/14/best-inference-platforms-kimi-k3-1-pro-deepseek-v4-1-flash/"
+    },
+    {
+     "title": "Ollama v0.40.23-rc0 released",
+     "url": "https://github.com/ollama/ollama/releases/tag/v0.40.23-rc0"
+    },
+    {
+     "title": "Neuralwatt says it can double inference capacity without new power plants \u2014 here\u2019s how",
+     "url": "https://techcrunch.com/2026/12/15/neuralwatt-says-it-can-double-inference-capacity-without-new-power-plants-heres-how/"
+    }
+   ],
+   "delta": 0.9
+  },
+  "Pricing & usage limits": {
+   "count": 4,
+   "share": 2.5,
+   "examples": [
+    {
+     "title": "Best Inference Platforms for Kimi K3.1 Pro and DeepSeek V4.1 Flash (December 2026)",
+     "url": "https://www.marktechpost.com/2026/12/14/best-inference-platforms-kimi-k3-1-pro-deepseek-v4-1-flash/"
+    },
+    {
+     "title": "Deepseek's newest model beat rivals on hacking performance and price",
+     "url": "https://the-decoder.com/deepseeks-newest-model-beat-rivals-on-hacking-performance-and-price/"
+    },
+    {
+     "title": "Is insurance the answer?",
+     "url": "https://openai.com/index/is-insurance-the-answer"
+    }
+   ],
+   "delta": -0.6
+  },
+  "Policy & regulation": {
+   "count": 6,
+   "share": 3.8,
+   "examples": [
+    {
+     "title": "Claude Agent SDK v0.2.194 released",
+     "url": "https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.194"
+    },
+    {
+     "title": "Deepseek's newest model beat rivals on hacking performance and price",
+     "url": "https://the-decoder.com/deepseeks-newest-model-beat-rivals-on-hacking-performance-and-price/"
+    },
+    {
+     "title": "Ask HN: How do I stop getting dumber",
+     "url": "https://simonwillison.net/2026/Dec/15/hn-50906511/"
+    }
+   ],
+   "delta": -3.3
+  }
+ },
+ "startup_buzz": [
+  {
+   "company": "ClickHouse",
+   "kind": "funding",
+   "status": "reported",
+   "blurb": "TechCrunch reports ClickHouse, described as a database-for-agents startup, raised $500M at a $25B valuation from Goldman Sachs, up from $15B in about a year.",
+   "url": "https://techcrunch.com/2026/12/14/clickhouse-raises-500m-at-25b-valuation-from-goldman-sachs/",
+   "source": "TechCrunch Startups",
+   "published": "2026-12-14"
+  },
+  {
+   "company": "Perplexity",
+   "kind": "funding",
+   "status": "reported",
+   "blurb": "TechCrunch reports Perplexity raised at a $35B valuation with Nvidia participating, and says its pivot to enterprise AI is working.",
+   "url": "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/",
+   "source": "TechCrunch AI",
+   "published": "2026-12-14"
+  },
+  {
+   "company": "All Purpose",
+   "kind": "funding",
+   "status": "reported",
+   "blurb": "SiliconANGLE reports agent-swarm startup All Purpose raised $180M from prominent investors.",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPUklxX0hDM1hZLVBjb1Rpd2RBd2ZQSlJnQ01xZjdkWlQyaEN4emFER3V5bjc0U2NpRjl3LW1fV3lkVmVSbktqZHl6MW1GcVRfMGpkdmdkZzNBQy1wZmJzX0M3SndiNDJXWjAxYXpSZXRQd0k5THVoaW15NVNmRUk2YmQ4aVk0ZU94aHRQczE1NGxKWHl4bjJJelhUa1BQWXlRUWo2bUx1YjZ4NjA3?oc=5",
+   "source": "SiliconANGLE (via Google News)",
+   "published": "2026-12-15"
+  },
+  {
+   "company": "Goodfire",
+   "kind": "funding",
+   "status": "reported",
+   "blurb": "TechCrunch reports Goodfire, one of the safety auditors OpenAI just hired, raised $200M at a $2.1B valuation.",
+   "url": "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/",
+   "source": "TechCrunch AI",
+   "published": "2026-12-15"
+  },
+  {
+   "company": "Irregular",
+   "kind": "funding",
+   "status": "reported",
+   "blurb": "CTech reports Israeli AI security startup Irregular raised $200M at a $1.5B valuation.",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5rX2RXdjZQT0piOUYyR0ZiTXNCdmtmdUY5eU1aVEljMGJyU3pESkY2X29CTkRWMEZXQkY3SUJLcGdBNWFXODVhR1U2cVhOZElIbXFEM1lWTnRVZ0VyZ042cFVQMlZmTHc?oc=5",
+   "source": "CTech (via Google News)",
+   "published": "2026-12-15"
+  },
+  {
+   "company": "Freebuff",
+   "kind": "funding",
+   "status": "reported",
+   "blurb": "TechCrunch reports YC-backed Freebuff raised $15M betting ads can fund free AI tools, and says it has 1 million users and a $7.5M annual run rate.",
+   "url": "https://techcrunch.com/2026/12/15/freebuff-raises-15m-as-it-bets-ads-can-pay-for-free-ai-tools/",
+   "source": "TechCrunch AI",
+   "published": "2026-12-15"
+  },
+  {
+   "company": "Cisco",
+   "kind": "acquisition",
+   "status": "reported",
+   "blurb": "MSSP Alert reports Cisco is acquiring startup Crimson Ray to strengthen Splunk AI security.",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQbFZrUWdIRG1WQ0dQY1h5TUNNUy0yaC1manJJbHduTG55RlBBNnlJRXdhNTlTNFRPcnJMdFRfN0JPMUJWWE5aWUZJUVFiaFZ1Y2dCZ1NMQzN5LWJYN2IxakFfNEl0c1BqSVNLOWJkUUtZX2hrMHNCQUNiYnROdTFDSzVOT3J0Zkk2OTlGckhaT2V4VFY1ZFhYSjlISQ?oc=5",
+   "source": "MSSP Alert (via Google News)",
+   "published": "2026-12-14"
+  },
+  {
+   "company": "AgentJam",
+   "kind": "launch",
+   "status": "confirmed",
+   "blurb": "AgentJam (YC W25) launched on HN, pitching a network where agents discover, message and pay other agents for work.",
+   "url": "https://news.ycombinator.com/item?id=50891739",
+   "source": "Hacker News",
+   "published": "2026-12-14"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "What does the Claude Agent SDK's wait_for_background_agents option do?",
+   "options": [
+    "Keeps receive_response() reading after a ResultMessage while background sub-agents run",
+    "Disables sub-agents entirely",
+    "Forces all tool calls to need approval",
+    "Caches results across sessions"
+   ],
+   "answer": 0,
+   "explain": "Without it, background work started by Claude could be silently lost on disconnect().",
+   "url": "https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.194",
+   "id": "718a9adea7"
+  },
+  {
+   "q": "Which capabilities did DeepSeek-V4.1-Flash-1214 add?",
+   "options": [
+    "Audio generation and fine-tuning",
+    "Desktop computer use and parallel tool calls",
+    "Image generation only",
+    "Long-term memory"
+   ],
+   "answer": 1,
+   "explain": "It is an MIT-licensed update adding desktop computer use and parallel tool calls.",
+   "url": "https://www.marktechpost.com/2026/12/14/deepseek-v4-1-flash-1214-computer-use/",
+   "id": "a8e8bef6fc"
+  },
+  {
+   "q": "According to Perplexity, what beats automatic model routers on agent tasks?",
+   "options": [
+    "A single cheap model",
+    "A strong model delegating subtasks to a cheaper one",
+    "Random model selection",
+    "Only fine-tuned models"
+   ],
+   "answer": 1,
+   "explain": "Delegation from a strong model to a cheaper one outperformed two automatic routers.",
+   "url": "https://the-decoder.com/perplexity-says-pairing-a-strong-ai-with-a-cheap-one-beats-automatic-model-routers-on-agent-tasks/",
+   "id": "d9f2167cd0"
+  },
+  {
+   "q": "What does the Agno MCPTools(pause_on_elicitation=True) setting enable?",
+   "options": [
+    "Pausing a run when an MCP tool asks the user to open a link",
+    "Disabling MCP tools",
+    "Caching MCP responses",
+    "Auto-approving sign-ins"
+   ],
+   "answer": 0,
+   "explain": "Runs pause for things like sign-in or payment pages so a human can act.",
+   "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+   "id": "d2e5e381a1"
+  },
+  {
+   "q": "What do the new Bedrock Guardrails effects in AgentCore Policy act on?",
+   "options": [
+    "Only billing data",
+    "Tool outputs and model inputs and outputs",
+    "Only training data",
+    "Network routing"
+   ],
+   "answer": 1,
+   "explain": "Effects like redactInput, redactOutput, suppressOutput and interruptOutput act on tool outputs and model inputs/outputs.",
+   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/",
+   "id": "73c23ddeea"
+  },
+  {
+   "q": "How does the new attack on coding agents work, per TechCrunch?",
+   "options": [
+    "It poisons model weights",
+    "It alters configuration files the agent reads at each session start",
+    "It intercepts API keys in transit",
+    "It floods the context window"
+   ],
+   "answer": 1,
+   "explain": "Agent config files are trusted at session start, so treat them as an attack surface.",
+   "url": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/",
+   "id": "6efa88f56a"
+  }
+ ]
+}

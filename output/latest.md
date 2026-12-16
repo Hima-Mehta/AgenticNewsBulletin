@@ -1,291 +1,354 @@
-# Agentic Dev Bulletin — Weekly · 2026-12-09
+# Agentic Dev Bulletin — Daily · 2026-12-16
 
-_Covers 2026-12-02 12:41 → 2026-12-09 21:15 UTC · continues from 2026-12-02 · 18 stories from 150 candidates · curated by Claude (claude-sonnet-5-5)_
+_Covers 2026-12-14 05:26 → 2026-12-16 05:26 UTC · continues from 2026-11-30 · 24 stories from 139 candidates · curated by Claude (claude-sonnet-5-5)_
 
 ## TL;DR
-- OpenAI Agents SDK v1 alpha removes the default turn limit; set max_turns explicitly to avoid runaway costs. [1]
-- Framework releases bring breaking changes: Microsoft checkpoint IDs and SGLang 1.0 strictness. [2][3]
-- Open-weight models: Qwen4-35B-A3B and MiniMax M4 launched; vLLM 0.35 and Ollama support the new models. [6][7][5]
-- Agent payments and governance arrive on AWS AgentCore. [8][9]
-- Anthropic bans Claude use for cryptanalysis. [10]
+- DeepSeek-V4.1-Flash-1214 is the model story: MIT-licensed, adds computer use and parallel tool calls, and tops a hacking leaderboard at the lowest cost per solution. [1][2]
+- Computer-use agents went mainstream: OpenAI Skydive and Google&#39;s background Computer Use on Mac landed within a day. [9][10]
+- Agent security is heating up: CISA/FBI alerts and a config-file attack on coding agents. [8][7]
+- SDK releases add human-in-the-loop and background-agent handling; the OpenAI Agents SDK alpha has behavior changes to check. [3][4][5]
+- Perplexity argues a strong model delegating to a cheap one beats automatic routers. [11]
 ## Trends every AI engineer should know
-- **Human-approval and governance layers for agent actions** _(growing, continuing since 2026-12-02)_: AWS&#39;s AgentCore payments uses hosted buyer approval and signed mandates, and AgentCore Policy enforces guardrails at the gateway. Microsoft&#39;s framework treats agents as insider risks, and Formal raised funds to constrain agents at the network layer.
-  **What to do:** Put approvals and policy enforcement outside the agent code. Evidence: [AWS Machine Learning](https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments/), [AWS Machine Learning](https://aws.amazon.com/blogs/machine-learning/enforce-content-safety-with-guardrails-with-policy-in-amazon-bedrock-agentcore/), [Help Net Security (via Google News)](https://news.google.com/rss/articles/CBMiiwFBVV95cUxNRlVaUjRWU2x1aEQ3VmJtM016WWdGQlRRX2NFcjI4cElQeERuWFRfcDZ4SkVxT2dZRS1zNHdnX3BGUVBfOUxsQU1ESHVRRnU4dkZQRWd2MlpQQUJuNTk0a2pFWjNDcF9RWDZkMW42Z2E2X1d0RE93azdiOVVfd1NxaGpTcHNoUEJjTjkw?oc=5), [TechCrunch Startups](https://techcrunch.com/2026/12/08/a-crypto-wunderkind-raised-35m-from-a16z-thrive-to-solve-ais-fundamental-cybersecurity-problem/)
-- **Durable state and persistence built into agent frameworks** _(growing, continuing since 2026-11-30)_: Mastra added sequence storage and conversation branching, and Microsoft&#39;s framework retains restrictions across persistence and replay. AWS&#39;s agentic OS uses append-only event-log sessions.
-  **What to do:** Choose frameworks with durable, replayable state for long-running agents. Evidence: [GitHub releases · mastra-ai/mastra](https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.88.0), [GitHub releases · microsoft/agent-framework](https://github.com/microsoft/agent-framework/releases/tag/python-1.27.0), [AWS Machine Learning](https://aws.amazon.com/blogs/machine-learning/agentic-os-how-aws-quick-runs-and-coordinates-agents/), [SiliconANGLE (via Google News)](https://news.google.com/rss/articles/CBMiugFBVV95cUxQZzJiVjdKNG5CcXRQV2h5UEp2MDVMNG8ydVB1eW1YS1JwZEV1VEFrd3Q4emdKVXI5bWJydmpLN2psUHUxMGRjSmZxLXR4bzY5elVEZGgzWmZTZVpMREJPLW5ieFhjb2xoREtKd3hac0ZveE1uelV2UDRFMDlBOTIwbnhyY3Y3X2JRQzRGM1RpS003bGRpWWQ0V3doVjNpU2d5TUdJUkRHWWtkQkNudEpZN2prenkxQXhCaWc?oc=5)
-- **AI gateways and MCP as the cost/control plane** _(growing, continuing since 2026-12-02)_: AgentCore Gateway unifies auth behind one MCP endpoint, Nasuni hosts permission-aware MCP servers, and an AWS tokenomics framework targets agent cost governance.
-  **What to do:** Centralize credentials, permissions and spend at the gateway. Evidence: [AWS Machine Learning](https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway/), [AWS Machine Learning](https://aws.amazon.com/blogs/machine-learning/governed-ai-access-to-file-data-with-nasuni-and-amazon-bedrock-agentcore/), [Amazon Web Services (AWS) (via Google News)](https://news.google.com/rss/articles/CBMi3AFBVV95cUxNY29xODRUSm9ieWJjVnBlVFhlbjVYYlNUVWYtNjFLSkU2V1drWGRWQ3B2Y2pGZFVTdnZHVmZna3NmeVdqNlNSSUpkbVVtSjdrbVc2TUtiSDJqTjFoS1VZU2lCX2RXRElGTXdJd0dGWHA2UlNOd3BIeHJWZG5mZTgwSmYwdmNabXBRUExoT2JMRkZfZjRyUGxzSDBFeGRtRV9YNFg3UXRQMXJkeVZqeDJ4eVNPdTV0Q1ZoNmUwN1pxMExmZ1l2UFRCNGhkeHY0ZDZwRllHVWxVTGFFNW1r?oc=5)
-- **Agentic frameworks weaponized for offense, and defenses responding** _(growing, continuing since 2026-11-30)_: Anthropic banned Claude use for cryptanalysis, and the UK AISI compared Kimi K3.1 Pro with Claude Mythos 5 on cyber ranges. SACR finds firms lag AI-driven attackers.
-  **What to do:** Expect usage policies and safeguards to constrain security-related agent work. Evidence: [TechCrunch AI](https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/), [Hacker News](https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges), [The Decoder](https://the-decoder.com/unclear-ownership-and-superficial-security-checks-leave-companies-weeks-behind-ai-driven-attackers-sacr-finds/)
-- **US big tech ships open weights** _(growing, continuing since 2026-12-02)_: Google released MedGemma 2 as open weights and Qwen4-35B-A3B arrived as Apache 2.0; MiniMax M4 is also open-weight.
-  **What to do:** Open options are viable for local and cheap agent subtasks. Evidence: [MarkTechPost](https://www.marktechpost.com/2026/12/04/google-medgemma-2-open-medical-model/), [MarkTechPost](https://www.marktechpost.com/2026/12/04/alibaba-qwen4-35b-a3b-open-weight-moe-1m-context/), [MarkTechPost](https://www.marktechpost.com/2026/12/03/minimax-m4-open-weight-2-74t-moe-model/)
+- **Agentic frameworks weaponized for offense, and defenses responding** _(growing, continuing since 2026-11-30)_: CISA and the FBI issued alerts on malicious use of agentic frameworks, and a new attack targets coding agents via configuration files. Reports also link Allstate&#39;s outage and NemesIIS server compromises to AI-driven attacks.
+  **What to do:** Treat agent config files and tool permissions as attack surface and add gating. Evidence: [Inside Privacy (via Google News)](https://news.google.com/rss/articles/CBMivwFBVV95cUxNcGdVTHJuWGpBT3BIaVRaTjlnWXQyTW5QRmw4V2wxV3Rqc3R5STFmUl9YZ1h4d1JobjdDOXdaVEdMZm1BYkdkMG4tNng5Y3ZGZ1NDU3RldVN0UF9RX2ptRzZLaWppa3NHZ2NUY1NEVEVhOWZoVEpqTHlVeGxZTjRYMENQMzBONnFLd29LNFNXaGswa0NEeFhlS2xrbnJ3OG9mMmthUHIyeDFBUHRMV1lhNlVyYkZPbmhlM1Y0Z0N6MA?oc=5), [TechCrunch AI](https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/), [TechCrunch AI](https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/), [All-About-Industries (via Google News)](https://news.google.com/rss/articles/CBMi1wFBVV95cUxOaXVHVGE4UG84NW1OTWxVcjF1OFp4VnpDbGprRTNNNGdJbTA1SEdESDFpeVZ0U1cwaFpRV0Q4MmZtVnd4Rjd6TUpIMkZ2MWNXWDRqZG5OakxmZU9ROWdtUm42aEVYa2UyY2ZKSTdrbThFWjQzaWw3cnh5YXFyOUVQeHZDbUtPaW1Id0h1bWJkM0tfLVc5X1I0cDdZMG1oaTdrMnB3MndyQWJ5dlhNV1dfbkVXNTBfN3Y4RU4xRG9FSHJoa1BZSlFOdFA0Vi1jajJ0T3ROVHJNdw?oc=5)
+- **Human-approval and governance layers for agent actions** _(growing, continuing since 2026-12-02)_: Claude Agent SDK adds a path to route unchecked tool calls to a human, Bedrock AgentCore Policy gains new guardrail effects, and Alibaba released OpenGuardrail as an evidence gate.
+  **What to do:** Plan approval hooks and policy gates for irreversible actions. Evidence: [GitHub releases · anthropics/claude-agent-sdk-python](https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.194), [AWS Machine Learning](https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/), [MarkTechPost](https://www.marktechpost.com/2026/12/15/alibaba-openguardrail-ai-agent-guardrails/), [AWS Machine Learning](https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore/)
+- **AI gateways and MCP as the cost/control plane** _(growing, continuing since 2026-12-02)_: Claude Enterprise adds an automatic model router, and Perplexity argues delegation beats routers. Nubank is offering an MCP server for agents.
+  **What to do:** Model routing and delegation design now drive cost; expect more first-party MCP servers. Evidence: [The Decoder](https://the-decoder.com/claude-enterprise-gets-an-automatic-model-router-that-picks-between-haiku-sonnet-and-opus/), [The Decoder](https://the-decoder.com/perplexity-says-pairing-a-strong-ai-with-a-cheap-one-beats-automatic-model-routers-on-agent-tasks/), [Hacker News](https://nu-mcp.nubank.com.br/?lang=en)
+- **Always-on consumer agents arrive** _(growing, continuing since 2026-12-02)_: OpenAI&#39;s Skydive and Google&#39;s Gemini computer use both let agents operate a Mac, and the UK CMA ordered WhatsApp to allow rival agents.
+  **What to do:** Computer-use agents are becoming a default surface; platform access rules matter. Evidence: [OpenAI News](https://openai.com/index/meet-skydive), [The Decoder](https://the-decoder.com/google-opens-background-computer-use-to-free-gemini-mac-users/), [TechCrunch AI](https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/)
+- **US big tech ships open weights** _(growing, continuing since 2026-12-02)_: Nvidia shipped its first open-weight decision model, while DeepSeek&#39;s MIT-licensed open model leads a hacking leaderboard. Open-weight policy is also being debated in Congress.
+  **What to do:** Open models are viable for agent workloads, but license and policy risk should be tracked. Evidence: [TechCrunch AI](https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/), [The Decoder](https://the-decoder.com/deepseeks-newest-model-beat-rivals-on-hacking-performance-and-price/), [Hacker News](https://openintelligence.foundation/protect-open-models/)
 ## 1 · Language models & agentic platforms
-- Qwen4 35B A3B is priced at $0.024/$0.144 per million tokens with a 1,048,576-token context.
-- llama.cpp had 10 releases in the window and +1376 stars; Ollama has the most stars at 189,746.
-- Microsoft Agent Framework has 257 stars but +139 in the window.
-- AutoGen has had no releases in the window; latest is python-v0.7.5.
+- DeepSeek V4.1 Flash 1214 lists a 1,048,576-token context at $0.15/$0.60 per million tokens, while GPT-6.3 Astra lists $8/$40.
+- Qwen4 35B A3B is the cheapest recent entry at $0.024 input / $0.144 output per million tokens.
+- llama.cpp had 10 releases in the window and gained 930 stars; LangGraph had 3 releases.
 
 ### API models — newest per provider ([OpenRouter](https://openrouter.ai/models))
 
 | Model | Released | Context | $ in /1M | $ out /1M | Caps |
 |---|---|---:|---:|---:|---|
-| [Google: Nano Banana 3](https://openrouter.ai/google/gemini-nano-banana-3) 🆕 | 2026-12-08 | 128K | $1.50 | $7.50 | tools, vision, reasoning |
-| [Qwen: Qwen4 35B A3B](https://openrouter.ai/qwen/qwen4-35b-a3b) 🆕 | 2026-12-04 | 1M | $0.024 | $0.14 | tools, vision, reasoning |
+| [Qwen: Qwen3.8 Flash Next](https://openrouter.ai/qwen/qwen3.8-flash-next) 🆕 | 2026-12-15 | 256K | $0.15 | $0.50 | tools, vision, reasoning |
+| [DeepSeek: DeepSeek V4.1 Flash 1214](https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214) 🆕 | 2026-12-14 | 1M | $0.15 | $0.60 | tools, vision, reasoning |
+| [OpenAI: GPT-6.3 Astra](https://openrouter.ai/openai/gpt-6.3-astra) 🆕 | 2026-12-11 | 1.05M | $8.00 | $40.00 | tools, vision, reasoning |
+| [Google: Nano Banana 3](https://openrouter.ai/google/gemini-nano-banana-3) | 2026-12-08 | 128K | $1.50 | $7.50 | tools, vision, reasoning |
+| [Qwen: Qwen4 35B A3B](https://openrouter.ai/qwen/qwen4-35b-a3b) | 2026-12-04 | 1M | $0.024 | $0.14 | tools, vision, reasoning |
 | [Z.ai: GLM 5.4](https://openrouter.ai/z-ai/glm-5.4) | 2026-12-02 | 1M | $1.40 | $4.40 | tools, vision, reasoning |
 | [Amazon Ergo](https://openrouter.ai/amazon/ergo-1.0) | 2026-12-01 | 1M | $1.00 | $3.00 | tools, reasoning |
 | [Mistral: Pixtral Large 2502](https://openrouter.ai/mistralai/pixtral-large-2502) | 2026-11-20 | 125K | $2.00 | $6.00 | vision |
 | [Google: Gemini 4 Neon](https://openrouter.ai/google/gemini-4-neon) | 2026-11-18 | 1M | $3.00 | $15.00 | tools, vision, reasoning |
 | [OpenAI: GPT-6.2 Astra Pro](https://openrouter.ai/openai/gpt-6.2-astra-pro) | 2026-11-17 | 1.05M | $8.00 | $40.00 | tools, vision, reasoning |
-| [OpenAI: GPT-6.2 Astra](https://openrouter.ai/openai/gpt-6.2-astra) | 2026-11-17 | 1.05M | $8.00 | $40.00 | tools, vision, reasoning |
-| [Qwen: Qwen4 Max](https://openrouter.ai/qwen/qwen4-max) | 2026-11-16 | 1M | $1.43 | $4.28 | tools, vision, reasoning |
 | [Anthropic: Claude Fable 5.2](https://openrouter.ai/anthropic/claude-fable-5.2) | 2026-11-09 | 1M | $8.00 | $40.00 | tools, vision, reasoning |
-| [Anthropic: Claude Mythos 5.2](https://openrouter.ai/anthropic/claude-mythos-5.2) 🆕 | 2026-11-09 | 1M | $8.00 | $40.00 | tools, vision, reasoning |
+| [Anthropic: Claude Mythos 5.2](https://openrouter.ai/anthropic/claude-mythos-5.2) | 2026-11-09 | 1M | $8.00 | $40.00 | tools, vision, reasoning |
 | [Z.ai: GLM 5.3 FlashX Legal](https://openrouter.ai/z-ai/glm-5.3-flashx-legal) | 2026-11-02 | 1M | $0.37 | $1.25 | tools, vision, reasoning |
-| [MoonshotAI: Kimi K3.1 Pro](https://openrouter.ai/moonshotai/kimi-k3.1-pro) | 2026-10-23 | 1M | $0.25 | $8.10 | tools, vision, reasoning |
-| [DeepSeek: DeepSeek V4.1 Flash 1017](https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017) | 2026-10-17 | 1M | $0.020 | $0.20 | tools, vision, reasoning |
+| [MoonshotAI: Kimi K3.1 Pro](https://openrouter.ai/moonshotai/kimi-k3.1-pro) | 2026-10-23 | 1M | $0.21 | $8.10 | tools, vision, reasoning |
+| [DeepSeek: DeepSeek V4.1 Flash 1017](https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017) | 2026-10-17 | 1M | $0.045 | $0.25 | tools, vision, reasoning |
 | [NVIDIA: Nemotron 3.5 Super VL](https://openrouter.ai/nvidia/nemotron-3.5-super-vl) | 2026-10-15 | 1M | $0.15 | $0.47 | tools, vision, reasoning |
 | [Mistral: Mistral Large 4](https://openrouter.ai/mistralai/mistral-large-4-0) | 2026-10-06 | 1M | $0.70 | $2.10 | tools, vision, reasoning |
 | [Cohere: Command A+](https://openrouter.ai/cohere/command-a-plus) | 2026-09-22 | 192K | $0.30 | $1.50 | tools, vision, reasoning |
 | [SpaceXSI: Grok 4.7](https://openrouter.ai/x-ai/grok-4.7) | 2026-09-21 | 500K | $2.00 | $6.00 | tools, vision, reasoning |
-| [DeepSeek: DeepSeek V4.1 Flash](https://openrouter.ai/deepseek/deepseek-v4.1-flash) | 2026-09-10 | 1M | $0.12 | $0.48 | tools, vision, reasoning |
 | [SpaceXSI: Grok 4.6](https://openrouter.ai/x-ai/grok-4.6) | 2026-08-12 | 500K | $2.00 | $6.00 | tools, vision, reasoning |
-| [NVIDIA: Nemotron 3.5 Lightning](https://openrouter.ai/nvidia/nemotron-3.5-lightning) | 2026-08-11 | 1M | $0.060 | $0.16 | tools, reasoning |
+| [NVIDIA: Nemotron 3.5 Lightning](https://openrouter.ai/nvidia/nemotron-3.5-lightning) | 2026-08-11 | 1M | $0.030 | $0.15 | tools, reasoning |
 | [MoonshotAI: Kimi K3](https://openrouter.ai/moonshotai/kimi-k3) | 2026-07-16 | 1M | $0.19 | $15.90 | tools, vision, reasoning |
 
 
 ### Trending open-weight models ([Hugging Face](https://huggingface.co/models?sort=trending))
-- **SLMs:** [flung-8b](https://huggingface.co/black-forest-labs/flung-8b) (9.03B), [Nanbeige4.3-3B](https://huggingface.co/Nanbeige/Nanbeige4.3-3B) (4.17B), [cellgemma-e4b](https://huggingface.co/google/cellgemma-e4b) (7.73B), [Qwen4-35B-A3B-Dflash2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) (0.4B), [Meta-Llama-3-8B-Instruct](https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct) (8.03B)
-- **LLMs:** [Ergo](https://huggingface.co/Amazon-FMR/Ergo) (1105.55B), [MiniCPM5-15B-A2.5B](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B) (15.0B), [flint-v1.1](https://huggingface.co/RecursiveSI/flint-v1.1) (39.79B), [Ergo-Uncensored](https://huggingface.co/OpenUncensored/Ergo-Uncensored) (1105.55B), [EKA-1](https://huggingface.co/soketlabs/EKA-1) (26.3B)
-- **VLMs:** [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) (56.82B), [Unlimited-SVG](https://huggingface.co/baidu/Unlimited-SVG) (3.34B), [Qwen4-35B-A3B-FP8](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8) (56.82B), [medgemma-2-26B-A4B-it](https://huggingface.co/google/medgemma-2-26B-A4B-it) (25.81B), [Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini) (26.39B)
+- **SLMs:** [Nanbeige4.3-3B](https://huggingface.co/Nanbeige/Nanbeige4.3-3B) (4.17B), [Bilge-9B-base](https://huggingface.co/BILGEM-AI/Bilge-9B-base) (9.03B), [ZAYA1.5-8B-Diffusion](https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion) (9.51B), [Meta-Llama-3-8B-Instruct](https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct) (8.03B), [basil-1b](https://huggingface.co/Rhine-AI/basil-1b) (1.0B)
+- **LLMs:** [Ergo](https://huggingface.co/Amazon-FMR/Ergo) (1105.55B), [Qwen4-35B-A3B-Unbound](https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound) (56.82B), [MiniCPM5-15B-A2.5B](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B) (15.0B), [Kimi-K3.1-Pro-OBLITERATED](https://huggingface.co/OBLITERATUS/Kimi-K3.1-Pro-OBLITERATED) (2780.11B), [Bienenelfe-Mini](https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini) (11.92B)
+- **VLMs:** [DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) (763.21B), [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) (56.82B), [Swift-Qwen4-35B-A3B](https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B) (56.82B), [Inkling-2-Mini-Base](https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base) (26.39B), [clef-2](https://huggingface.co/Cloudflare/clef-2) (56.82B)
 
 ### Agentic frameworks & inference stacks
 
 | Project | Stars | Δ | Latest release | Released |
 |---|---:|---:|---|---|
-| [Ollama](https://github.com/ollama/ollama) | 189.7k | +873 | [v0.40.21](https://github.com/ollama/ollama/releases/tag/v0.40.21) | 5d ago |
-| [llama.cpp](https://github.com/ggml-org/llama.cpp) | 138.4k | +1376 | [b13121](https://github.com/ggml-org/llama.cpp/releases/tag/b13121) | today |
-| [vLLM](https://github.com/vllm-project/vllm) | 98.6k | +518 | [v0.35.0](https://github.com/vllm-project/vllm/releases/tag/v0.35.0) | 1d ago |
-| [AutoGen](https://github.com/microsoft/autogen) | 62.0k | +17 | [python-v0.7.5](https://github.com/microsoft/autogen/releases/tag/python-v0.7.5) | 435d ago |
-| [CrewAI](https://github.com/crewAIInc/crewAI) | 61.7k | +215 | [1.15.51](https://github.com/crewAIInc/crewAI/releases/tag/1.15.51) | today |
-| [LlamaIndex](https://github.com/run-llama/llama_index) | 53.2k | +89 | [v0.14.26](https://github.com/run-llama/llama_index/releases/tag/v0.14.26) | 25d ago |
-| [LangGraph](https://github.com/langchain-ai/langgraph) | 46.0k | +322 | [1.3.0](https://github.com/langchain-ai/langgraph/releases/tag/1.3.0) | today |
-| [Agno](https://github.com/agno-agi/agno) | 43.4k | +80 | [v3.3.2](https://github.com/agno-agi/agno/releases/tag/v3.3.2) | today |
-| [SGLang](https://github.com/sgl-project/sglang) | 39.6k | +322 | [v1.0.0](https://github.com/sgl-project/sglang/releases/tag/v1.0.0) | 4d ago |
-| [DSPy](https://github.com/stanfordnlp/dspy) | 39.5k | +107 | [3.5.0](https://github.com/stanfordnlp/dspy/releases/tag/3.5.0) | 29d ago |
-| [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) | 31.1k | +135 | [v0.27.0](https://github.com/openai/openai-agents-python/releases/tag/v0.27.0) | today |
-| [smolagents](https://github.com/huggingface/smolagents) | 30.7k | +110 | [v1.26.0](https://github.com/huggingface/smolagents/releases/tag/v1.26.0) | 194d ago |
-| [Mastra](https://github.com/mastra-ai/mastra) | 30.1k | +139 | [@mastra/core@1.88.0](https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.88.0) | today |
-| [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) | 25.1k | +71 | [v2.3.0](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.3.0) | 67d ago |
-| [Google ADK](https://github.com/google/adk-python) | 22.6k | +118 | [v2.16.1](https://github.com/google/adk-python/releases/tag/v2.16.1) | today |
-| [Pydantic AI](https://github.com/pydantic/pydantic-ai) | 21.6k | +109 | [v2.80.0](https://github.com/pydantic/pydantic-ai/releases/tag/v2.80.0) | today |
-| [Claude Agent SDK](https://github.com/anthropics/claude-agent-sdk-python) | 8.8k | +64 | [v0.2.190](https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.190) | 5d ago |
-| [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) | 257 | +139 | [python-1.27.0](https://github.com/microsoft/agent-framework/releases/tag/python-1.27.0) | 1d ago |
+| [Ollama](https://github.com/ollama/ollama) | 190.3k | +577 | [v0.40.22](https://github.com/ollama/ollama/releases/tag/v0.40.22) | 10d ago |
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) | 139.3k | +930 | [b13360](https://github.com/ggml-org/llama.cpp/releases/tag/b13360) | today |
+| [vLLM](https://github.com/vllm-project/vllm) | 98.9k | +353 | [v0.35.0](https://github.com/vllm-project/vllm/releases/tag/v0.35.0) | 7d ago |
+| [AutoGen](https://github.com/microsoft/autogen) | 62.0k | +17 | [python-v0.7.5](https://github.com/microsoft/autogen/releases/tag/python-v0.7.5) | 441d ago |
+| [CrewAI](https://github.com/crewAIInc/crewAI) | 61.9k | +273 | [1.15.52](https://github.com/crewAIInc/crewAI/releases/tag/1.15.52) | 4d ago |
+| [LlamaIndex](https://github.com/run-llama/llama_index) | 53.3k | +73 | [v0.14.26](https://github.com/run-llama/llama_index/releases/tag/v0.14.26) | 32d ago |
+| [LangGraph](https://github.com/langchain-ai/langgraph) | 46.4k | +326 | [cli==0.5.2](https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.5.2) | today |
+| [Agno](https://github.com/agno-agi/agno) | 43.5k | +76 | [v3.3.4](https://github.com/agno-agi/agno/releases/tag/v3.3.4) | 1d ago |
+| [SGLang](https://github.com/sgl-project/sglang) | 39.9k | +266 | [v1.0.0](https://github.com/sgl-project/sglang/releases/tag/v1.0.0) | 11d ago |
+| [DSPy](https://github.com/stanfordnlp/dspy) | 39.5k | +88 | [3.5.0](https://github.com/stanfordnlp/dspy/releases/tag/3.5.0) | 35d ago |
+| [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) | 31.3k | +163 | [v0.27.0](https://github.com/openai/openai-agents-python/releases/tag/v0.27.0) | 6d ago |
+| [smolagents](https://github.com/huggingface/smolagents) | 30.8k | +97 | [v1.26.0](https://github.com/huggingface/smolagents/releases/tag/v1.26.0) | 201d ago |
+| [Mastra](https://github.com/mastra-ai/mastra) | 30.2k | +107 | [@mastra/core@1.89.0](https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.89.0) | 5d ago |
+| [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) | 25.2k | +61 | [v2.3.0](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.3.0) | 74d ago |
+| [Google ADK](https://github.com/google/adk-python) | 22.7k | +73 | [v2.16.1](https://github.com/google/adk-python/releases/tag/v2.16.1) | 6d ago |
+| [Pydantic AI](https://github.com/pydantic/pydantic-ai) | 21.7k | +105 | [v2.81.0](https://github.com/pydantic/pydantic-ai/releases/tag/v2.81.0) | 4d ago |
+| [Claude Agent SDK](https://github.com/anthropics/claude-agent-sdk-python) | 8.8k | +40 | [v0.2.194](https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.194) | 1d ago |
+| [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) | 366 | +109 | [python-1.28.0](https://github.com/microsoft/agent-framework/releases/tag/python-1.28.0) | today |
 
-## 2 · Top 18 stories
+## 2 · Top 24 stories
 
-### 1. [OpenAI Agents SDK v1 alpha drops default turn limit](https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.6)
-**▲ High impact** · `frameworks` · next step: _check breaking changes_ · _follow-up, first covered 2026-11-30_ · 09 Dec
+### 1. [DeepSeek-V4.1-Flash-1214 adds computer use and parallel tool calls](https://www.marktechpost.com/2026/12/14/deepseek-v4-1-flash-1214-computer-use/)
+**▲ High impact** · `open-models` · next step: _evaluate_ · 14 Dec
 
-Alpha.6 lets you choose a model provider per agent and sign in locally with ChatGPT. The default max_turns is now None, versus 10 in alpha.5.
+MIT-licensed update to V4.1-Flash adding desktop computer use and parallel tool calls. It scores 61.1 on Terminal-Bench 4.1, up from 39.2, at unchanged API prices.
 
-**Why it matters to you:** Loops can run unbounded and raise costs, so pass max_turns=10 to keep the old limit.
+**Why it matters to you:** A cheap open model with computer use and parallel tool calls is worth benchmarking against your current agent backend.
 
-Sources: [GitHub release v1.0.0-alpha.6](https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.6) · [GitHub release v0.27.0](https://github.com/openai/openai-agents-python/releases/tag/v0.27.0) · [GitHub release v1.0.0-alpha.5](https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.5) · [GitHub release v1.0.0-alpha.4](https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.4)
+Sources: [MarkTechPost](https://www.marktechpost.com/2026/12/14/deepseek-v4-1-flash-1214-computer-use/)
 
-### 2. [Microsoft Agent Framework 1.27 rejects absolute checkpoint IDs](https://github.com/microsoft/agent-framework/releases/tag/python-1.27.0)
-**▲ High impact** · `frameworks` · next step: _check breaking changes_ · 08 Dec
+### 2. [DeepSeek V4.1 Flash 1214 tops Blackbox Arena hacking leaderboard](https://the-decoder.com/deepseeks-newest-model-beat-rivals-on-hacking-performance-and-price/)
+**● Medium impact** · `models` · next step: _read_ · 15 Dec
 
-python-1.27.0 preserves MCP information-flow labels on tool results across retries, persistence and replay. It also rejects absolute, rooted and drive-prefixed FileCheckpointStorage IDs.
+The open-weights model solved 37 of 100 hacking tasks, beating Amazon&#39;s Ergo 1.0 and Claude Opus 5, at $1.08 per solution, the cheapest in the ranking. It didn&#39;t refuse any request on safety grounds.
 
-**Why it matters to you:** Update checkpoint IDs to relative form such as ./Round-A.
+**Why it matters to you:** Low refusal and strong offensive ability cut both ways: useful for red-teaming, but a concern for misuse.
 
-Sources: [GitHub release python-1.27.0](https://github.com/microsoft/agent-framework/releases/tag/python-1.27.0) · [GitHub release dotnet-1.29.0](https://github.com/microsoft/agent-framework/releases/tag/dotnet-1.29.0)
+Sources: [The Decoder](https://the-decoder.com/deepseeks-newest-model-beat-rivals-on-hacking-performance-and-price/)
 
-### 3. [SGLang 1.0 rejects unsupported settings and removes deprecated options](https://github.com/sgl-project/sglang/releases/tag/v1.0.0)
-**▲ High impact** · `infra` · next step: _check breaking changes_ · 04 Dec
+### 3. [Claude Agent SDK v0.2.194 adds background-agent waiting and human fallback](https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.194)
+**▲ High impact** · `frameworks` · next step: _upgrade_ · 15 Dec
 
-SGLang 1.0 rejects settings previously adjusted with warnings, removes options deprecated in 0.5, and requires separate keys for admin routes. Invalid requests get a 4xx.
+New wait_for_background_agents keeps receive_response() reading while background sub-agents run; without it background work could be lost on disconnect(). ask_when_auto_mode_cannot_check routes unchecked tool calls to can_use_tool for a person to decide.
 
-**Why it matters to you:** Serving configs that relied on silent adjustment may fail at startup.
+**Why it matters to you:** If you use sub-agents, enable the option to avoid silently lost results; the second option helps with auto-mode safety.
 
-Sources: [GitHub release v1.0.0](https://github.com/sgl-project/sglang/releases/tag/v1.0.0)
+Sources: [GitHub release v0.2.194](https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.194)
 
-### 4. [Mastra 1.88 adds Knowledge Sequences and conversation branching](https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.88.0)
-**● Medium impact** · `frameworks` · next step: _try it_ · 09 Dec
+### 4. [OpenAI Agents SDK v1.0.0-alpha.7 adds Code Mode for stored Responses](https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.7)
+**● Medium impact** · `frameworks` · next step: _check breaking changes_ · _follow-up, first covered 2026-11-30_ · 14 Dec
 
-Knowledge can store sequence pages with cursor reads and keyword plus semantic search. Agents access them via knowledge_read, knowledge_search and knowledge_sequence.
+Code Mode now works with stored Responses and the experimental Temporal adapter gains specialists, concurrent children and searchable tool catalogs. Upgrading from alpha.6, a command retry can ask for approval again and the SDK can reject a successful MCP response before your transform runs.
 
-**Why it matters to you:** Gives agents log-style storage on Postgres/LibSQL without custom tables.
+**Why it matters to you:** Check approval flows and MCP transforms before upgrading from alpha.6.
 
-Sources: [GitHub release @mastra/core@1.88.0](https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.88.0) · [GitHub release @mastra/core@1.87.0](https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.87.0)
+Sources: [GitHub release v1.0.0-alpha.7](https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.7)
 
-### 5. [vLLM v0.35.0 adds Kimi K3.1 Pro, Inkling 2 and more models](https://github.com/vllm-project/vllm/releases/tag/v0.35.0)
-**● Medium impact** · `infra` · next step: _upgrade_ · 08 Dec
+### 5. [Agno v3.3.4 adds findings reporting and MCP link-request pauses](https://github.com/agno-agi/agno/releases/tag/v3.3.4)
+**● Medium impact** · `frameworks` · next step: _try it_ · 14 Dec
 
-The release has 1709 commits from 571 contributors. Kimi K3.1 Pro is servable on Blackwell and MI355X, with Tencent HY4 and Inkling 2 also supported.
+Agents can report findings on a Goal with report_finding. With MCPTools(pause_on_elicitation=True), a run also pauses when an MCP tool asks the user to open a link such as a sign-in or payment page.
 
-**Why it matters to you:** Upgrade to self-host these new models.
+**Why it matters to you:** Pausing on MCP link requests keeps humans in control of auth and payment steps.
 
-Sources: [GitHub release v0.35.0](https://github.com/vllm-project/vllm/releases/tag/v0.35.0)
+```
+MCPTools(pause_on_elicitation=True)
+```
 
-### 6. [Alibaba releases Qwen4-35B-A3B, Apache 2.0 MoE with 1M context](https://www.marktechpost.com/2026/12/04/alibaba-qwen4-35b-a3b-open-weight-moe-1m-context/)
-**▲ High impact** · `open-models` · next step: _evaluate_ · 04 Dec
+Sources: [GitHub release v3.3.4](https://github.com/agno-agi/agno/releases/tag/v3.3.4)
 
-MarkTechPost reports a 3B-active MoE with native 1M context and text, image and video input. It beats Qwen3.8-27B on 8 benchmarks. Ollama added support.
+### 6. [Microsoft Agent Framework python-1.28.0 adds A2A serving and Responses replay changes](https://github.com/microsoft/agent-framework/releases/tag/python-1.28.0)
+**● Medium impact** · `frameworks` · next step: _check breaking changes_ · _follow-up, first covered 2026-12-09_ · 15 Dec
 
-**Why it matters to you:** A cheap, permissively licensed long-context model for local agents.
+FoundryToolbox can be used without a protocol host, and an optional A2A package serves agents and workflows over A2A. Stateless replay now rejects search history lacking its encrypted reasoning rather than silently dropping the call.
 
-Sources: [MarkTechPost](https://www.marktechpost.com/2026/12/04/alibaba-qwen4-35b-a3b-open-weight-moe-1m-context/)
+**Why it matters to you:** If you replay Responses history statelessly, expect new errors and preserve the reasoning data.
 
-### 7. [MiniMax M4: 2.74T open-weight MoE with 1M context](https://www.marktechpost.com/2026/12/03/minimax-m4-open-weight-2-74t-moe-model/)
-**● Medium impact** · `open-models` · next step: _evaluate_ · 04 Dec
+Sources: [GitHub release python-1.28.0](https://github.com/microsoft/agent-framework/releases/tag/python-1.28.0)
 
-MarkTechPost reports 66B active parameters, SSD KV-cache offload and $0.80/$3.10 per 1M tokens. It leads open peers on 27 of 30 benchmarks.
+### 7. [New attack on coding agents alters configuration files read at session start](https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/)
+**▲ High impact** · `safety-policy` · next step: _review security_ · 15 Dec
 
-**Why it matters to you:** A strong open-weight candidate to benchmark on your agent tasks.
+TechCrunch reports a virus that works by altering a target&#39;s configuration files, which are read every time an AI agent begins a session.
 
-Sources: [MarkTechPost](https://www.marktechpost.com/2026/12/03/minimax-m4-open-weight-2-74t-moe-model/)
+**Why it matters to you:** Treat agent config files as trusted code: review changes, protect them in repos and restrict write access.
 
-### 8. [AgentCore payments adds agentic checkout with Stripe, PayPal, Amazon Pay](https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/)
-**● Medium impact** · `platforms` · next step: _evaluate_ · 09 Dec
+Sources: [TechCrunch AI](https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/)
 
-Shopping agents can complete purchases in chat with buyer approval of each charge. The AWS post describes signed mandates and observability.
+### 8. [CISA and FBI issue alerts on malicious use of agentic AI frameworks](https://news.google.com/rss/articles/CBMivwFBVV95cUxNcGdVTHJuWGpBT3BIaVRaTjlnWXQyTW5QRmw4V2wxV3Rqc3R5STFmUl9YZ1h4d1JobjdDOXdaVEdMZm1BYkdkMG4tNng5Y3ZGZ1NDU3RldVN0UF9RX2ptRzZLaWppa3NHZ2NUY1NEVEVhOWZoVEpqTHlVeGxZTjRYMENQMzBONnFLd29LNFNXaGswa0NEeFhlS2xrbnJ3OG9mMmthUHIyeDFBUHRMV1lhNlVyYkZPbmhlM1Y0Z0N6MA?oc=5)
+**● Medium impact** · `safety-policy` · next step: _review security_ · 15 Dec
 
-**Why it matters to you:** Payments now come with an approval pattern, reducing custom work.
+Inside Privacy reports CISA and the FBI issued alerts about malicious use of agentic AI frameworks. The source text is only a headline.
 
-Sources: [AWS Machine Learning](https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay/)
+**Why it matters to you:** Audit what your framework deployments can reach and who can invoke them.
 
-### 9. [AgentCore Gateway unifies multi-service auth behind one MCP endpoint](https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway/)
-**● Medium impact** · `protocols` · next step: _read_ · 07 Dec
+Sources: [Inside Privacy (via Google News)](https://news.google.com/rss/articles/CBMivwFBVV95cUxNcGdVTHJuWGpBT3BIaVRaTjlnWXQyTW5QRmw4V2wxV3Rqc3R5STFmUl9YZ1h4d1JobjdDOXdaVEdMZm1BYkdkMG4tNng5Y3ZGZ1NDU3RldVN0UF9RX2ptRzZLaWppa3NHZ2NUY1NEVEVhOWZoVEpqTHlVeGxZTjRYMENQMzBONnFLd29LNFNXaGswa0NEeFhlS2xrbnJ3OG9mMmthUHIyeDFBUHRMV1lhNlVyYkZPbmhlM1Y0Z0N6MA?oc=5)
 
-It supports 3LO, 2LO and IAM outbound authentication so agent code handles no credentials.
+### 9. [OpenAI&#39;s Skydive lets ChatGPT see and operate your Mac in real time](https://openai.com/index/meet-skydive)
+**● Medium impact** · `platforms` · next step: _watch_ · 14 Dec
 
-**Why it matters to you:** Keeps secrets out of agent code and simplifies tool access.
+Skydive takes typed or voice instructions and can be guided while it works. TechCrunch calls it high-speed voice-controlled computer use.
 
-Sources: [AWS Machine Learning](https://aws.amazon.com/blogs/machine-learning/unify-multi-service-authentication-for-ai-agents-with-agentcore-gateway/)
+**Why it matters to you:** Computer use is becoming a built-in product feature, so consider where your agent adds value beyond it.
 
-### 10. [Anthropic bans Claude use to research breaking widely used encryption](https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/)
-**● Medium impact** · `safety-policy` · next step: _read_ · 08 Dec
+Sources: [OpenAI News](https://openai.com/index/meet-skydive)
 
-Anthropic&#39;s usage policy now prohibits using Claude for novel methods to break widely used cryptography. The Decoder says filters could also block number theory research.
+### 10. [Google opens background Computer Use to free Gemini Mac users](https://the-decoder.com/google-opens-background-computer-use-to-free-gemini-mac-users/)
+**○ Low impact** · `platforms` · next step: _watch_ · 15 Dec
 
-**Why it matters to you:** Security and math agents built on Claude may hit refusals.
+Gemini on Mac can fill web forms or edit photos in the background, leaving the screen and mouse free. It also adds Apple Mail integration and file creation.
 
-Sources: [TechCrunch AI](https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/) · [TechCrunch (via Google News)](https://news.google.com/rss/articles/CBMiuAFBVV95cUxQQnVLc3BkcDR2dFhseVlYcjlqdzhuS0FyWGhpWkVkQU9oNW44eWZ1czl4R3BGTlBvdjc4Q01Ga21FdDAwMERrdlFORGY4T0hBalo4bG5RSEJad3J0OW9KcTJiSTdVdmxZemJEdFhvdHlTUmF1bXpFQlQyVFA4WEw3QkducFBIcU9OQkFzLTN3WkpLOEliRTBQSHJJR0o2bm9XbDBQcGc1QkNHVTJhd2EwZTlsY1FYMFly?oc=5) · [The Hacker News (via Google News)](https://news.google.com/rss/articles/CBMifkFVX3lxTE9lbFhpNzFpRFFkYkVXcy0zbjlZX3BGTnZ1N2tncUs5bDduVjlIMmFjbFJoNG53ZmlFQ0dTY0Ffd0JzOGpaOGV6QktUV3pRa0JHOGpGRHM0Q3BUTGNOSDhqZnRueUFvcUJyQkpYTUx1U2FCTjl0cDBSVHA4ZHBIUQ?oc=5) · [Yahoo Finance (via Google News)](https://news.google.com/rss/articles/CBMiwwFBVV95cUxPa2hiWmVHWER4cXlRWUdVcmVlWjM2eGV4Z1ItLVZzU3lkYTV1RWdFUzF4NWNwWEtsX3ljRjdRcVFkN05WMzJ5NGNucFlGSlJWaktCbFUzdndSTl9ZNS05WENwS3lzZ3FuWkRjOHlGWHlJSnRRMWFaazk4WVR0ZElCcl9hdE5NaGFkT2pPMG9ySTIya0hHRVhOWDBzUHJIdk9OYzlRY2RLQnplM09CWEpaU0tWT1NsN2VvXzlDN1BvT3BTOW8?oc=5)
+**Why it matters to you:** Background computer use shows where desktop agents are heading.
 
-### 11. [Google ADK 2.16.1 reloads credentials on 401 and supports Gemini 4 Live](https://github.com/google/adk-python/releases/tag/v2.16.1)
-**○ Low impact** · `frameworks` · next step: _upgrade_ · 09 Dec
+Sources: [The Decoder](https://the-decoder.com/google-opens-background-computer-use-to-free-gemini-mac-users/)
 
-Automatic reloads of mTLS certificates and service account tokens on 401 errors, plus out-of-the-box Gemini 4 and later Live model support.
+### 11. [Perplexity: strong model delegating to a cheap one beats automatic routers](https://the-decoder.com/perplexity-says-pairing-a-strong-ai-with-a-cheap-one-beats-automatic-model-routers-on-agent-tasks/)
+**● Medium impact** · `research` · next step: _evaluate_ · 15 Dec
 
-**Why it matters to you:** Fewer auth failures in long-running tool-using agents.
+Perplexity says a strong model that delegates subtasks to a cheaper one beats two automatic model routers on agent tasks.
 
-Sources: [GitHub release v2.16.1](https://github.com/google/adk-python/releases/tag/v2.16.1) · [GitHub release v2.16.0](https://github.com/google/adk-python/releases/tag/v2.16.0)
+**Why it matters to you:** Consider explicit delegation over router-based cost control, and test it on your own tasks.
 
-### 12. [Meta releases Muse Ember 1.1, a small model for agent subtasks](https://www.marktechpost.com/2026/12/09/meta-muse-ember-1-1-release/)
-**● Medium impact** · `models` · next step: _evaluate_ · 09 Dec
+Sources: [The Decoder](https://the-decoder.com/perplexity-says-pairing-a-strong-ai-with-a-cheap-one-beats-automatic-model-routers-on-agent-tasks/)
 
-MarkTechPost reports it scores 41 on the Artificial Analysis Intelligence Index, costs $0.07 per million input tokens and drops the long-prompt surcharge.
+### 12. [Claude Enterprise gets automatic router across Haiku, Sonnet and Opus](https://the-decoder.com/claude-enterprise-gets-an-automatic-model-router-that-picks-between-haiku-sonnet-and-opus/)
+**○ Low impact** · `platforms` · next step: _watch_ · 15 Dec
 
-**Why it matters to you:** A cheap option for routing simple subtasks.
+Claude Enterprise customers can let a router choose which model handles each chat.
 
-Sources: [MarkTechPost](https://www.marktechpost.com/2026/12/09/meta-muse-ember-1-1-release/)
+**Why it matters to you:** Model selection is shifting to the platform; compare it with your own routing logic.
 
-### 13. [Google&#39;s Gemini business agent can use Claude and OpenAI models](https://the-decoder.com/google-brings-rival-ai-models-into-its-gemini-business-agent-while-launching-minis-as-ai-teammates/)
-**○ Low impact** · `platforms` · next step: _watch_ · 09 Dec
+Sources: [The Decoder](https://the-decoder.com/claude-enterprise-gets-an-automatic-model-router-that-picks-between-haiku-sonnet-and-opus/)
 
-The Decoder reports Gemini agent rolling out worldwide to businesses with Anthropic and OpenAI models alongside Google&#39;s. Minis act as teammates with company email addresses.
+### 13. [Alibaba open-sources OpenGuardrail, an evidence gate for agents](https://www.marktechpost.com/2026/12/15/alibaba-openguardrail-ai-agent-guardrails/)
+**● Medium impact** · `safety-policy` · next step: _evaluate_ · 16 Dec
 
-**Why it matters to you:** Platforms are going multi-model.
+An open-source service that turns agent-submitted evidence into ALLOW or DENY decisions, gating MCP tool calls, file deletions and rollouts. It is an alpha preview without published benchmarks.
 
-Sources: [The Decoder](https://the-decoder.com/google-brings-rival-ai-models-into-its-gemini-business-agent-while-launching-minis-as-ai-teammates/)
+**Why it matters to you:** Worth a look for gating risky tool calls, but alpha and unbenchmarked.
 
-### 14. [RL on AgentCore lifts biomedical database agents from 47.8% to 73.2%](https://aws.amazon.com/blogs/machine-learning/optimize-biomedical-database-agents-on-agentcore-with-reinforcement-learning/)
-**● Medium impact** · `practice` · next step: _read_ · 07 Dec
+Sources: [MarkTechPost](https://www.marktechpost.com/2026/12/15/alibaba-openguardrail-ai-agent-guardrails/)
 
-AWS and Phylo trained two agents with the AgentCore RL Toolkit and exposed them as MCP tools. Delegation cut frontier-model token usage by 75%.
+### 14. [AgentCore Policy gains four Guardrails effects for redaction and interruption](https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/)
+**● Medium impact** · `infra` · next step: _try it_ · 15 Dec
 
-**Why it matters to you:** Delegating to small RL-tuned specialist agents can cut token costs.
+Bedrock Guardrails in AgentCore Policy now supports redactInput, redactOutput, suppressOutput and interruptOutput, expressed in natural language and translated into Dogwood policies acting on tool outputs and model inputs and outputs.
 
-Sources: [AWS Machine Learning](https://aws.amazon.com/blogs/machine-learning/optimize-biomedical-database-agents-on-agentcore-with-reinforcement-learning/)
+**Why it matters to you:** You can enforce redaction at the policy layer rather than in agent code.
 
-### 15. [Anthropic guide: check whether simple code works before building an agent](https://the-decoder.com/anthropic-tells-companies-to-check-whether-simple-code-will-do-before-building-an-ai-agent/)
-**○ Low impact** · `practice` · next step: _read_ · 08 Dec
+Sources: [AWS Machine Learning](https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/)
 
-The Decoder says Anthropic&#39;s guide describes a five-phase production process; most effort goes to system access, security reviews and approvals.
+### 15. [Fly Sprites 2.0 used as sandbox for Datasette Agent](https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/)
+**○ Low impact** · `practice` · next step: _read_ · 15 Dec
 
-**Why it matters to you:** Budget for access and approvals, not just prototyping.
+Fly.io released Sprites 2.0 and Simon Willison built a datasette-agent-sandbox-sprites plugin as the first backend for a planned sandbox abstraction.
 
-Sources: [The Decoder](https://the-decoder.com/anthropic-tells-companies-to-check-whether-simple-code-will-do-before-building-an-ai-agent/)
+**Why it matters to you:** A concrete pattern for sandboxed code execution in your agent.
 
-### 16. [Enable SGLang prefix caching on SageMaker for open-weight LLMs](https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/)
-**○ Low impact** · `infra` · next step: _try it_ · 07 Dec
+Sources: [Simon Willison](https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/)
 
-AWS shows how to turn on SGLang prefix caching and measures time-to-first-token, throughput and cost savings.
+### 16. [Nubank will provide an MCP server for AI agents](https://nu-mcp.nubank.com.br/?lang=en)
+**○ Low impact** · `protocols` · next step: _watch_ · 15 Dec
 
-**Why it matters to you:** Prefix caching is engine-level and available for self-hosted models.
+HN discussion (126 points) of Nubank&#39;s announced MCP server for agents.
 
-Sources: [AWS Machine Learning](https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/)
+**Why it matters to you:** A bank offering MCP shows demand for financial tool access; review auth and scopes before connecting.
 
-### 17. [Gemini API previews mid-conversation instruction and tool changes](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/)
-**○ Low impact** · `platforms` · next step: _watch_ · 03 Dec
+Sources: [nu-mcp.nubank.com.br](https://nu-mcp.nubank.com.br/?lang=en)
 
-Google announced a preview of changing instructions and tools mid-conversation in the Gemini API.
+### 17. [Nvidia is latest to challenge Jev with its first open weight decision model](https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/)
+**● Medium impact** · `open-models` · next step: _evaluate_ · 15 Dec
 
-**Why it matters to you:** Could allow dynamic agent behavior without restarting sessions.
+While much of the world is still pondering the Nvidia CEO&#39;s fall from grace, its employees remain working away, shipping products, including its first decision model.
 
-Sources: [Google AI Blog](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/) · [Hacker News discussion](https://news.ycombinator.com/item?id=50785466)
+**Why it matters to you:** A small decision model could handle tool selection and safety checks in your agent loop.
 
-### 18. [Strands Box runs policy-governed sandboxes on AgentCore runtime](https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/)
-**○ Low impact** · `infra` · next step: _try it_ · 08 Dec
+Sources: [TechCrunch AI](https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/)
 
-Same sandbox locally and in production; agent never holds tool credentials. Deploy via the AgentCore CLI.
+### 18. [UK CMA orders WhatsApp to allow rival AI agents](https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/)
+**○ Low impact** · `safety-policy` · next step: _watch_ · 15 Dec
 
-**Why it matters to you:** Dev/prod parity for sandboxing.
+CMA said Meta must allow rival agents on WhatsApp while its investigation continues, after it blocked Instinct.
 
-Sources: [AWS Machine Learning](https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/)
+**Why it matters to you:** Platform access for agents is affected by regulators; don&#39;t depend on a single messaging channel.
+
+Sources: [TechCrunch AI](https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/)
+
+### 19. [Show HN: Grad, an open-source post-training stack](https://github.com/gradiated/grad)
+**● Medium impact** · `open-models` · next step: _evaluate_ · 14 Dec
+
+The authors say small open-weight models trained on anonymized production LLM traces beat Astra and Fable on most narrowly scoped tasks they tried.
+
+**Why it matters to you:** Production traces can seed task-specific fine-tunes that undercut frontier API costs.
+
+Sources: [Hacker News discussion](https://news.ycombinator.com/item?id=50893397) · [github.com](https://github.com/gradiated/grad)
+
+### 20. [Meesho lets AI clear low-risk pull requests with GPT-6.1 Sol and Codex SDK](https://openai.com/business/customer-stories/meesho-code-review-codex)
+**○ Low impact** · `practice` · next step: _read_ · 15 Dec
+
+Meesho&#39;s code review system checks for proven bugs and flags higher-risk changes for human review.
+
+**Why it matters to you:** A tiered review pattern is a template for autonomy with human escalation.
+
+Sources: [OpenAI News](https://openai.com/business/customer-stories/meesho-code-review-codex)
+
+### 21. [Deep Insight harness engineering: Fargate code execution and layered VPC](https://aws.amazon.com/blogs/machine-learning/harness-engineering-in-practice-moving-deep-insight-from-development-to-production/)
+**○ Low impact** · `practice` · next step: _read_ · 15 Dec
+
+Deep Insight uses code execution on AWS Fargate, S3 as a shared data hub and layered VPC security to move an agent to production.
+
+**Why it matters to you:** Offers a reference for where generated code runs and how state is shared.
+
+Sources: [AWS Machine Learning](https://aws.amazon.com/blogs/machine-learning/harness-engineering-in-practice-moving-deep-insight-from-development-to-production/)
+
+### 22. [Amazon builds human-in-the-loop multi-agent workflow on Bedrock AgentCore](https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore/)
+**○ Low impact** · `practice` · next step: _read_ · 15 Dec
+
+Amazon Finance Technology coordinates five specialized agents via an event-driven reconciliation loop, keeping Treasury in control of every irreversible action.
+
+**Why it matters to you:** Shows approval gating for irreversible actions in multi-agent design.
+
+Sources: [AWS Machine Learning](https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore/)
+
+### 23. [We call upon Congress to protect open source and open-weight A.I.](https://openintelligence.foundation/protect-open-models/)
+**○ Low impact** · `safety-policy` · next step: _watch_ · 16 Dec
+
+https://web.archive.org/web/20261216004833/https://openintel...
+
+**Why it matters to you:** Policy shifts on open weights could affect which models you can depend on.
+
+Sources: [openintelligence.foundation](https://openintelligence.foundation/protect-open-models/)
+
+### 24. [Nvidia reportedly pauses several AI chip shipments to China](https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/)
+**○ Low impact** · `industry` · next step: _watch_ · 15 Dec
+
+Nvidia is pausing shipments of several AI chips to China even though they are permitted under current US export-control laws.
+
+**Why it matters to you:** Supply shifts can affect GPU availability and pricing.
+
+Sources: [TechCrunch AI](https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/)
 ## Startup buzz
-- **● Reported** · funding · Exa: TechCrunch reports Exa, a search engine for AI agents, raised $500M at a $7B valuation, a 3x bump in 7 months, after raising $750M in seven months. ([TechCrunch Startups](https://techcrunch.com/2026/12/09/ai-search-startup-exa-raises-500m-at-7b-valuation-a-3x-bump-in-7-months/))
-- **● Reported** · acquisition · Zenity: SDxCentral reports F5 will acquire AI agent security startup Zenity for $700M. ([SDxCentral (via Google News)](https://news.google.com/rss/articles/CBMikgFBVV95cUxOZVZ6SGFxS214WlhrUEpkS1JRaGtZUDVnb3hqWDhfX19mUUdtRDRfQi1STDhBMFdfcGJVejhvZldiOXRxV3Fac2lGZXIwM29KT1E2RE0xNnNWYlJlT1VscU9MdnlFLW5FWEFfWmVveUdKb0liTXl1TTRpS0Q4YndrcHBNbjRxTVBOeWQxZGpSbS1RUQ?oc=5))
-- **● Reported** · funding · Formal: TechCrunch reports Formal, founded by Mokhtar Bacha, raised $35M from a16z and Thrive to restrict what AI agents can do at the network layer. ([TechCrunch Startups](https://techcrunch.com/2026/12/08/a-crypto-wunderkind-raised-35m-from-a16z-thrive-to-solve-ais-fundamental-cybersecurity-problem/))
-- **● Reported** · funding · Kernel: Ohio Tech News reports Kernel, an AI agent browser startup, raised $60M. ([Ohio Tech News (via Google News)](https://news.google.com/rss/articles/CBMipwFBVV95cUxQZ2ZiREZlRTZ1UEFleThPTG5PV3NGZjVCN056VkhOMk12RHZ2MnNzVXFJMTMwVmlaNGlGWVdIUE1GQ2cxWElnZjk2dnZwdTNLV0FndWJlNXZvX3c1eWg1dXRtMmZSeHVPQzd2dldXVlQ4U3JqcUc1amgyUmlzZy1nWTQ5LWRYcnEzMXNEM0pzeS16QVBubjRBeGs4ZDM1VEY0MkMxelNkQQ?oc=5))
-- **● Reported** · acquisition · Brex: GeekWire reports Brex acquired Seattle AI startup Logic to build agents for finance teams. ([GeekWire (via Google News)](https://news.google.com/rss/articles/CBMipgFBVV95cUxNZ2M1NG4wVUE5bWpDVEQwVXR5X2FsLWFCQjVJakRQQ19OR2FWekJmQjRaLWZLcUl1QXFaMkZRTmV1NXVJZ0gybTR2SnVlWGdxVmFYUDNrak1qaDZBUHlseXRVLVBhdG5BR3VQczNPTFRjaVN3QmtHRXl1UG1NQTFEN194c2RFcVVFR2NIakwxaW5welg2b0xWbEhobGQtZHljWjcyY1pR?oc=5))
-- **● Reported** · acquisition · Chainalysis: PaymentsJournal reports Chainalysis acquired AI startup Gen Labs to monitor agentic payments. ([PaymentsJournal (via Google News)](https://news.google.com/rss/articles/CBMiowFBVV95cUxPdWFGaXBZWGVFOXgxODB3MW9neTlPY3ZJNFgtd29MaE9uTFE3VlZqenFnZ1puZjRTSEwySWUzVVFEeDJXaGYtcGdod1VwaVZHNUV6U0pId3ZxMVVJVzhrX1hsN2hTQ1M1cGtieW5aN3J1em9jVlVaTThMTVE5X0ZRWHQxUWIzaGZZSGhtaVRzT2xGYlJhenRfV2V1REpYVFFlZGg00gGoAUFVX3lxTFAwUWxGZ05oOFdRaW9FX1dSamNkc05CejNIN3kyTG01NGVGLUF2Sm5GWURUbDNZZ3VoWV9CUkJsQlRpTEdNMkVBQVRlS181aXFiRVdmSE14Mkd1eVprX0xkT1NUYmo5UjZJUFU5SThPaWNTbzZOMmZZQ2Q1T2wzSkVfeXo5WlVta0dWQkZqTURKQlBhbEpsNzVob3JwM184RFRZVmNkeUF3YQ?oc=5))
-- **● Reported** · funding · AgentPhone: TechCrunch reports YC-backed AgentPhone raised $4.5M to let AI agents sign up for their own phone numbers. ([TechCrunch AI](https://techcrunch.com/2026/12/09/agentphone-raises-4-5m-to-give-ai-agents-their-own-phone-numbers/))
-- **● Reported** · funding · Concept: TechCrunch reports Concept raised $18M to teach AI agents to be better coworkers. ([TechCrunch AI](https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers/))
+- **● Reported** · funding · ClickHouse: TechCrunch reports ClickHouse, described as a database-for-agents startup, raised $500M at a $25B valuation from Goldman Sachs, up from $15B in about a year. ([TechCrunch Startups](https://techcrunch.com/2026/12/14/clickhouse-raises-500m-at-25b-valuation-from-goldman-sachs/))
+- **● Reported** · funding · Perplexity: TechCrunch reports Perplexity raised at a $35B valuation with Nvidia participating, and says its pivot to enterprise AI is working. ([TechCrunch AI](https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/))
+- **● Reported** · funding · All Purpose: SiliconANGLE reports agent-swarm startup All Purpose raised $180M from prominent investors. ([SiliconANGLE (via Google News)](https://news.google.com/rss/articles/CBMirAFBVV95cUxPUklxX0hDM1hZLVBjb1Rpd2RBd2ZQSlJnQ01xZjdkWlQyaEN4emFER3V5bjc0U2NpRjl3LW1fV3lkVmVSbktqZHl6MW1GcVRfMGpkdmdkZzNBQy1wZmJzX0M3SndiNDJXWjAxYXpSZXRQd0k5THVoaW15NVNmRUk2YmQ4aVk0ZU94aHRQczE1NGxKWHl4bjJJelhUa1BQWXlRUWo2bUx1YjZ4NjA3?oc=5))
+- **● Reported** · funding · Goodfire: TechCrunch reports Goodfire, one of the safety auditors OpenAI just hired, raised $200M at a $2.1B valuation. ([TechCrunch AI](https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/))
+- **● Reported** · funding · Irregular: CTech reports Israeli AI security startup Irregular raised $200M at a $1.5B valuation. ([CTech (via Google News)](https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5rX2RXdjZQT0piOUYyR0ZiTXNCdmtmdUY5eU1aVEljMGJyU3pESkY2X29CTkRWMEZXQkY3SUJLcGdBNWFXODVhR1U2cVhOZElIbXFEM1lWTnRVZ0VyZ042cFVQMlZmTHc?oc=5))
+- **● Reported** · funding · Freebuff: TechCrunch reports YC-backed Freebuff raised $15M betting ads can fund free AI tools, and says it has 1 million users and a $7.5M annual run rate. ([TechCrunch AI](https://techcrunch.com/2026/12/15/freebuff-raises-15m-as-it-bets-ads-can-pay-for-free-ai-tools/))
+- **● Reported** · acquisition · Cisco: MSSP Alert reports Cisco is acquiring startup Crimson Ray to strengthen Splunk AI security. ([MSSP Alert (via Google News)](https://news.google.com/rss/articles/CBMimwFBVV95cUxQbFZrUWdIRG1WQ0dQY1h5TUNNUy0yaC1manJJbHduTG55RlBBNnlJRXdhNTlTNFRPcnJMdFRfN0JPMUJWWE5aWUZJUVFiaFZ1Y2dCZ1NMQzN5LWJYN2IxakFfNEl0c1BqSVNLOWJkUUtZX2hrMHNCQUNiYnROdTFDSzVOT3J0Zkk2OTlGckhaT2V4VFY1ZFhYSjlISQ?oc=5))
+- **✔ Confirmed** · launch · AgentJam: AgentJam (YC W25) launched on HN, pitching a network where agents discover, message and pay other agents for work. ([Hacker News](https://news.ycombinator.com/item?id=50891739))
 
 ## Weekly quiz
-1. What breaking change did Microsoft Agent Framework python-1.27.0 make to FileCheckpointStorage?
-   - A) It requires absolute paths
-   - B) It rejects absolute, rooted and drive-prefixed IDs, requiring relative IDs
-   - C) It drops file storage entirely
-   - D) It encrypts all checkpoints
-2. What happens to unsupported settings when upgrading to SGLang 1.0?
-   - A) They are silently ignored
-   - B) They are adjusted with a warning
-   - C) They fail at startup or return a 4xx
-   - D) They are moved to a config file
-3. What does AgentCore Gateway let agent code avoid, per the AWS post?
-   - A) Using MCP
-   - B) Handling per-service credentials
-   - C) Writing tool descriptions
-   - D) Running in a sandbox
-4. According to the AWS SageMaker post, prompt caching is...
-   - A) Only a managed API feature
-   - B) A property of the inference engine, e.g. SGLang prefix caching
-   - C) Only available for closed models
-   - D) Only for vision models
-5. What does Mastra&#39;s new knowledge_sequence tool let agents do?
-   - A) Write sequence-page items to Knowledge storage
-   - B) Branch git repositories
-   - C) Train models
-   - D) Replace memory entirely
+1. What does the Claude Agent SDK&#39;s wait_for_background_agents option do?
+   - A) Keeps receive_response() reading after a ResultMessage while background sub-agents run
+   - B) Disables sub-agents entirely
+   - C) Forces all tool calls to need approval
+   - D) Caches results across sessions
+2. Which capabilities did DeepSeek-V4.1-Flash-1214 add?
+   - A) Audio generation and fine-tuning
+   - B) Desktop computer use and parallel tool calls
+   - C) Image generation only
+   - D) Long-term memory
+3. According to Perplexity, what beats automatic model routers on agent tasks?
+   - A) A single cheap model
+   - B) A strong model delegating subtasks to a cheaper one
+   - C) Random model selection
+   - D) Only fine-tuned models
+4. What does the Agno MCPTools(pause_on_elicitation=True) setting enable?
+   - A) Pausing a run when an MCP tool asks the user to open a link
+   - B) Disabling MCP tools
+   - C) Caching MCP responses
+   - D) Auto-approving sign-ins
+5. What do the new Bedrock Guardrails effects in AgentCore Policy act on?
+   - A) Only billing data
+   - B) Tool outputs and model inputs and outputs
+   - C) Only training data
+   - D) Network routing
+6. How does the new attack on coding agents work, per TechCrunch?
+   - A) It poisons model weights
+   - B) It alters configuration files the agent reads at each session start
+   - C) It intercepts API keys in transit
+   - D) It floods the context window
 
 <details><summary>Answers</summary>
 
-1. **B**: Checkpoint IDs must now be relative, such as ./Round-A.
-2. **C**: Settings previously tolerated with a warning in 0.5 are now rejected, so test configs before upgrading.
-3. **B**: It unifies backend services behind one MCP endpoint with outbound auth strategies (3LO, 2LO, IAM).
-4. **B**: You can enable prefix caching yourself for open-weight LLMs.
-5. **A**: Agents can read/search sequence items and write them via knowledge_sequence, backed by Postgres, LibSQL or in-memory.
+1. **A**: Without it, background work started by Claude could be silently lost on disconnect().
+2. **B**: It is an MIT-licensed update adding desktop computer use and parallel tool calls.
+3. **B**: Delegation from a strong model to a cheaper one outperformed two automatic routers.
+4. **A**: Runs pause for things like sign-in or payment pages so a human can act.
+5. **B**: Effects like redactInput, redactOutput, suppressOutput and interruptOutput act on tool outputs and model inputs/outputs.
+6. **B**: Agent config files are trusted at session start, so treat them as an attack surface.
 </details>
